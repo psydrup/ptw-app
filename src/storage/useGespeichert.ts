@@ -1,7 +1,7 @@
-import { useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 
-import { lesen, schreiben } from "./speicher";
+import { lesen, schreiben } from './speicher';
 
 /**
  * Liest einen gespeicherten Wert und hält ihn im Zustand.

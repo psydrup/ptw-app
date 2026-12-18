@@ -4,7 +4,28 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, View } from 'react-native';
 
-import { gebrauchsanweisung, gegengiftKarte, meditationen, ressourcen, trigger, selbsteinschaetzung, sicherung, texte, pin, toleranzfenster, skills, notfallkoffer, koregulation, sprachenDerLiebe, ziele, sitzung, erinnerungen, koerperkarte, satzbaukasten, einfuehrung } from '@/content';
+import {
+  gebrauchsanweisung,
+  gegengiftKarte,
+  meditationen,
+  ressourcen,
+  trigger,
+  selbsteinschaetzung,
+  sicherung,
+  texte,
+  pin,
+  toleranzfenster,
+  skills,
+  notfallkoffer,
+  koregulation,
+  sprachenDerLiebe,
+  ziele,
+  sitzung,
+  erinnerungen,
+  koerperkarte,
+  satzbaukasten,
+  einfuehrung,
+} from '@/content';
 import { farben } from '@/design';
 import { pinVorhanden } from '@/storage';
 import { InfoFensterRahmen, KopfKnoepfe, PinSperre } from '@/ui';
@@ -16,7 +37,10 @@ SplashScreen.preventAutoHideAsync();
 
 export default function Layout() {
   const pfad = usePathname();
-  const [schriftGeladen] = useFonts({ Montserrat_400Regular, Montserrat_600SemiBold });
+  const [schriftGeladen] = useFonts({
+    Montserrat_400Regular,
+    Montserrat_600SemiBold,
+  });
   // null = wird noch geprüft, true = gesperrt, false = offen
   const [gesperrt, setGesperrt] = useState<boolean | null>(null);
   const wegSeit = useRef<number | null>(null);
@@ -45,7 +69,15 @@ export default function Layout() {
       <InfoFensterRahmen pfad={pfad} gesperrt={!!gesperrt && pfad !== '/hilfe'}>
         <Inhalt />
       </InfoFensterRahmen>
-      {gesperrt === null ? <View style={{ position: 'absolute', inset: 0, backgroundColor: farben.hintergrund }} /> : null}
+      {gesperrt === null ? (
+        <View
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: farben.hintergrund,
+          }}
+        />
+      ) : null}
       {gesperrt && pfad !== '/hilfe' ? <PinSperre onEntsperrt={() => setGesperrt(false)} /> : null}
     </View>
   );
@@ -83,6 +115,7 @@ function Inhalt() {
       <Stack.Screen name="sprachen-der-liebe" options={{ title: sprachenDerLiebe.titel }} />
       <Stack.Screen name="koerperkarte" options={{ title: koerperkarte.titel }} />
       <Stack.Screen name="sitzung" options={{ title: sitzung.titel }} />
+      <Stack.Screen name="aufnahmen" options={{ title: texte.aufnahmenTitel }} />
       <Stack.Screen name="erinnerungen" options={{ title: erinnerungen.titel }} />
       <Stack.Screen name="ziele" options={{ title: ziele.titel }} />
       <Stack.Screen name="koregulation" options={{ title: koregulation.titel }} />

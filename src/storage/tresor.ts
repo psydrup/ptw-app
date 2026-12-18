@@ -7,19 +7,13 @@
  * Er verlässt das Gerät nie. Ältere, unverschlüsselte Einträge werden weiter
  * gelesen und beim nächsten Speichern verschlüsselt.
  */
-import { xchacha20poly1305 } from "@noble/ciphers/chacha.js";
-import {
-  bytesToHex,
-  bytesToUtf8,
-  concatBytes,
-  hexToBytes,
-  utf8ToBytes,
-} from "@noble/ciphers/utils.js";
-import { getRandomBytes } from "expo-crypto";
-import * as SecureStore from "expo-secure-store";
+import { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
+import { bytesToHex, bytesToUtf8, concatBytes, hexToBytes, utf8ToBytes } from '@noble/ciphers/utils.js';
+import { getRandomBytes } from 'expo-crypto';
+import * as SecureStore from 'expo-secure-store';
 
-const SCHLUESSEL_NAME = "ptw-schluessel";
-const KENNUNG = "enc1:";
+const SCHLUESSEL_NAME = 'ptw-schluessel';
+const KENNUNG = 'enc1:';
 let schluessel: Promise<Uint8Array> | null = null;
 
 function holeSchluessel(): Promise<Uint8Array> {
@@ -47,7 +41,5 @@ export async function entschluesseln(roh: string): Promise<string> {
   if (!roh.startsWith(KENNUNG)) return roh; // alter, unverschlüsselter Eintrag
   const k = await holeSchluessel();
   const bytes = hexToBytes(roh.slice(KENNUNG.length));
-  return bytesToUtf8(
-    xchacha20poly1305(k, bytes.slice(0, 24)).decrypt(bytes.slice(24)),
-  );
+  return bytesToUtf8(xchacha20poly1305(k, bytes.slice(0, 24)).decrypt(bytes.slice(24)));
 }

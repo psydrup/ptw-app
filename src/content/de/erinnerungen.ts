@@ -49,7 +49,7 @@ export const erinnerungen: ErinnerungenInhalt = {
   keineErlaubnis: 'Benachrichtigungen sind nicht erlaubt. Du kannst sie in den Einstellungen deines Handys einschalten.',
   benachrichtigungTitel: 'Deine Mitnahme',
   protokollTitel: 'Mein Protokoll',
-  protokollLeer: 'Hier erscheinen deine früheren Mitnahmen mit Datum.',
+  protokollLeer: 'Hier erscheinen deine früheren Mitnahmen, die neueste zuerst.',
   veraendertLabel: 'Verändert:',
   speichern: 'Speichern',
   abbrechen: 'Abbrechen',

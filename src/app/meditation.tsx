@@ -1,4 +1,5 @@
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -12,15 +13,17 @@ const BEREICHE: UebungsBereich[] = ['wahrnehmen', 'selbstregulation', 'koregulat
 /** Übungen und Meditationen, gegliedert nach Wahrnehmen, Selbstregulation und Koregulation, mit einfachem Player. */
 export default function MeditationSeite() {
   const [aktiv, setAktiv] = useState<Meditation | null>(null);
+  const { bereich } = useLocalSearchParams<{ bereich?: UebungsBereich }>();
+  const nur = bereich && BEREICHE.includes(bereich) ? bereich : null;
   return (
     <Screen>
-      <Text>{inhalt.einleitung}</Text>
+      {nur ? <Stack.Screen options={{ title: inhalt.bereiche[nur].seitenTitel }} /> : <Text>{inhalt.einleitung}</Text>}
       {aktiv?.datei ? <Player key={aktiv.id} meditation={aktiv} /> : null}
-      {BEREICHE.map((b) => {
+      {(nur ? [nur] : BEREICHE).map((b) => {
         const liste = inhalt.liste.filter((m) => m.bereich === b);
         return (
           <View key={b} style={styles.bereich}>
-            <Text art="untertitel">{inhalt.bereiche[b].titel}</Text>
+            {nur ? null : <Text art="untertitel">{inhalt.bereiche[b].titel}</Text>}
             <Text leise>{inhalt.bereiche[b].text}</Text>
             {liste.length === 0 ? (
               <Text art="klein" leise>
@@ -69,16 +72,9 @@ function Player({ meditation }: { meditation: Meditation }) {
   return (
     <Card>
       <Text art="untertitel">{meditation.titel}</Text>
-      <Balken
-        beschriftung={`${mmss(Math.floor(status.currentTime))} / ${mmss(Math.floor(status.duration || 0))}`}
-        prozent={prozent}
-      />
+      <Balken beschriftung={`${mmss(Math.floor(status.currentTime))} / ${mmss(Math.floor(status.duration || 0))}`} prozent={prozent} />
       <View style={styles.reihe}>
-        <Button
-          art="neben"
-          titel={inhalt.zurueck15}
-          onPress={() => player.seekTo(Math.max(0, status.currentTime - 15))}
-        />
+        <Button art="neben" titel={inhalt.zurueck15} onPress={() => player.seekTo(Math.max(0, status.currentTime - 15))} />
         <Button
           titel={status.playing ? inhalt.pause : inhalt.abspielen}
           onPress={() => (status.playing ? player.pause() : player.play())}
@@ -89,6 +85,10 @@ function Player({ meditation }: { meditation: Meditation }) {
 }
 
 const styles = StyleSheet.create({
-  reihe: { flexDirection: 'row', gap: abstand.m, justifyContent: 'space-between' },
+  reihe: {
+    flexDirection: 'row',
+    gap: abstand.m,
+    justifyContent: 'space-between',
+  },
   bereich: { gap: abstand.s },
 });

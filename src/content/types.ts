@@ -62,6 +62,8 @@ export type Modus = {
   titel: string;
   einleitung: string;
   leer: string;
+  /** Optionale Gliederung der Module in Abschnitte (z. B. Regulation). */
+  abschnitte?: { id: string; titel: string; text: string }[];
 };
 
 export type Modul = {
@@ -76,6 +78,8 @@ export type Modul = {
   status: ModulStatus;
   /** Pfad der fertigen Seite (nur bei status "verfuegbar"), z. B. "/selbsteinschaetzung". */
   pfad?: string;
+  /** Abschnitt innerhalb des Bereichs (siehe Modus.abschnitte). */
+  abschnitt?: string;
 };
 
 export type Hilfsangebot = {
@@ -103,6 +107,9 @@ export type AppTexte = {
   keinErsatzHinweis: string;
   hilfeKnopf: string;
   hilfeKnopfKurz: string;
+  notfallkofferKnopf: string;
+  aufnahmenTitel: string;
+  aufnahmenEinleitung: string;
   baldVerfuegbar: string;
   modulBaldText: string;
   zurStartseite: string;
@@ -327,7 +334,6 @@ export type GegengiftKarteInhalt = {
 
 /* ---------- Pause und Atem (Notfall) ---------- */
 
-
 /* ---------- Reparatur ---------- */
 
 /* ---------- Meditationen ---------- */
@@ -360,7 +366,7 @@ export type MeditationenInhalt = {
   pause: string;
   zurueck15: string;
   quelleLabel: string;
-  bereiche: Record<UebungsBereich, { titel: string; text: string; leer: string }>;
+  bereiche: Record<UebungsBereich, { titel: string; seitenTitel: string; text: string; leer: string }>;
   liste: Meditation[];
 };
 
@@ -482,7 +488,6 @@ export type EinfuehrungInhalt = {
 };
 
 /* ---------- Pausen-Vereinbarung, Atmen zu zweit, Anerkennung ---------- */
-
 
 /* ---------- Satzbaukasten und Mentalisieren ---------- */
 

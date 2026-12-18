@@ -1,24 +1,16 @@
-import { useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 
-import { pin as inhalt } from "@/content";
-import { farben } from "@/design";
-import {
-  biometrieAn,
-  biometrieSetzen,
-  biometrieVerfuegbar,
-  pinEntfernen,
-  pinGueltig,
-  pinSetzen,
-  pinVorhanden,
-} from "@/storage";
-import { Button, Card, Chips, PinFeld, Screen, Text } from "@/ui";
+import { pin as inhalt } from '@/content';
+import { farben } from '@/design';
+import { biometrieAn, biometrieSetzen, biometrieVerfuegbar, pinEntfernen, pinGueltig, pinSetzen, pinVorhanden } from '@/storage';
+import { Button, Card, Chips, PinFeld, Screen, Text } from '@/ui';
 
 /** PIN-Sperre ein- und ausschalten oder ändern. */
 export default function PinSeite() {
   const [aktiv, setAktiv] = useState<boolean | null>(null);
-  const [neu, setNeu] = useState("");
-  const [wdh, setWdh] = useState("");
+  const [neu, setNeu] = useState('');
+  const [wdh, setWdh] = useState('');
   const [meldung, setMeldung] = useState<{
     text: string;
     fehler?: boolean;
@@ -36,12 +28,11 @@ export default function PinSeite() {
   );
 
   async function speichern() {
-    if (!pinGueltig(neu))
-      return setMeldung({ text: inhalt.zuKurz, fehler: true });
+    if (!pinGueltig(neu)) return setMeldung({ text: inhalt.zuKurz, fehler: true });
     if (neu !== wdh) return setMeldung({ text: inhalt.ungleich, fehler: true });
     await pinSetzen(neu);
-    setNeu("");
-    setWdh("");
+    setNeu('');
+    setWdh('');
     setEingeben(false);
     setAktiv(true);
     setMeldung({ text: inhalt.gesetzt });
@@ -68,54 +59,36 @@ export default function PinSeite() {
       ))}
       {meldung ? (
         <Card gedaempft>
-          <Text
-            art="textFett"
-            farbe={meldung.fehler ? farben.hilfe : farben.akzent}
-          >
+          <Text art="textFett" farbe={meldung.fehler ? farben.hilfe : farben.akzent}>
             {meldung.text}
           </Text>
         </Card>
       ) : null}
       {eingeben ? (
         <Card>
-          <PinFeld
-            titel={inhalt.neuePin}
-            wert={neu}
-            onAendern={(t) => (setNeu(t), setMeldung(null))}
-            autoFocus
-          />
-          <PinFeld
-            titel={inhalt.wiederholen}
-            wert={wdh}
-            onAendern={(t) => (setWdh(t), setMeldung(null))}
-            onFertig={speichern}
-          />
+          <PinFeld titel={inhalt.neuePin} wert={neu} onAendern={(t) => (setNeu(t), setMeldung(null))} autoFocus />
+          <PinFeld titel={inhalt.wiederholen} wert={wdh} onAendern={(t) => (setWdh(t), setMeldung(null))} onFertig={speichern} />
           <Button titel={inhalt.speichern} onPress={speichern} />
         </Card>
       ) : (
-        <Button
-          titel={aktiv ? inhalt.aendern : inhalt.festlegen}
-          onPress={() => setEingeben(true)}
-        />
+        <Button titel={aktiv ? inhalt.aendern : inhalt.festlegen} onPress={() => setEingeben(true)} />
       )}
       {aktiv && !eingeben && bioMoeglich ? (
         <Card>
           <Chips
             optionen={[
               {
-                id: "bio",
+                id: 'bio',
                 name: inhalt.biometrie,
                 beschreibung: inhalt.biometrieHinweis,
               },
             ]}
-            gewaehlt={bio ? ["bio"] : []}
+            gewaehlt={bio ? ['bio'] : []}
             onUmschalten={bioUmschalten}
           />
         </Card>
       ) : null}
-      {aktiv && !eingeben ? (
-        <Button art="neben" titel={inhalt.entfernen} onPress={ausschalten} />
-      ) : null}
+      {aktiv && !eingeben ? <Button art="neben" titel={inhalt.entfernen} onPress={ausschalten} /> : null}
     </Screen>
   );
 }

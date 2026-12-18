@@ -3,7 +3,7 @@ import type { Href } from 'expo-router';
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { module, texte, type ModusId, type ZielgruppeId } from '@/content';
+import { modi, module, texte, type Modul, type ModusId, type ZielgruppeId } from '@/content';
 import { abstand, farben, radius, schatten } from '@/design';
 
 import { Grafik } from './Grafik';
@@ -14,6 +14,24 @@ type Props = { modus: ModusId; zielgruppe: ZielgruppeId };
 /** Module eines Bereichs als Zeilen: Symbol, Titel, Kurztext, Pfeil. Module mit Status „bald“ ohne Link. */
 export function ModulListe({ modus, zielgruppe }: Props) {
   const imBereich = module.filter((m) => m.modus === modus && m.zielgruppen.includes(zielgruppe));
+  const abschnitte = modi.find((x) => x.id === modus)?.abschnitte;
+  if (!abschnitte) return <Zeilen module={imBereich} />;
+  return (
+    <View style={styles.abschnitte}>
+      {abschnitte.map((a) => (
+        <View key={a.id} style={styles.liste}>
+          <View>
+            <Text art="untertitel">{a.titel}</Text>
+            <Text leise>{a.text}</Text>
+          </View>
+          <Zeilen module={imBereich.filter((m) => m.abschnitt === a.id)} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function Zeilen({ module: imBereich }: { module: Modul[] }) {
   const sichtbar = imBereich.filter((m) => m.status === 'verfuegbar' && m.pfad);
   const bald = imBereich.filter((m) => m.status === 'bald');
   return (
@@ -62,6 +80,7 @@ export function hatModule(modus: ModusId, zielgruppe: ZielgruppeId) {
 
 const styles = StyleSheet.create({
   liste: { gap: abstand.s + 4 },
+  abschnitte: { gap: abstand.l },
   zeile: {
     flexDirection: 'row',
     alignItems: 'center',
