@@ -1,6 +1,6 @@
 import type { Hilfsangebot } from '../types';
 
-/** Hilfsangebote, wie im Buch genannt (Kap. 6 und 11). Bitte regelmäßig prüfen. */
+/** Hilfsangebote. Bitte regelmäßig prüfen. */
 export const hilfsangebote: Hilfsangebot[] = [
   {
     name: 'Telefonseelsorge',

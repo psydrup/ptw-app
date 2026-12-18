@@ -3,15 +3,10 @@ import type { UeberInhalt } from '../types';
 export const ueber: UeberInhalt = {
   titel: 'Über die App',
   absaetze: [
-    '„Füreinander da“ begleitet das gleichnamige Buch von Uwe Waldmann, Psychologischer Psychotherapeut in Würzburg. Die App hilft, das Gelesene in den Alltag zu holen: vorbereiten, im Alltag üben und im Konflikt wieder zueinanderfinden.',
-    'Die App ist kostenlos, ohne Werbung, ohne Konto und ohne Tracking. Alles, was du einträgst, bleibt auf deinem Gerät.',
+    'Die PTW App begleitet dich während deiner Psychotherapie in der Praxis Psychotherapie Waldmann. Sie bietet Übungen und Arbeitsblätter für die Zeit zwischen den Sitzungen.',
+    'Die App ist eine Begleitung zur Therapie und ersetzt sie nicht. Sie stellt keine Diagnosen und wertet nichts aus.',
+    'Es gibt keine Werbung, kein Konto und kein Tracking. Alles, was du einträgst, bleibt auf deinem Gerät.',
   ],
-  buchTitel: 'Das Buch',
-  buchText: 'Ausführlich erklärt sind alle Gedanken dieser App im Buch „Füreinander da“. Informationen zum Erscheinen folgen.',
-  unterstuetzenTitel: 'Unterstützen',
-  unterstuetzenText: 'Wenn dir die App hilft und du ihre Weiterentwicklung unterstützen möchtest, freue ich mich über einen freiwilligen Beitrag.',
-  unterstuetzenLink: '',
-  unterstuetzenKnopf: 'Freiwillig unterstützen',
   quellenTitel: 'Quellen und Lizenzen',
   quellen: [
     {

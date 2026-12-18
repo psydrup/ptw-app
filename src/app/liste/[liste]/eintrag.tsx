@@ -130,14 +130,16 @@ function Regler({ feld, wert, onAendern }: { feld: ListenFeld; wert?: string; on
       ) : null}
       <Slider
         accessibilityLabel={feld.titel}
-        minimumValue={r.min}
-        maximumValue={r.max}
+        // Der Regler läuft intern ab 0: Die Web-Version setzt einen Startwert 0 sonst auf das Minimum.
+        minimumValue={0}
+        maximumValue={r.max - r.min}
         step={1}
-        value={zahl}
-        onValueChange={(w) => onAendern(String(Math.round(w)))}
+        value={zahl - r.min}
+        onValueChange={(w) => onAendern(String(Math.round(w) + r.min))}
         minimumTrackTintColor={farben.akzent}
         maximumTrackTintColor={farben.rand}
         thumbTintColor={farben.akzent}
+        style={styles.regler}
       />
       <View style={styles.skala}>
         <Text art="klein" leise>
@@ -161,4 +163,5 @@ const styles = StyleSheet.create({
   abschnitt: { marginTop: abstand.m },
   knoepfe: { flexDirection: 'row', gap: abstand.m, justifyContent: 'space-between' },
   skala: { flexDirection: 'row', justifyContent: 'space-between' },
+  regler: { width: '100%', height: 44 },
 });

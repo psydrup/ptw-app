@@ -3,13 +3,13 @@ import type { GebrauchsanweisungInhalt } from '../types';
 /**
  * Meine Gebrauchsanweisung (Kapitel 5, 14 und 15 des Buchs sowie Arbeitsblatt
  * „Regulation in Beziehung“). Aufbau nach Vorgabe des Autors:
- * Streit → Trigger → Kernthema → Gefühl → Bedürfnis → Gegengift.
+ * Situation → Trigger → Kernthema → Gefühl → Bedürfnis → Gegengift.
  */
 export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
   titel: 'Meine Gebrauchsanweisung',
   einleitung: [
     'Es gibt unzählige Trigger, aber meist nur wenige Kernthemen. Hier hältst du sie fest, zusammen mit dem, was dir dann wirklich hilft.',
-    'Am besten gehst du von einem konkreten Streit aus. Du kannst jeden Eintrag später wieder öffnen und nachschärfen, wenn du merkst, dass der eigentliche Satz noch etwas tiefer liegt.',
+    'Am besten gehst du von einer konkreten Situation aus, in der du getriggert warst: ein Streit, eine Bemerkung, ein Blick oder eine Erinnerung. Du kannst jeden Eintrag später wieder öffnen und nachschärfen, wenn du merkst, dass der eigentliche Satz noch etwas tiefer liegt.',
   ],
   kernthemenTitel: 'Meine Kernthemen',
   kernthemenLeer: 'Noch kein Kernthema eingetragen.',
@@ -20,13 +20,13 @@ export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
   eintragTitel: 'Kernthema',
   felder: {
     streit: {
-      titel: '1. Der Streit',
-      hinweis: 'Beschreibe kurz den letzten Streit oder eine Situation, in der du getriggert warst.',
+      titel: '1. Die Situation',
+      hinweis: 'Beschreibe kurz eine Situation, in der du getriggert warst.',
       beispiel: 'Zum Beispiel: Sonntagabend, es ging eigentlich um den Einkauf …',
     },
     ausloeser: {
       titel: '2. Was hat mich getriggert?',
-      hinweis: 'Was genau hat der andere gesagt oder getan? Zähle die verschiedenen Trigger auf, einen pro Zeile.',
+      hinweis: 'Was genau hat dich getriggert? Was wurde gesagt oder getan, was hast du gesehen oder gehört? Zähle die verschiedenen Trigger auf, einen pro Zeile.',
       beispiel: 'Zum Beispiel: „Das ist doch nicht so schlimm.“ / laute Stimme / ist aus dem Zimmer gegangen',
     },
     kernsatz: {
@@ -95,7 +95,7 @@ export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
     hinweis: 'Optional: Woran würdest du merken, dass jemand in deiner Sprache spricht?',
   },
   teilenHinweis:
-    'Deine Gebrauchsanweisung bleibt auf diesem Gerät. Das Teilen per QR-Code mit dem Menschen an deiner Seite kommt in einem späteren Schritt.',
+    'Deine Gebrauchsanweisung bleibt auf diesem Gerät.',
   speichern: 'Speichern',
   abbrechen: 'Abbrechen',
   loeschen: 'Kernthema löschen',

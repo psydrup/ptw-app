@@ -18,5 +18,4 @@ export { skills } from './skills';
 export { einfuehrung } from './einfuehrung';
 export { satzbaukasten } from './satzbaukasten';
 export { infos } from './infos';
-export { professionelleHilfe } from './professionelleHilfe';
 export { infoFenster } from './infoFenster';

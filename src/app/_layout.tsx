@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, View } from 'react-native';
 
-import { gebrauchsanweisung, gegengiftKarte, meditationen, ressourcen, selbsteinschaetzung, sicherung, texte, pin, toleranzfenster, skills, satzbaukasten, einfuehrung, professionelleHilfe } from '@/content';
+import { gebrauchsanweisung, gegengiftKarte, meditationen, ressourcen, selbsteinschaetzung, sicherung, texte, pin, toleranzfenster, skills, satzbaukasten, einfuehrung } from '@/content';
 import { farben } from '@/design';
 import { pinVorhanden } from '@/storage';
 import { InfoFensterRahmen, KopfKnoepfe, PinSperre } from '@/ui';
@@ -65,7 +65,6 @@ function Inhalt() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="meditation" options={{ title: meditationen.titel }} />
       <Stack.Screen name="gegengift" options={{ title: gegengiftKarte.titel }} />
-      <Stack.Screen name="professionelle-hilfe" options={{ title: professionelleHilfe.titel }} />
       <Stack.Screen name="ueber" options={{ title: texte.ueberDieApp }} />
       <Stack.Screen name="hilfe" options={{ title: texte.hilfeTitel, headerRight: () => null }} />
       <Stack.Screen name="willkommen" options={{ title: texte.willkommenTitel }} />

@@ -3,11 +3,8 @@ import type { AppTexte } from '../types';
 /** Allgemeine Texte der Oberfläche. */
 export const texte: AppTexte = {
   appName: 'PTW App',
-  untertitel: 'Begleitung zum Buch',
-  begruessung:
-    'Schön, dass ihr da seid. Diese App begleitet euch im Alltag mit den Gedanken und Übungen aus dem Buch „Füreinander da“.',
   datenHinweis:
-    'Alles, was ihr hier eintragt, bleibt auf diesem Gerät. Es gibt kein Konto, keinen Server und kein Tracking.',
+    'Alles, was du hier einträgst, bleibt auf diesem Gerät. Es gibt kein Konto, keinen Server und kein Tracking.',
   keinErsatzHinweis:
     'Die App ist eine Begleitung. Sie ersetzt keine Beratung, Therapie oder ärztliche Hilfe.',
   hilfeKnopf: 'Hilfe in Krisen',
@@ -21,27 +18,19 @@ export const texte: AppTexte = {
   impressum: 'Impressum',
   datenschutz: 'Datenschutz',
   datenschutzText: [
-    'Diese App speichert eure Einträge ausschließlich auf eurem Gerät (im Browser bzw. in der App). Es werden keine persönlichen Daten an uns oder an Dritte übertragen.',
+    'Diese App speichert deine Einträge ausschließlich auf deinem Gerät (im Browser bzw. in der App). Es werden keine persönlichen Daten an die Praxis oder an Dritte übertragen.',
     'Es gibt keine Registrierung, keine Werbung, keine Analyse- oder Tracking-Dienste.',
-    'Wenn ihr etwas teilt, steckt der Inhalt im QR-Code bzw. im Teil des Links nach dem #-Zeichen. Dieser Teil wird beim Öffnen nicht an den Webserver übertragen. Wer einen solchen Link per Messenger verschickt, gibt den Inhalt allerdings an diesen Messenger weiter.',
-    'Wenn ihr den Browserspeicher löscht oder die App deinstalliert, sind eure Einträge weg. Unter „Meine Daten“ könnt ihr deshalb eine Sicherung als Datei speichern und wieder einspielen.',
+    'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du deshalb eine Sicherung als Datei speichern und wieder einspielen.',
   ],
   hilfeTitel: 'Hilfe in Krisen',
   hilfeEinleitung:
-    'Ihr müsst schwierige Zeiten nicht allein tragen. Diese Stellen sind rund um die Uhr erreichbar, kostenfrei und auf Wunsch anonym.',
+    'Du musst schwierige Zeiten nicht allein tragen. Diese Stellen sind rund um die Uhr erreichbar, kostenfrei und auf Wunsch anonym.',
   hilfeNotfall: 'In akuter Gefahr: Notruf 112 (Rettung) oder 110 (Polizei).',
   hilfeBeratung:
-    'Wenn sich eure Konflikte häufen oder einer von euch an Trennung denkt, holt euch lieber früh als spät Unterstützung, zum Beispiel in einer Paarberatung.',
+    'Wenn es dir zwischen den Sitzungen schlechter geht, sprich es in der nächsten Sitzung an oder melde dich in der Praxis.',
   willkommenTitel: 'Willkommen',
   willkommenText:
-    'Diese App begleitet dich mit Gedanken und Übungen aus dem Buch „Füreinander da“. Alles, was du einträgst, bleibt auf diesem Gerät.',
-  willkommenFrage: 'Was passt gerade zu dir?',
-  willkommenHinweis: 'Du kannst die Auswahl später unter „Infos“ jederzeit ändern.',
-  auswahlAendern: 'Auswahl ändern',
-  teilen: 'Teilen',
-  aufbauTitel: 'So ist die App aufgebaut',
+    'Diese App begleitet dich während deiner Psychotherapie in der Praxis Psychotherapie Waldmann. Hier findest du Übungen und Arbeitsblätter für die Zeit zwischen den Sitzungen. Alles, was du einträgst, bleibt auf diesem Gerät.',
   autoGespeichert: 'Alles wird automatisch auf diesem Gerät gespeichert.',
-  teilenBald:
-    'Bald kannst du hier auswählen, was du mit dem Menschen an deiner Seite teilen möchtest, zum Beispiel Kernthemen, Beschützer oder Ressourcen. Das geschieht per QR-Code von Handy zu Handy, ohne Server.',
   ueberDieApp: 'Über die App',
 };

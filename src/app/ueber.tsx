@@ -2,9 +2,9 @@ import { Linking } from 'react-native';
 
 import { ueber as inhalt } from '@/content';
 import { farben } from '@/design';
-import { Button, Card, Screen, Text } from '@/ui';
+import { Card, Screen, Text } from '@/ui';
 
-/** Über die App: Buch, freiwilliges Unterstützen, Quellen. */
+/** Über die App: kurze Beschreibung und Quellen. */
 export default function Ueber() {
   return (
     <Screen>
@@ -12,21 +12,6 @@ export default function Ueber() {
       {inhalt.absaetze.map((a) => (
         <Text key={a}>{a}</Text>
       ))}
-      <Card>
-        <Text art="untertitel">{inhalt.buchTitel}</Text>
-        <Text>{inhalt.buchText}</Text>
-      </Card>
-      {inhalt.unterstuetzenLink ? (
-        <Card>
-          <Text art="untertitel">{inhalt.unterstuetzenTitel}</Text>
-          <Text>{inhalt.unterstuetzenText}</Text>
-          <Button
-            art="neben"
-            titel={inhalt.unterstuetzenKnopf}
-            onPress={() => Linking.openURL(inhalt.unterstuetzenLink)}
-          />
-        </Card>
-      ) : null}
       {inhalt.quellen.length > 0 && (
         <Card gedaempft>
           <Text art="textFett">{inhalt.quellenTitel}</Text>

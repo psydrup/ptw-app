@@ -99,8 +99,6 @@ export type Anbieter = {
 
 export type AppTexte = {
   appName: string;
-  untertitel: string;
-  begruessung: string;
   datenHinweis: string;
   keinErsatzHinweis: string;
   hilfeKnopf: string;
@@ -119,13 +117,7 @@ export type AppTexte = {
   hilfeBeratung: string;
   willkommenTitel: string;
   willkommenText: string;
-  willkommenFrage: string;
-  willkommenHinweis: string;
-  auswahlAendern: string;
-  teilen: string;
-  aufbauTitel: string;
   autoGespeichert: string;
-  teilenBald: string;
   ueberDieApp: string;
 };
 
@@ -316,13 +308,7 @@ export type SicherungInhalt = {
 export type UeberInhalt = {
   titel: string;
   absaetze: string[];
-  buchTitel: string;
-  buchText: string;
-  unterstuetzenTitel: string;
-  unterstuetzenText: string;
   /** Spendenlink (z. B. PayPal oder Ko-fi). Leer = Abschnitt ausblenden. */
-  unterstuetzenLink: string;
-  unterstuetzenKnopf: string;
   quellenTitel: string;
   /** Quellenangaben für fremde Inhalte (z. B. Audios), mit Lizenz. */
   quellen: { titel: string; text: string; link?: string }[];
@@ -543,14 +529,11 @@ export type ProfiHilfeInhalt = {
 export type SeitenInfo = {
   /** Kurze Erklärung. Bei Übungen ohne Text wird der Untertitel der Übung genommen. */
   text?: string;
-  /** Bezug zum Buch, z. B. „Kapitel 5, Wunde Punkte“. */
-  buch?: string;
   /** Was vorher hilfreich oder nötig ist, mit Link dorthin. */
   vorher?: { text: string; pfad: string };
 };
 
 export type InfoFensterInhalt = {
-  buchLabel: string;
   vorherLabel: string;
   los: string;
   infoKnopf: string;

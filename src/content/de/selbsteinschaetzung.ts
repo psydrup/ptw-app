@@ -1,7 +1,7 @@
 import type { SelbsteinschaetzungInhalt } from '../types';
 
 /**
- * Selbsteinschätzung Anker / Insel / Welle (nach Kapitel 4 und 8 des Buchs).
+ * Selbsteinschätzung Anker / Insel / Welle.
  *
  * ENTWURF zur Durchsicht durch den Autor. Die Aussagen können frei geändert,
  * ergänzt oder umsortiert werden. Jede Aussage gehört zu genau einem Stil.
@@ -15,12 +15,12 @@ import type { SelbsteinschaetzungInhalt } from '../types';
 export const selbsteinschaetzung: SelbsteinschaetzungInhalt = {
   titel: 'Anker, Insel, Welle',
   einleitung: [
-    'Im Buch beschreibe ich drei Bilder dafür, wie wir Nähe erleben und wie wir uns schützen, wenn es schwierig wird: den Anker, die Insel und die Welle.',
+    'Es gibt drei Bilder dafür, wie wir Nähe erleben und wie wir uns schützen, wenn es schwierig wird: den Anker, die Insel und die Welle.',
     'Die folgenden 18 Aussagen helfen dir, dich selbst einzuschätzen. Denk dabei an nahe Beziehungen, an deine Partnerschaft oder, wenn du gerade keine hast, an frühere Beziehungen und Menschen, die dir nahestehen. Es gibt kein Richtig und kein Falsch. Antworte so, wie es meistens ist, nicht so, wie du gern wärst.',
     'Das dauert etwa fünf Minuten. Dein Ergebnis wird nur auf diesem Gerät gespeichert. Du kannst die Einschätzung jederzeit wiederholen und sehen, wie sich dein Bild verändert.',
   ],
   hinweis:
-    'Dies ist kein wissenschaftlicher Test und keine Diagnose. Kein Stil ist besser als ein anderer, und fast alle Menschen tragen Anteile von allen drei in sich. Benutzt die Bilder bitte nicht als Etikett für den anderen.',
+    'Dies ist kein wissenschaftlicher Test und keine Diagnose. Kein Stil ist besser als ein anderer, und fast alle Menschen tragen Anteile von allen drei in sich. Bitte benutze die Bilder nicht als Etikett für andere Menschen.',
   starten: 'Einschätzung beginnen',
   wiederholen: 'Einschätzung wiederholen',
   skala: [

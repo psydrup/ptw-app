@@ -9,12 +9,6 @@ export const infos: InfosInhalt = {
       titel: 'Hilfe',
       eintraege: [
         { id: 'hilfe', titel: 'Hilfe in Krisen', kurz: 'Notruf und Telefone, rund um die Uhr', pfad: '/hilfe' },
-        {
-          id: 'profi',
-          titel: 'Professionelle Hilfe',
-          kurz: 'Paarberatung oder Therapie in eurer Nähe finden',
-          pfad: '/professionelle-hilfe',
-        },
       ],
     },
     {
@@ -28,9 +22,9 @@ export const infos: InfosInhalt = {
     {
       titel: 'Über die App',
       eintraege: [
-        { id: 'ueber', titel: 'Über die App', kurz: 'Zum Buch und zur App', pfad: '/ueber' },
+        { id: 'ueber', titel: 'Über die App', kurz: 'Wozu die App da ist', pfad: '/ueber' },
         { id: 'impressum', titel: 'Impressum', kurz: 'Wer hinter der App steht', pfad: '/impressum' },
-        { id: 'datenschutz', titel: 'Datenschutz', kurz: 'Eure Daten bleiben auf diesem Gerät', pfad: '/datenschutz' },
+        { id: 'datenschutz', titel: 'Datenschutz', kurz: 'Deine Daten bleiben auf diesem Gerät', pfad: '/datenschutz' },
       ],
     },
   ],

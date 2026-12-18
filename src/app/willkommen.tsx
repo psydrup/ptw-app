@@ -23,7 +23,6 @@ export default function Willkommen() {
       <Text art="titel">{texte.appName}</Text>
       <Text>{texte.willkommenText}</Text>
 
-      <Text art="untertitel">{texte.willkommenFrage}</Text>
       {zielgruppen
         .filter((z) => z.aktiv)
         .map((z, i) => (
@@ -34,9 +33,6 @@ export default function Willkommen() {
             </Text>
           </View>
         ))}
-      <Text art="klein" leise style={styles.mitte}>
-        {texte.willkommenHinweis}
-      </Text>
     </Screen>
   );
 }

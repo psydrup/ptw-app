@@ -1,10 +1,10 @@
 import type { RessourcenInhalt } from '../types';
 
-/** Ressourcenliste (Kapitel zu Ressourcen und Regulation). ENTWURF zur Durchsicht. */
+/** Ressourcenliste. ENTWURF zur Durchsicht. */
 export const ressourcen: RessourcenInhalt = {
   titel: 'Meine Ressourcen',
   einleitung: [
-    'Ressourcen sind alles, was dich stärkt und dir hilft, wieder zu dir zu finden. Wir sammeln sie hier, damit du dich in schwierigen Momenten an sie erinnern kannst. Sie helfen dir, in dir selbst und in eurer Beziehung Halt zu finden und den anderen wieder besser zu sehen.',
+    'Ressourcen sind alles, was dich stärkt und dir hilft, wieder zu dir zu finden. Wir sammeln sie hier, damit du dich in schwierigen Momenten an sie erinnern kannst. Sie helfen dir, in dir selbst Halt zu finden.',
     'Schreib in jeden Bereich, was dir einfällt, gern eine Sache pro Zeile. Es muss nicht vollständig sein.',
   ],
   gruppen: [
@@ -23,29 +23,6 @@ export const ressourcen: RessourcenInhalt = {
         { id: 'faehigkeiten', titel: 'Fähigkeiten', hinweis: 'Was kannst du gut? Was hast du schon gemeistert?' },
         { id: 'werte', titel: 'Werte', hinweis: 'Was ist dir wichtig im Leben?' },
         { id: 'sinn', titel: 'Sinn und Halt', hinweis: 'Was trägt dich? Glaube, Spiritualität, eine Überzeugung.' },
-      ],
-    },
-    {
-      id: 'anderer',
-      titel: 'Im anderen',
-      einleitung: 'Damit du den Menschen an deiner Seite auch in schwierigen Momenten wieder sehen kannst.',
-      zielgruppen: ['paare'],
-      bereiche: [
-        { id: 'liebe', titel: 'Was ich an dir liebe', hinweis: 'Eigenschaften, Gesten, Kleinigkeiten.' },
-        { id: 'staerken', titel: 'Deine Stärken', hinweis: 'Was kannst du gut? Was bewundere ich an dir?' },
-        { id: 'tutFuerMich', titel: 'Was du für mich tust', hinweis: 'Großes und Kleines, oft Selbstverständliches.' },
-        { id: 'besteSeite', titel: 'Wenn ich dich von deiner besten Seite erlebe', hinweis: 'Momente, in denen ich dich ganz bei dir erlebe.' },
-      ],
-    },
-    {
-      id: 'wir',
-      titel: 'In unserer Beziehung',
-      einleitung: 'Was euch verbindet und was ihr schon gemeinsam getragen habt.',
-      zielgruppen: ['paare'],
-      bereiche: [
-        { id: 'momente', titel: 'Besondere Momente', hinweis: 'Erinnerungen, an die du gern zurückdenkst.' },
-        { id: 'geschafft', titel: 'Was wir schon geschafft haben', hinweis: 'Krisen, Umzüge, Abschiede, Projekte, die ihr zusammen bewältigt habt.' },
-        { id: 'verbindet', titel: 'Was uns verbindet', hinweis: 'Gemeinsame Werte, Rituale, Humor, Träume.' },
       ],
     },
   ],

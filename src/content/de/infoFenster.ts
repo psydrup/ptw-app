@@ -1,54 +1,44 @@
 import type { InfoFensterInhalt } from '../types';
 
 /**
- * Info-Fenster beim ersten Öffnen. ENTWURF, bitte gegenlesen (vor allem die Kapitelangaben).
- * Schlüssel ist der Pfad der Seite. Fehlt `text`, zeigt eine Übung ihren Untertitel.
+ * Info-Fenster beim ersten Öffnen einer Seite. ENTWURF zur Durchsicht durch Uwe.
+ * Schlüssel ist der Pfad der Seite.
  */
 export const infoFenster: InfoFensterInhalt = {
-  buchLabel: 'Im Buch',
   vorherLabel: 'Hilfreich vorher',
   los: 'Los geht’s',
   infoKnopf: 'Was ist das?',
   seiten: {
-    /* ---------- Vorbereiten ---------- */
+    /* ---------- Entdecken ---------- */
+    '/liste/anteile': {
+      text: 'In uns gibt es Beschützer und verletzte Anteile. Mit dieser Übung lernst du sie kennen und kannst nach und nach eine bessere Beziehung zu ihnen entwickeln.',
+    },
     '/selbsteinschaetzung': {
       text: 'Hier findest du heraus, wie du in Beziehungen auf Nähe und Stress antwortest: eher wie ein Anker, eine Insel oder eine Welle. Das ist keine Diagnose, sondern ein Hinweis, welche Übungen und Meditationen gut zu dir passen. Du kannst die Einschätzung jederzeit wiederholen.',
-      buch: 'Kapitel 4, Wie wir lieben lernen, und Kapitel 8, Anker, Insel, Welle',
     },
     '/gebrauchsanweisung': {
-      text: 'Hier sammelst du deine Kernthemen: Was bei dir Streit auslöst (Trigger), welcher Satz über dich dann berührt wird, welche Gefühle darunter liegen, welches Grundbedürfnis unerfüllt ist und was dir dann hilft (Gegengift). Viele andere Bereiche der App bauen darauf auf.',
-      buch: 'Kapitel 5, Wunde Punkte, Kapitel 14, Der passende Schlüssel, und Kapitel 15, Eure Gebrauchsanweisung',
+      text: 'Hier sammelst du deine Kernverletzungen: was dich triggert, welcher Satz über dich dann berührt wird, welche Gefühle darunter liegen, welches Grundbedürfnis unerfüllt ist und was dir dann hilft (Gegengift).',
     },
     '/ressourcen': {
-      text: 'Ressourcen sind alles, was dich und euch trägt: Menschen, Fähigkeiten, Werte, schöne Momente. In schwierigen Zeiten fällt es schwer, daran zu denken. Deshalb sammelst du sie jetzt, in ruhigen Zeiten.',
-      buch: 'Kapitel 18, Was ein Paar trägt: Ressourcen',
+      text: 'Ressourcen sind alles, was dich trägt: Menschen, Fähigkeiten, Werte, schöne Momente. In schwierigen Zeiten fällt es schwer, daran zu denken. Deshalb sammelst du sie jetzt, in ruhigen Zeiten.',
     },
 
-    /* ---------- Alltag ---------- */
+    /* ---------- Regulation ---------- */
     '/meditation': {
-      text: 'Die Meditationen helfen dir, dein Nervensystem zu beruhigen und dich selbst zu halten. Die Marken Insel und Welle zeigen, welche besonders gut zu deinem Stil passt.',
-      buch: 'Kapitel 13, Einander halten und sich selbst halten',
+      text: 'Die Übungen zum Anhören helfen dir, dein Nervensystem zu beruhigen und bei dir anzukommen. Die Marken Insel und Welle zeigen, welche besonders gut zu deinem Stil passt.',
     },
-
-    /* ---------- Konflikt ---------- */
     '/gegengift': {
-      text: 'Hier siehst du die Gegengifte zu euren Kernthemen auf einen Blick: deine eigenen und die, die der andere mit dir geteilt hat. Im Streit kannst du die passende Karte groß zeigen.',
-      buch: 'Kapitel 5, Wunde Punkte (Ein erster Blick auf das Gegengift), und Kapitel 14, Der passende Schlüssel',
-      vorher: {
-        text: 'Kernthemen und Gegengifte eintragen',
-        pfad: '/gebrauchsanweisung',
-      },
+      text: 'Hier siehst du die Gegengifte zu deinen Kernverletzungen auf einen Blick. Tippe eine Karte an, um sie groß zu zeigen.',
+      vorher: { text: 'Kernverletzungen und Gegengifte eintragen', pfad: '/gebrauchsanweisung' },
     },
     '/toleranzfenster': {
       text: 'Wie angespannt bist du gerade? Im Toleranzfenster kannst du fühlen und klar denken. Wenn du deinen Zustand kennst, findest du leichter, was dir jetzt hilft. Skills, die dir geholfen haben, erscheinen hier zuerst.',
     },
-    '/satzbaukasten': {
-      text: 'Im Streit kommen oft Vorwürfe heraus, hinter denen Beschützer stehen. Der Satzbaukasten hilft dir, stattdessen über das zu sprechen, was darunter liegt: was passiert ist, was du eigentlich fühlst, was du brauchst und worum du bittest.',
-      buch: 'Kapitel 2, Was wir brauchen, und Kapitel 7, Das Ebenenmodell',
+    '/skills': {
+      text: 'Hier findest du alle Skills. Probiere sie aus und markiere, ob sie dir geholfen haben. Hilfreiche Skills schlägt dir das Toleranzfenster dann zuerst vor.',
     },
-
-    /* ---------- Versöhnung ---------- */
-
-    /* ---------- Übungen für Paare (Text = Untertitel der Übung) ---------- */
+    '/satzbaukasten': {
+      text: 'Wenn es schwierig wird, kommen oft Vorwürfe heraus, hinter denen Beschützer stehen. Der Satzbauer hilft dir, stattdessen über das zu sprechen, was darunter liegt: was passiert ist, was du eigentlich fühlst, was du brauchst und worum du bittest.',
+    },
   },
 };

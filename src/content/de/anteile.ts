@@ -6,8 +6,8 @@ export const anteile: ListenInhalt = {
   titel: 'Meine inneren Anteile',
   grafik: 'modul-beschuetzer',
   einleitung: [
-    'In uns gibt es verschiedene Anteile: solche, die uns antreiben, schützen oder zurückziehen, und solche, die alte Verletzungen tragen. Jeder Anteil hat eine gute Absicht, auch wenn sein Verhalten uns manchmal im Weg steht.',
-    'Hier kannst du deine Anteile sammeln und mit Neugier kennenlernen. Was du einträgst, kannst du in die Therapie mitbringen.',
+    'In uns gibt es verschiedene Anteile. Beschützer wollen verhindern, dass alte Wunden wieder wehtun: Sie treiben an, kontrollieren, lenken ab oder ziehen sich zurück. Verletzte Anteile (Exiles) tragen alten Schmerz, Angst oder Scham.',
+    'Mit dieser Übung lernst du deine Anteile kennen, um nach und nach eine bessere Beziehung zu ihnen zu entwickeln. Was du einträgst, kannst du in die Therapie mitbringen.',
   ],
   felder: [
     {
@@ -41,19 +41,8 @@ export const anteile: ListenInhalt = {
       regler: { min: -10, max: 10, start: 0, links: '-10 Ablehnung', mitte: '0', rechts: '10 Zuwendung' },
     },
   ],
-  vorschlaegeTitel: 'Häufige Anteile',
-  vorschlaege: [
-    { name: 'Der innere Kritiker', beschreibung: 'treibt an, keine Fehler zu machen, damit wir keine Scham spüren müssen' },
-    { name: 'Der Antreiber', beschreibung: 'sagt, wir müssten uns mehr anstrengen und alles allein schaffen' },
-    { name: 'Der Kontrollierende', beschreibung: 'will alles im Blick behalten' },
-    { name: 'Der Kümmerer', beschreibung: 'sorgt sich um die Gefühle der anderen' },
-    { name: 'Der Wachsame', beschreibung: 'registriert jede Stimmung und jeden Tonfall' },
-    { name: 'Der Vermeidende', beschreibung: 'hält Nähe, Konflikte oder Gefühle auf Abstand' },
-    { name: 'Der Ablenker', beschreibung: 'holt uns weg vom Schmerz: Handy, Serien, Arbeit, Essen' },
-    { name: 'Die Wut', beschreibung: 'schleudert den Schmerz nach außen, damit er innen nicht gespürt werden muss' },
-    { name: 'Der Rückzug', beschreibung: 'bringt uns in Sicherheit, wenn es zu viel wird' },
-    { name: 'Das verletzte Kind', beschreibung: 'trägt alten Schmerz, Angst oder Scham' },
-  ],
+  vorschlaegeTitel: '',
+  vorschlaege: [],
   leer: 'Noch kein Anteil eingetragen.',
   neu: 'Anteil hinzufügen',
   eintragTitel: 'Anteil',
