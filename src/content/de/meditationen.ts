@@ -39,13 +39,13 @@ export const meditationen: MeditationenInhalt = {
     },
     selbstregulation: {
       titel: 'Selbstregulation',
-      seitenTitel: 'Meditationen',
+      seitenTitel: 'Selbstregulationsübungen',
       text: 'Dich selbst beruhigen und halten.',
       leer: 'Übungen folgen.',
     },
     koregulation: {
       titel: 'Koregulation',
-      seitenTitel: 'Übungen zur Koregulation',
+      seitenTitel: 'Koregulationsübungen',
       text: 'Ruhe und Halt in Verbindung mit anderen finden.',
       leer: 'Übungen folgen.',
     },
