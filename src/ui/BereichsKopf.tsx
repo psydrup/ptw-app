@@ -2,7 +2,7 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { texte } from '@/content';
-import { abstand, farben, radius } from '@/design';
+import { abstand, farben } from '@/design';
 import { MITNAHMEN_LEER, type MitnahmenDaten } from '@/logik/mitnahmen';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
 
