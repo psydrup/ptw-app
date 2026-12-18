@@ -15,3 +15,4 @@ export { Ebenen, Kreislauf } from './Schaubilder';
 export { PinFeld } from './PinFeld';
 export { PinSperre } from './PinSperre';
 export { InfoFensterRahmen, useInfoFenster } from './InfoFenster';
+export { SkillKarte } from './SkillKarte';

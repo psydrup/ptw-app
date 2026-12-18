@@ -5,4 +5,5 @@ export const SCHLUESSEL = {
   gebrauchsanweisung: 'gebrauchsanweisung',
   ressourcen: 'ressourcen',
   infoGesehen: 'info-gesehen',
+  skillBewertungen: 'skill-bewertungen',
 } as const;

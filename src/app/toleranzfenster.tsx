@@ -1,62 +1,72 @@
 import Slider from '@react-native-community/slider';
 import type { Href } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { toleranzfenster as inhalt, type ToleranzBereich } from '@/content';
+import { skills, toleranzfenster as inhalt, type ToleranzBereich } from '@/content';
 import { abstand, farben, radius, zonenFarben } from '@/design';
 import { listenSchluessel, type ListenEintrag } from '@/logik/liste';
-import { useGespeichert } from '@/storage';
-import { Card, Chips, Screen, Text } from '@/ui';
+import { bereichFuer, bewerten, skillsFuer, type SkillBewertungen } from '@/logik/skills';
+import { SCHLUESSEL, useGespeichert } from '@/storage';
+import { Card, Chips, Screen, SkillKarte, Text } from '@/ui';
 
-const ZONE = 64;
+const ZONE = 56;
+/** So viele Vorschläge je Art, bevor „Weitere anzeigen“ erscheint. */
+const ERSTE = 3;
+const ZONEN: ToleranzBereich[] = ['hoch', 'mittel', 'niedrig', 'ab'];
 
-const { min, max, unten, rand, ausserhalb } = inhalt.grenzen;
+const { min, max, ab, niedrig, mittel } = inhalt.grenzen;
 
-/** Welcher Bereich passt zum Wert? */
-function bereichFuer(wert: number): ToleranzBereich {
-  if (wert >= ausserhalb) return 'ueber';
-  if (wert <= unten) return 'unter';
-  if (wert >= rand) return 'rand';
-  return 'fenster';
-}
-
-/** Abstand des Punkts von oben im Bild: oben Übererregung, Mitte Fenster, unten Untererregung (je ZONE Pixel). */
+/** Abstand des Punkts von oben: vier gleich hohe Streifen, darin linear nach dem Wert. */
 function punktY(wert: number) {
-  const obenGrenze = ausserhalb - 0.5;
-  const untenGrenze = unten + 0.5;
-  const rein = (x: number, von: number, bis: number) => (x - von) / (bis - von);
-  if (wert > obenGrenze) return ZONE * (1 - rein(wert, obenGrenze, max)) * 0.85 + 8;
-  if (wert < untenGrenze) return 2 * ZONE + ZONE * rein(untenGrenze - wert, 0, untenGrenze - min) * 0.7 + 8;
-  return ZONE + ZONE * (1 - rein(wert, untenGrenze, obenGrenze));
+  const streifen: [number, number][] = [
+    [max, mittel + 1],
+    [mittel, niedrig + 1],
+    [niedrig, ab + 1],
+    [ab, min],
+  ];
+  const i = ZONEN.indexOf(bereichFuer(wert, inhalt.grenzen));
+  const [oben, unten] = streifen[i];
+  const anteil = oben === unten ? 0.5 : (oben - wert) / (oben - unten);
+  return i * ZONE + 6 + anteil * (ZONE - 34);
 }
 
-/** Toleranzfenster: Wert von -5 bis 10 einstellen und sehen, was jetzt hilft. */
+/** Toleranzfenster: Wert von -5 bis 10 einstellen und passende Skills sehen. */
 export default function ToleranzfensterSeite() {
-  const { wert: beschuetzer } = useGespeichert<ListenEintrag[]>(listenSchluessel('anteile'), []);
+  const { wert: anteile } = useGespeichert<ListenEintrag[]>(listenSchluessel('anteile'), []);
+  const { wert: bewertungen, setzen } = useGespeichert<SkillBewertungen>(SCHLUESSEL.skillBewertungen, {});
   const [wert, setWert] = useState(3);
   const [aktiver, setAktiver] = useState<string | null>(null);
   const [gefuehle, setGefuehle] = useState<string[]>([]);
+  const [alle, setAlle] = useState<string[]>([]);
 
-  const bereich = bereichFuer(wert);
+  const bereich = bereichFuer(wert, inhalt.grenzen);
   const b = inhalt.bereiche[bereich];
-  const namen = beschuetzer.map((e) => e.werte.name).filter(Boolean);
-  const angespannt = wert >= rand || wert <= unten;
+  const vorschlag = skillsFuer(skills.liste, bereich, b.reihenfolge, bewertungen);
+  const namen = anteile.map((e) => e.werte.name).filter(Boolean);
+  const angespannt = bereich !== 'niedrig';
+  const karte = (s: (typeof skills.liste)[number]) => (
+    <SkillKarte key={s.id} skill={s} bewertung={bewertungen[s.id]} onBewerten={(w) => setzen(bewerten(bewertungen, s.id, w))} />
+  );
+
   return (
     <Screen>
       <Text>{inhalt.einleitung}</Text>
 
-      <View style={styles.bild} accessible accessibilityLabel={`${inhalt.reglerFrage}: ${wert} von 10. ${b.titel}`}>
-        <View style={[styles.zone, { backgroundColor: zonenFarben.ueber }]}>
-          <Text art="klein">{inhalt.zonen.ueber}</Text>
-        </View>
-        <View style={[styles.zone, styles.fenster]}>
-          <Text art="klein">{inhalt.zonen.fenster}</Text>
-        </View>
-        <View style={[styles.zone, { backgroundColor: zonenFarben.unter }]}>
-          <Text art="klein">{inhalt.zonen.unter}</Text>
-        </View>
-        <View style={[styles.punkt, { top: punktY(wert) - 11 }]}>
+      <View style={styles.bild} accessible accessibilityLabel={`${inhalt.reglerFrage}: ${wert}. ${b.titel}`}>
+        {ZONEN.map((z) => (
+          <View
+            key={z}
+            style={[
+              styles.zone,
+              { backgroundColor: zonenFarben[z] },
+              z === 'mittel' && styles.fensterOben,
+              z === 'niedrig' && styles.fensterUnten,
+            ]}>
+            <Text art="klein">{inhalt.zonen[z]}</Text>
+          </View>
+        ))}
+        <View style={[styles.punkt, { top: punktY(wert) }]}>
           <Text art="etikett" farbe={farben.akzentText}>
             {wert}
           </Text>
@@ -102,13 +112,36 @@ export default function ToleranzfensterSeite() {
         ))}
       </Card>
 
+      <Text art="untertitel">{inhalt.hilfreichTitel}</Text>
+      {vorschlag.hilfreich.length > 0 ? vorschlag.hilfreich.map(karte) : <Text leise>{inhalt.hilfreichLeer}</Text>}
+
+      {vorschlag.gruppen.map((g) => {
+        const offen = alle.includes(g.art);
+        return (
+          <View key={g.art} style={styles.gruppe}>
+            <Text art="textFett">{inhalt.vorschlaegeTitel[g.art]}</Text>
+            {(offen ? g.skills : g.skills.slice(0, ERSTE)).map(karte)}
+            {g.skills.length > ERSTE ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setAlle(offen ? alle.filter((a) => a !== g.art) : [...alle, g.art])}>
+                <Text farbe={farben.akzent}>{offen ? skills.wenigerZeigen : skills.mehrZeigen}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        );
+      })}
+      <Card href="/skills" gedaempft>
+        <Text farbe={farben.akzent}>{skills.alleSkills} ›</Text>
+      </Card>
+
       {angespannt ? (
         <>
           {namen.length > 0 ? (
             <Card>
-              <Text art="textFett">{inhalt.beschuetzerTitel}</Text>
+              <Text art="textFett">{inhalt.anteilTitel}</Text>
               <Text art="klein" leise>
-                {inhalt.beschuetzerHinweis}
+                {inhalt.anteilHinweis}
               </Text>
               <Chips
                 nebeneinander
@@ -125,10 +158,7 @@ export default function ToleranzfensterSeite() {
             </Text>
             <Chips
               nebeneinander
-              optionen={inhalt.eigentlicheGefuehle.map((g) => ({
-                id: g,
-                name: g,
-              }))}
+              optionen={inhalt.eigentlicheGefuehle.map((g) => ({ id: g, name: g }))}
               gewaehlt={gefuehle}
               onUmschalten={(g) => setGefuehle(gefuehle.includes(g) ? gefuehle.filter((x) => x !== g) : [...gefuehle, g])}
             />
@@ -136,6 +166,9 @@ export default function ToleranzfensterSeite() {
         </>
       ) : null}
 
+      <Text art="klein" leise>
+        {inhalt.hinweis}
+      </Text>
     </Screen>
   );
 }
@@ -148,12 +181,9 @@ const styles = StyleSheet.create({
     paddingLeft: abstand.m,
     paddingRight: 56,
   },
-  fenster: {
-    backgroundColor: zonenFarben.fenster,
-    borderTopWidth: 2,
-    borderBottomWidth: 2,
-    borderColor: zonenFarben.rand,
-  },
+  fensterOben: { borderTopWidth: 2, borderColor: zonenFarben.rand },
+  fensterUnten: { borderBottomWidth: 2, borderColor: zonenFarben.rand },
+  gruppe: { gap: abstand.s },
   punkt: {
     position: 'absolute',
     right: abstand.m,

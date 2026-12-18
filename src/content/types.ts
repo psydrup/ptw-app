@@ -414,7 +414,30 @@ export type PinInhalt = {
 
 /* ---------- Toleranzfenster ---------- */
 
-export type ToleranzBereich = 'fenster' | 'rand' | 'ueber' | 'unter';
+export type ToleranzBereich = 'hoch' | 'mittel' | 'niedrig' | 'ab';
+
+/* ---------- Skills ---------- */
+
+/** nb = Notbremse, sr = Selbstregulation, v = Vorbeugen, kr = Koregulation (mit anderen). */
+export type SkillArt = 'nb' | 'sr' | 'v' | 'kr';
+
+export type Skill = { id: string; art: SkillArt; name: string; bereiche: ToleranzBereich[]; anleitung: string };
+
+export type SkillListeInhalt = {
+  titel: string;
+  einleitung: string;
+  arten: Record<SkillArt, { titel: string; text: string }>;
+  bereichNamen: Record<ToleranzBereich, string>;
+  hatGeholfen: string;
+  hatNichtGeholfen: string;
+  zuruecksetzen: string;
+  hilfreichMarke: string;
+  nichtHilfreichMarke: string;
+  mehrZeigen: string;
+  wenigerZeigen: string;
+  alleSkills: string;
+  liste: Skill[];
+};
 
 export type ToleranzfensterInhalt = {
   titel: string;
@@ -422,34 +445,29 @@ export type ToleranzfensterInhalt = {
   reglerFrage: string;
   /** Beschriftung der Skala an den Werten min, 0 und max. */
   skala: { min: string; null: string; max: string };
-  /**
-   * Skala von `min` bis `max` (negativ = Untererregung, Erstarren).
-   * Bis `unten` ist man unter dem Fenster, ab `rand` wird es eng, ab `ausserhalb` ist man darüber.
-   */
-  grenzen: { min: number; max: number; unten: number; rand: number; ausserhalb: number };
-  zonen: { ueber: string; fenster: string; unter: string };
+  /** Skala von `min` bis `max`. Bis `ab` abgeschaltet, bis `niedrig` niedrige, bis `mittel` mittlere Spannung, darüber Hochspannung. */
+  grenzen: { min: number; max: number; ab: number; niedrig: number; mittel: number };
+  zonen: Record<ToleranzBereich, string>;
   bereiche: Record<
     ToleranzBereich,
     {
       titel: string;
       text: string;
       links: { text: string; pfad: string }[];
-      nachricht: string;
+      /** Reihenfolge der Skill-Arten bei den Vorschlägen, z. B. erst Notbremse, dann Selbstregulation. */
+      reihenfolge: SkillArt[];
     }
   >;
-  beschuetzerTitel: string;
-  beschuetzerHinweis: string;
-  beschuetzerSatz: string;
+  hilfreichTitel: string;
+  hilfreichLeer: string;
+  vorschlaegeTitel: Record<SkillArt, string>;
+  anteilTitel: string;
+  anteilHinweis: string;
   gefuehlTitel: string;
   gefuehlHinweis: string;
   /** Nur eigentliche Gefühle, keine zuschreibenden (ver-, über-, ent-). */
   eigentlicheGefuehle: string[];
-  gefuehlSatz: string;
-  vorschau: string;
-  senden: string;
-  kopiert: string;
-  anderenTitel: string;
-  gegengiftLink: string;
+  hinweis: string;
 };
 
 /* ---------- Einführung ---------- */
@@ -526,7 +544,7 @@ export type SeitenInfo = {
   /** Kurze Erklärung. Bei Übungen ohne Text wird der Untertitel der Übung genommen. */
   text?: string;
   /** Bezug zum Buch, z. B. „Kapitel 5, Wunde Punkte“. */
-  buch: string;
+  buch?: string;
   /** Was vorher hilfreich oder nötig ist, mit Link dorthin. */
   vorher?: { text: string; pfad: string };
 };

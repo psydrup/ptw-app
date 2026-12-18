@@ -40,8 +40,7 @@ export const infoFenster: InfoFensterInhalt = {
       },
     },
     '/toleranzfenster': {
-      text: 'Wie aufgewühlt bist du gerade? Solange wir im Toleranzfenster sind, können wir denken, fühlen und zuhören. Wer den eigenen Zustand kennt und mitteilt, kann früher eine Pause einlegen.',
-      buch: 'Kapitel 3, Aus dem Gleichgewicht',
+      text: 'Wie angespannt bist du gerade? Im Toleranzfenster kannst du fühlen und klar denken. Wenn du deinen Zustand kennst, findest du leichter, was dir jetzt hilft. Skills, die dir geholfen haben, erscheinen hier zuerst.',
     },
     '/satzbaukasten': {
       text: 'Im Streit kommen oft Vorwürfe heraus, hinter denen Beschützer stehen. Der Satzbaukasten hilft dir, stattdessen über das zu sprechen, was darunter liegt: was passiert ist, was du eigentlich fühlst, was du brauchst und worum du bittest.',

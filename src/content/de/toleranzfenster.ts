@@ -1,62 +1,58 @@
 import type { ToleranzfensterInhalt } from '../types';
 
-/** Toleranzfenster mit Skala von -5 (erstarrt) bis 10 (maximaler Stress), ersetzt die Ampel. ENTWURF. */
+/** Toleranzfenster mit vier Bereichen und Skill-Vorschlägen. ENTWURF zur Durchsicht durch Uwe. */
 export const toleranzfenster: ToleranzfensterInhalt = {
   titel: 'Mein Toleranzfenster',
   einleitung:
-    'Im Toleranzfenster könnt ihr denken, fühlen und einander zuhören. Wo bist du gerade? Stell den Regler ein: 10 ist maximaler Stress, 0 ist ganz ruhig, und unter 0 wird es leer und starr, bis -5 ganz erstarrt.',
+    'Im Toleranzfenster kannst du fühlen und gleichzeitig klar denken. Wo bist du gerade? Stell den Regler ein: 10 ist höchste Anspannung, 0 ist ruhig, und unter 0 wird es leer und taub, bis -5 ganz abgeschaltet.',
   reglerFrage: 'Ich bin gerade bei',
-  skala: { min: '-5 erstarrt', null: '0 ruhig', max: '10 maximal' },
-  grenzen: { min: -5, max: 10, unten: -3, rand: 5, ausserhalb: 7 },
+  skala: { min: '-5 abgeschaltet', null: '0 ruhig', max: '10 maximal' },
+  grenzen: { min: -5, max: 10, ab: -3, niedrig: 2, mittel: 6 },
   zonen: {
-    ueber: 'Übererregung (7 bis 10): Herzrasen, Enge, Druck, Kampf oder Flucht',
-    fenster: 'Toleranzfenster (-2 bis 6): ansprechbar, offen, verbunden',
-    unter: 'Untererregung (-3 bis -5): leer, taub, erstarrt, weit weg',
+    hoch: 'Hochspannung (7 bis 10): Herzrasen, Druck, Kampf oder Flucht',
+    mittel: 'Mittlere Spannung (3 bis 6): unruhig, angespannt, noch erreichbar',
+    niedrig: 'Niedrige Spannung (-2 bis 2): ruhig, wach, bei dir',
+    ab: 'Abgeschaltet (-5 bis -3): leer, taub, erstarrt, weit weg',
   },
   bereiche: {
-    fenster: {
-      titel: 'Ihr könnt reden',
-      text: 'Du bist in deinem Fenster. Ein guter Moment, um einander zuzuhören.',
-      links: [{ text: 'Satzbauer', pfad: '/satzbaukasten' }],
-      nachricht: '🟢 Ich bin gerade bei {wert} (Skala -5 bis 10). Ich bin offen für dich.',
-    },
-    rand: {
-      titel: 'Langsamer werden',
-      text: 'Du bist am Rand deines Fensters. Sprich langsamer und sag, was du fühlst, statt was der andere falsch macht. Ein paar ruhige Atemzüge helfen.',
-      links: [
-        { text: 'Satzbaukasten', pfad: '/satzbaukasten' },
-        { text: 'Unsere Gegengifte', pfad: '/gegengift' },
-        { text: 'Wahrnehmen', pfad: '/meditation' },
-      ],
-      nachricht: '🟡 Ich bin gerade bei {wert} (Skala -5 bis 10). Es wird mir viel. Lass uns langsamer machen.',
-    },
-    ueber: {
-      titel: 'Zeit für eine Pause',
-      text: 'Du bist über deinem Fenster. Jetzt helfen keine Argumente, sondern Beruhigung: die Pause ankündigen, langsam ausatmen, den Körper zur Ruhe bringen. Danach kommt ihr wieder zusammen.',
-      links: [
-        { text: 'Hilfe in Krisen', pfad: '/hilfe' },
-        { text: 'Meditationen', pfad: '/meditation' },
-      ],
-      nachricht: '🔴 Ich bin gerade bei {wert} (Skala -5 bis 10). Ich brauche eine Pause und komme zu dir zurück.',
-    },
-    unter: {
-      titel: 'Wieder in Bewegung kommen',
-      text: 'Du bist unter deinem Fenster. Jetzt hilft eher Aktivierung als Ruhe: aufstehen, dich bewegen, kaltes Wasser, bewusst fünf Dinge im Raum benennen. Dann kannst du wieder Kontakt aufnehmen.',
+    hoch: {
+      titel: 'Hochspannung',
+      text: 'Dein Körper ist im Alarm. Jetzt helfen keine Gedanken, sondern zuerst eine Notbremse, die dich spürbar herunterbringt. Danach kannst du dich deinem Gefühl zuwenden.',
       links: [{ text: 'Hilfe in Krisen', pfad: '/hilfe' }],
-      nachricht:
-        '🔵 Ich bin gerade bei {wert} (Skala -5 bis 10), also wie erstarrt und abgeschaltet. Ich brauche einen Moment und komme zu dir zurück.',
+      reihenfolge: ['nb', 'sr', 'kr'],
+    },
+    mittel: {
+      titel: 'Mittlere Spannung',
+      text: 'Es wird gerade viel, aber du bist noch erreichbar. Ein guter Moment, um hinzuspüren: Was fühlst du, und was brauchst du?',
+      links: [{ text: 'Satzbauer', pfad: '/satzbaukasten' }],
+      reihenfolge: ['sr', 'kr', 'nb'],
+    },
+    niedrig: {
+      titel: 'Niedrige Spannung',
+      text: 'Du bist in deinem Fenster: wach und ruhig genug, um zu fühlen und zu denken. Eine gute Zeit, um vorzusorgen und Neues zu üben.',
+      links: [{ text: 'Wahrnehmen', pfad: '/meditation' }],
+      reihenfolge: ['sr', 'v', 'kr'],
+    },
+    ab: {
+      titel: 'Abgeschaltet',
+      text: 'Alles fühlt sich leer, taub oder weit weg an. Jetzt hilft eher Aktivierung als Ruhe: zuerst eine Notbremse, die dich zurück in den Körper holt. Danach kannst du nachspüren, was da ist.',
+      links: [{ text: 'Hilfe in Krisen', pfad: '/hilfe' }],
+      reihenfolge: ['nb', 'sr', 'kr'],
     },
   },
-  beschuetzerTitel: 'Welcher Beschützer ist gerade aktiv?',
-  beschuetzerHinweis: 'Aus deiner Beschützerliste. Wenn du ihn erkennst, verliert er etwas an Macht.',
-  beschuetzerSatz: 'Gerade ist mein Beschützer „{name}“ am Werk.',
+  hilfreichTitel: 'Was dir schon geholfen hat',
+  hilfreichLeer: 'Hier erscheinen Skills, die du als hilfreich markiert hast.',
+  vorschlaegeTitel: {
+    nb: 'Notbremse: zurück ins Fenster',
+    sr: 'Selbstregulation: dem Gefühl antworten',
+    v: 'Vorbeugen',
+    kr: 'Mit anderen',
+  },
+  anteilTitel: 'Welcher Anteil ist gerade da?',
+  anteilHinweis: 'Aus deinen inneren Anteilen. Wenn du ihn erkennst, kannst du ihm freundlich begegnen.',
   gefuehlTitel: 'Was fühle ich darunter eigentlich?',
-  gefuehlHinweis: 'Nicht der Vorwurf, sondern das Gefühl darunter.',
+  gefuehlHinweis: 'Nicht der Gedanke, sondern das Gefühl darunter.',
   eigentlicheGefuehle: ['traurig', 'einsam', 'ängstlich', 'hilflos', 'wertlos', 'schamvoll', 'schuldig', 'wütend', 'angeekelt'],
-  gefuehlSatz: 'Darunter fühle ich mich eigentlich {gefuehle}.',
-  vorschau: 'Das kannst du dem anderen schicken',
-  senden: 'Als Nachricht senden',
-  kopiert: 'Nachricht kopiert. Füge sie in deinen Messenger ein.',
-  anderenTitel: 'Was dem anderen hilft',
-  gegengiftLink: 'Unsere Gegengifte öffnen',
+  hinweis:
+    'Die Vorschläge richten sich nur nach deiner eigenen Einschätzung und danach, was dir bisher geholfen hat. Sie ersetzen keine Therapie. Wenn es dir sehr schlecht geht, findest du oben rechts unter „Hilfe“ Anlaufstellen.',
 };

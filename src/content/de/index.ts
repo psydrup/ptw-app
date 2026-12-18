@@ -14,6 +14,7 @@ export { gegengiftKarte } from './gegengiftKarte';
 export { meditationen } from './meditationen';
 export { pin } from './pin';
 export { toleranzfenster } from './toleranzfenster';
+export { skills } from './skills';
 export { einfuehrung } from './einfuehrung';
 export { satzbaukasten } from './satzbaukasten';
 export { infos } from './infos';

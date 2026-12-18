@@ -84,4 +84,4 @@ export type SchriftArt = keyof typeof schrift;
 export const maxInhaltsbreite = 720;
 
 /** Farben des Toleranzfensters: Übererregung, Fenster, Untererregung und der Punkt. */
-export const zonenFarben = { ueber: '#F4E1DE', fenster: '#E2EBE3', unter: '#E1E9F0', rand: '#4F7559', punkt: '#164E4E' } as const;
+export const zonenFarben = { hoch: '#F4E1DE', mittel: '#F3E9D6', niedrig: '#E2EBE3', ab: '#E1E9F0', rand: '#164E4E', punkt: '#164E4E' } as const;

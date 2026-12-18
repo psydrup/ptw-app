@@ -66,12 +66,14 @@ export function InfoFensterRahmen({ pfad, gesperrt, children }: { pfad: string; 
             <ScrollView contentContainerStyle={styles.inhalt}>
               <Text art="untertitel">{titelFuer(pfad)}</Text>
               <Text>{textFuer(info)}</Text>
-              <View style={styles.buch}>
-                <Text art="klein" leise>
-                  {inhalt.buchLabel}
-                </Text>
-                <Text art="textFett">{info.buch}</Text>
-              </View>
+              {info.buch ? (
+                <View style={styles.buch}>
+                  <Text art="klein" leise>
+                    {inhalt.buchLabel}
+                  </Text>
+                  <Text art="textFett">{info.buch}</Text>
+                </View>
+              ) : null}
               {info.vorher ? (
                 <View style={styles.vorher}>
                   <Text art="klein" leise>
