@@ -10,7 +10,7 @@ export const trigger: BereichsListeInhalt = {
   bereiche: [
     { id: 'partnerschaft', titel: 'Partnerschaft', beispiel: 'Zum Beispiel: Kritik am Abend' },
     { id: 'freundschaften', titel: 'Freundschaften', beispiel: 'Zum Beispiel: Person X oder das Verhalten von Y in einer bestimmten Situation' },
-    { id: 'familie', titel: 'Herkunftsfamilie', beispiel: 'Zum Beispiel: Vater, Mutter, Schwester' },
+    { id: 'familie', titel: 'Herkunftsfamilie', beispiel: 'Zum Beispiel: Vater, Mutter, Geschwister oder andere Personen, etwa bei bestimmten Verhaltensweisen' },
     { id: 'beruf', titel: 'Beruf', beispiel: 'Zum Beispiel: Teamsitzungen' },
     { id: 'kinder', titel: 'Kinder', beispiel: 'Zum Beispiel: Streit beim Zubettgehen' },
     { id: 'finanzen', titel: 'Finanzen und Wohnen', beispiel: 'Zum Beispiel: Rechnungen' },
