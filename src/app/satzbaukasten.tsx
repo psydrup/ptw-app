@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,19 +10,29 @@ const umschalten = (liste: string[], x: string) => (liste.includes(x) ? liste.fi
 
 /** Satzbaukasten: vom Vorwurf zum Satz über das eigene Gefühl, Bedürfnis und eine Bitte. Nichts wird gespeichert. */
 export default function SatzbaukastenSeite() {
+  // Vorbelegung aus dem 3-Ebenen-Modell
+  const p = useLocalSearchParams<{
+    gefuehle?: string;
+    eigenesGefuehl?: string;
+    beduerfnis?: GrundbeduerfnisId;
+    eigenesBeduerfnis?: string;
+  }>();
   const [situation, setSituation] = useState('');
-  const [gefuehle, setGefuehle] = useState<string[]>([]);
-  const [beduerfnis, setBeduerfnis] = useState<GrundbeduerfnisId | null>(null);
+  const [gefuehle, setGefuehle] = useState<string[]>(p.gefuehle ? p.gefuehle.split(',') : []);
+  const [eigenesGefuehl, setEigenesGefuehl] = useState(p.eigenesGefuehl ?? '');
+  const [beduerfnis, setBeduerfnis] = useState<GrundbeduerfnisId | null>(p.beduerfnis ?? null);
+  const [eigenesBeduerfnis, setEigenesBeduerfnis] = useState(p.eigenesBeduerfnis ?? '');
   const [bitte, setBitte] = useState('');
   const [gross, setGross] = useState(false);
 
   const b = gebrauchsanweisung.grundbeduerfnisse.find((x) => x.id === beduerfnis);
-  const g = gefuehle.join(', ');
+  const g = [...gefuehle, eigenesGefuehl.trim()].filter(Boolean).join(', ');
   const s = inhalt.satz;
   const satz = [
     situation.trim() && s.situation.replace('{text}', situation.trim()) + (g ? s.gefuehl.replace('{gefuehle}', g) : ''),
     !situation.trim() && g && s.gefuehlOhneSituation.replace('{gefuehle}', g),
     b && s.beduerfnis.replace('{beduerfnis}', b.name).replace('{beschreibung}', b.beschreibung),
+    eigenesBeduerfnis.trim() && s.beduerfnisEigen.replace('{text}', eigenesBeduerfnis.trim()),
     bitte.trim() && s.bitte.replace('{text}', bitte.trim()),
   ]
     .filter(Boolean)
@@ -55,6 +66,7 @@ export default function SatzbaukastenSeite() {
           gewaehlt={gefuehle}
           onUmschalten={(x) => setGefuehle(umschalten(gefuehle, x))}
         />
+        <TextFeld {...inhalt.eigenesGefuehl} mehrzeilig={false} wert={eigenesGefuehl} onAendern={setEigenesGefuehl} />
       </Card>
       <Card>
         <Text art="textFett">{inhalt.beduerfnisTitel}</Text>
@@ -63,6 +75,7 @@ export default function SatzbaukastenSeite() {
           gewaehlt={beduerfnis ? [beduerfnis] : []}
           onUmschalten={(x) => setBeduerfnis(beduerfnis === x ? null : x)}
         />
+        <TextFeld {...inhalt.eigenesBeduerfnis} mehrzeilig={false} wert={eigenesBeduerfnis} onAendern={setEigenesBeduerfnis} />
       </Card>
       <Card>
         <TextFeld {...inhalt.bitte} wert={bitte} onAendern={setBitte} />

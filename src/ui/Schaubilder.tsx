@@ -74,7 +74,7 @@ export function Ebenen({ inhalt }: { inhalt: SchaubilderInhalt['ebenen'] }) {
             styles.stufe,
             {
               width: `${100 - i * (55 / (n - 1))}%`,
-              backgroundColor: i < 3 ? toene.erde.flaeche : i < n - 1 ? toene.rose.flaeche : toene.salbei.flaeche,
+              backgroundColor: i === 0 ? toene.erde.flaeche : i < n - 1 ? toene.rose.flaeche : toene.salbei.flaeche,
             },
           ]}>
           <Text art="klein" style={styles.mitte}>

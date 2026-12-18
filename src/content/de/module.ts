@@ -88,16 +88,6 @@ export const module: Modul[] = [
   },
   // Regulation
   {
-    id: 'drei-ebenen',
-    modus: 'regulation',
-    abschnitt: 'wahrnehmen',
-    zielgruppen: ['patienten'],
-    titel: 'Das 3-Ebenen-Modell',
-    kurz: 'Was denke und tue ich, was fühle ich, was brauche ich? Mit Weg zum Satzbauer.',
-    grafik: 'modul-gebrauchsanweisung',
-    status: 'bald',
-  },
-  {
     id: 'koerperlandkarte',
     modus: 'regulation',
     abschnitt: 'wahrnehmen',
@@ -164,6 +154,17 @@ export const module: Modul[] = [
     pfad: '/koregulation',
   },
   {
+    id: 'drei-ebenen',
+    modus: 'regulation',
+    abschnitt: 'koregulation',
+    zielgruppen: ['patienten'],
+    titel: 'Das 3-Ebenen-Modell',
+    kurz: 'Was denke und tue ich, was fühle ich, was brauche ich? Danach weiter zum Satzbauer.',
+    grafik: 'modul-gebrauchsanweisung',
+    status: 'verfuegbar',
+    pfad: '/drei-ebenen',
+  },
+  {
     id: 'satzbauer',
     modus: 'regulation',
     abschnitt: 'koregulation',
@@ -173,6 +174,17 @@ export const module: Modul[] = [
     grafik: 'modul-gebrauchsanweisung',
     status: 'verfuegbar',
     pfad: '/satzbaukasten',
+  },
+  {
+    id: 'kreislauf',
+    modus: 'regulation',
+    abschnitt: 'koregulation',
+    zielgruppen: ['patienten'],
+    titel: 'Den Kreislauf verstehen',
+    kurz: 'Wie ein Konflikt mit einem wichtigen Menschen im Kreis läuft, und wo du aussteigen kannst.',
+    grafik: 'modul-analyse',
+    status: 'verfuegbar',
+    pfad: '/liste/kreislauf',
   },
   {
     id: 'uebungen-koregulation',

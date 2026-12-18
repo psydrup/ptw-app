@@ -26,13 +26,13 @@ export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
     },
     ausloeser: {
       titel: '2. Was hat mich getriggert?',
-      hinweis: 'Was genau hat dich getriggert? Was wurde gesagt oder getan, was hast du gesehen oder gehört? Zähle die verschiedenen Trigger auf, einen pro Zeile.',
+      hinweis:
+        'Was genau hat dich getriggert? Was wurde gesagt oder getan, was hast du gesehen oder gehört? Zähle die verschiedenen Trigger auf, einen pro Zeile.',
       beispiel: 'Zum Beispiel: „Das ist doch nicht so schlimm.“ / laute Stimme / ist aus dem Zimmer gegangen',
     },
     kernsatz: {
       titel: '3. Mein Kernthema',
-      hinweis:
-        'Welche Selbstaussage hat das in dir berührt? Ein zentraler Satz über dich. Er wird die Überschrift dieses Eintrags.',
+      hinweis: 'Welche Selbstaussage hat das in dir berührt? Ein zentraler Satz über dich. Er wird die Überschrift dieses Eintrags.',
       beispiel: 'Zum Beispiel: „Ich bin nichts wert.“ oder „Ich muss alles alleine machen.“',
     },
     gefuehle: {
@@ -50,8 +50,7 @@ export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
     },
     gegengift: {
       titel: '6. Mein Gegengift: Was hilft mir?',
-      hinweis:
-        'Welcher Satz oder welches Verhalten würde dir helfen, wieder ruhiger zu werden? Beschreibe es so genau wie möglich.',
+      hinweis: 'Welcher Satz oder welches Verhalten würde dir helfen, wieder ruhiger zu werden? Beschreibe es so genau wie möglich.',
       beispiel: 'Zum Beispiel: „Du bist mir wichtig.“ Mich in den Arm nehmen.',
     },
     gegengiftWie: {
@@ -60,18 +59,7 @@ export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
       beispiel: 'Zum Beispiel: ruhig, mit Blickkontakt, nicht im Vorbeigehen',
     },
   },
-  gefuehlVorschlaege: [
-    'einsam',
-    'wertlos',
-    'ängstlich',
-    'hilflos',
-    'hoffnungslos',
-    'angeekelt',
-    'traurig',
-    'wütend',
-    'schuldig',
-    'schamvoll',
-  ],
+  gefuehlVorschlaege: ['traurig', 'einsam', 'wertlos', 'hilflos', 'hoffnungslos', 'wütend', 'schamvoll', 'schuldig', 'ängstlich'],
   grundbeduerfnisse: [
     { id: 'sicherheit', name: 'Sicherheit', beschreibung: 'mich verlassen können, dass die Verbindung hält' },
     { id: 'orientierung', name: 'Orientierung', beschreibung: 'verstehen, was los ist, und wissen, woran ich bin' },
@@ -94,8 +82,7 @@ export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
     titel: 'Was ich mir konkret wünsche',
     hinweis: 'Optional: Woran würdest du merken, dass jemand in deiner Sprache spricht?',
   },
-  teilenHinweis:
-    'Deine Gebrauchsanweisung bleibt auf diesem Gerät.',
+  teilenHinweis: 'Deine Gebrauchsanweisung bleibt auf diesem Gerät.',
   speichern: 'Speichern',
   abbrechen: 'Abbrechen',
   loeschen: 'Kernthema löschen',

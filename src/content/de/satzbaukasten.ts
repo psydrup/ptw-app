@@ -2,7 +2,7 @@ import type { SatzbaukastenInhalt } from '../types';
 
 /** Satzbaukasten: vom Vorwurf zum eigentlichen Gefühl und Bedürfnis. ENTWURF. */
 export const satzbaukasten: SatzbaukastenInhalt = {
-  titel: 'Satzbaukasten',
+  titel: 'Satzbauer',
   einleitung:
     'Statt eines Vorwurfs ein Satz über dich: was passiert ist, was du darunter fühlst, was du brauchst und worum du bittest. Tippe die Bausteine an, der Satz entsteht unten.',
   situation: {
@@ -23,8 +23,11 @@ export const satzbaukasten: SatzbaukastenInhalt = {
     gefuehl: 'habe ich mich {gefuehle} gefühlt.',
     gefuehlOhneSituation: 'Ich habe mich {gefuehle} gefühlt.',
     beduerfnis: 'Mir ist {beduerfnis} wichtig: {beschreibung}.',
+    beduerfnisEigen: 'Ich brauche {text}.',
     bitte: 'Würdest du {text}?',
   },
+  eigenesGefuehl: { titel: 'Eigenes Gefühl', hinweis: '', beispiel: 'Zum Beispiel: enttäuscht' },
+  eigenesBeduerfnis: { titel: 'Eigenes Bedürfnis', hinweis: '', beispiel: 'Zum Beispiel: Ruhe' },
   gross: 'Groß zeigen',
   zurueck: 'Zurück',
 };

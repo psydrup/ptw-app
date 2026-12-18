@@ -212,7 +212,7 @@ export type GebrauchsanweisungInhalt = {
 /* ---------- Eigene Listen (z. B. Beschützer) ---------- */
 
 /** Kennung einer Liste; bestimmt Route und Speicher-Schlüssel. */
-export type ListeId = 'anteile';
+export type ListeId = 'anteile' | 'kreislauf';
 
 export type ListenFeld = Feldtext & {
   id: string;
@@ -505,8 +505,12 @@ export type SatzbaukastenInhalt = {
     /** Wenn „Was ist passiert?“ leer bleibt. */
     gefuehlOhneSituation: string;
     beduerfnis: string;
+    /** Eigenes Bedürfnis statt eines der Grundbedürfnisse. */
+    beduerfnisEigen: string;
     bitte: string;
   };
+  eigenesGefuehl: Feldtext;
+  eigenesBeduerfnis: Feldtext;
   gross: string;
   zurueck: string;
 };
@@ -736,4 +740,22 @@ export type ErinnerungenInhalt = {
   abbrechen: string;
   loeschen: string;
   loeschenBestaetigen: string;
+};
+
+/* ---------- 3-Ebenen-Modell ---------- */
+
+export type DreiEbenenInhalt = {
+  titel: string;
+  einleitung: string;
+  schaubild: Schaubilder['ebenen'];
+  ebene1: Feldtext;
+  ebene2Titel: string;
+  ebene2Hinweis: string;
+  eigenesGefuehl: Feldtext;
+  ebene3Titel: string;
+  ebene3Hinweis: string;
+  eigenesBeduerfnis: Feldtext;
+  weiter: string;
+  weiterHinweis: string;
+  neu: string;
 };

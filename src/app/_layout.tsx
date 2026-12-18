@@ -25,6 +25,7 @@ import {
   koerperkarte,
   satzbaukasten,
   einfuehrung,
+  dreiEbenen,
 } from '@/content';
 import { farben } from '@/design';
 import { pinVorhanden } from '@/storage';
@@ -115,6 +116,7 @@ function Inhalt() {
       <Stack.Screen name="sprachen-der-liebe" options={{ title: sprachenDerLiebe.titel }} />
       <Stack.Screen name="koerperkarte" options={{ title: koerperkarte.titel }} />
       <Stack.Screen name="sitzung" options={{ title: sitzung.titel }} />
+      <Stack.Screen name="drei-ebenen" options={{ title: dreiEbenen.titel }} />
       <Stack.Screen name="aufnahmen" options={{ title: texte.aufnahmenTitel }} />
       <Stack.Screen name="erinnerungen" options={{ title: erinnerungen.titel }} />
       <Stack.Screen name="ziele" options={{ title: ziele.titel }} />
