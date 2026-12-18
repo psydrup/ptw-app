@@ -8,7 +8,7 @@ export const anbieter: Anbieter = {
   ort: '97070 Würzburg',
   web: 'https://www.psychotherapie-waldmann.de',
   telefon: '0931 4652610',
-  email: '',
+  email: 'sekretariat@psychotherapie-waldmann.de',
   abschnitte: [
     {
       titel: 'Praxisgemeinschaft',
@@ -34,5 +34,5 @@ export const anbieter: Anbieter = {
       text: 'Die App ist ein Begleitwerkzeug zur Psychotherapie und ersetzt keine Behandlung. Texte und Übungen sind urheberrechtlich geschützt.',
     },
   ],
-  entwurfHinweis: 'Entwurf: bitte vor der Weitergabe an Patientinnen und Patienten prüfen. Die E-Mail-Adresse fehlt noch.',
+  entwurfHinweis: 'Entwurf: bitte vor der Weitergabe an Patientinnen und Patienten prüfen.',
 };
