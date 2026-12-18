@@ -144,7 +144,8 @@ export const module: Modul[] = [
     titel: 'Sitzungsvorbereitung',
     kurz: 'Was du in die nächste Sitzung mitnehmen möchtest.',
     grafik: 'modul-buch',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/sitzung',
   },
   {
     id: 'ziele',

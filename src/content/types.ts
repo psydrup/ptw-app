@@ -660,3 +660,16 @@ export type ZieleInhalt = {
   loeschen: string;
   loeschenBestaetigen: string;
 };
+
+/* ---------- Sitzungsvorbereitung ---------- */
+
+export type SitzungInhalt = {
+  titel: string;
+  einleitung: string;
+  ansprechen: { titel: string; hinweis: string; beispiel: string };
+  mitnahme: { titel: string; hinweis: string; beispiel: string };
+  nachher: string;
+  nachherText: string;
+  leeren: string;
+  leerenBestaetigen: string;
+};
