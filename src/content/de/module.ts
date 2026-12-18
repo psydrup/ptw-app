@@ -153,7 +153,8 @@ export const module: Modul[] = [
     titel: 'Meine Ziele',
     kurz: 'Ein bis drei Ziele, wie weit du schon bist und bis wann.',
     grafik: 'modul-reparatur',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/ziele',
   },
   {
     id: 'erinnerungen',

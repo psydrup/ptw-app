@@ -631,3 +631,32 @@ export type SprachenTestInhalt = {
   leer: string;
   zumTest: string;
 };
+
+/* ---------- Ziele ---------- */
+
+export type ZieleInhalt = {
+  titel: string;
+  einleitung: string;
+  triggerTitel: string;
+  triggerHinweis: string;
+  triggerLeer: string;
+  triggerLink: string;
+  leer: string;
+  neu: string;
+  maxErreicht: string;
+  felder: {
+    titel: { titel: string; hinweis: string; beispiel: string };
+    woran: { titel: string; hinweis: string; beispiel: string };
+    prozent: string;
+    zieldatum: { titel: string; hinweis: string; beispiel: string };
+    erinnerung: string;
+  };
+  takte: { id: 'keine' | 'woechentlich' | 'monatlich'; name: string }[];
+  erinnerungFolgt: string;
+  verlaufTitel: string;
+  bis: string;
+  speichern: string;
+  abbrechen: string;
+  loeschen: string;
+  loeschenBestaetigen: string;
+};

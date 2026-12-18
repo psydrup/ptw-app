@@ -24,3 +24,4 @@ export { notfallkoffer } from './notfallkoffer';
 export { koregulation } from './koregulation';
 export { aufnahme } from './aufnahme';
 export { sprachenDerLiebe } from './sprachenDerLiebe';
+export { ziele } from './ziele';

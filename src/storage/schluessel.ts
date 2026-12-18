@@ -8,6 +8,7 @@ export const SCHLUESSEL = {
   notfallkoffer: 'notfallkoffer',
   aufnahmen: 'aufnahmen',
   sprachenDerLiebe: 'sprachen-der-liebe',
+  ziele: 'ziele',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',
 } as const;
