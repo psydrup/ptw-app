@@ -61,7 +61,7 @@ export const module: Modul[] = [
     modus: 'selbstexploration',
     zielgruppen: ['patienten'],
     titel: 'Meine Sprachen der Liebe',
-    kurz: 'Ein Selbsttest: Woran merkst du, dass du gemeint bist?',
+    kurz: 'Ein Selbsttest: Wann fühlst du dich geliebt?',
     grafik: 'modul-rituale',
     status: 'verfuegbar',
     pfad: '/sprachen-der-liebe',
