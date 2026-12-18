@@ -52,7 +52,7 @@ export default function NotfallkofferAnsicht() {
       <Card>
         <Text art="untertitel">{inhalt.festeTitel}</Text>
         {inhalt.feste.map((n) => (
-          <Anruf key={n.telefon} name={n.name} telefon={n.telefon} info={n.info} />
+          <Anruf key={n.telefon} name={n.name} telefon={n.telefon} info={n.info} link={n.link} />
         ))}
         {nummern.map((n: Kontakt) => (
           <Anruf key={n.id} name={n.name} telefon={n.telefon} />
@@ -84,7 +84,7 @@ function Abschnitt({ titel, eintraege, gross }: { titel: string; eintraege: stri
   );
 }
 
-function Anruf({ name, telefon, info }: { name: string; telefon: string; info?: string }) {
+function Anruf({ name, telefon, info, link }: { name: string; telefon: string; info?: string; link?: string }) {
   return (
     <View style={styles.anruf}>
       <View style={styles.name}>
@@ -92,6 +92,11 @@ function Anruf({ name, telefon, info }: { name: string; telefon: string; info?: 
         <Text art="klein" leise>
           {[telefon, info].filter(Boolean).join(' · ')}
         </Text>
+        {link ? (
+          <Text art="klein" farbe={farben.akzent} onPress={() => Linking.openURL(link)}>
+            {inhalt.homepage}
+          </Text>
+        ) : null}
       </View>
       {telefon.trim() ? <Button titel={inhalt.anrufen} onPress={() => Linking.openURL(telLink(telefon))} /> : null}
     </View>

@@ -2,45 +2,61 @@ import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { meditationen as inhalt, type Meditation } from '@/content';
+import { meditationen as inhalt, type Meditation, type UebungsBereich } from '@/content';
 import { abstand } from '@/design';
 import { mmss } from '@/logik/useCountdown';
 import { Balken, Button, Card, Screen, StilMarke, Text } from '@/ui';
 
-/** Liste der Meditationen mit einfachem Player. */
+const BEREICHE: UebungsBereich[] = ['wahrnehmen', 'selbstregulation', 'koregulation'];
+
+/** Übungen und Meditationen, gegliedert nach Wahrnehmen, Selbstregulation und Koregulation, mit einfachem Player. */
 export default function MeditationSeite() {
   const [aktiv, setAktiv] = useState<Meditation | null>(null);
   return (
     <Screen>
       <Text>{inhalt.einleitung}</Text>
       {aktiv?.datei ? <Player key={aktiv.id} meditation={aktiv} /> : null}
-      {inhalt.liste.map((m) => (
-        <Card key={m.id}>
-          <Text art="textFett">{m.titel}</Text>
-          {m.fuer.length > 0 ? (
-            <View style={styles.reihe}>
-              {m.fuer.map((s) => (
-                <StilMarke key={s} stil={s} name={inhalt.stilName[s]} />
-              ))}
-            </View>
-          ) : null}
-          <Text leise>
-            {m.dauer} · {m.beschreibung}
-          </Text>
-          {m.datei ? (
-            aktiv?.id !== m.id && <Button art="neben" titel={inhalt.abspielen} onPress={() => setAktiv(m)} />
-          ) : (
-            <Text art="klein" leise>
-              {inhalt.folgt}
-            </Text>
-          )}
-          {m.quelle ? (
-            <Text art="klein" leise>
-              {inhalt.quelleLabel}: {m.quelle}
-            </Text>
-          ) : null}
-        </Card>
-      ))}
+      {BEREICHE.map((b) => {
+        const liste = inhalt.liste.filter((m) => m.bereich === b);
+        return (
+          <View key={b} style={styles.bereich}>
+            <Text art="untertitel">{inhalt.bereiche[b].titel}</Text>
+            <Text leise>{inhalt.bereiche[b].text}</Text>
+            {liste.length === 0 ? (
+              <Text art="klein" leise>
+                {inhalt.bereiche[b].leer}
+              </Text>
+            ) : null}
+            {liste.map((m) => (
+              <Card key={m.id}>
+                <Text art="textFett">{m.titel}</Text>
+                {m.fuer.length > 0 ? (
+                  <View style={styles.reihe}>
+                    {m.fuer.map((s) => (
+                      <StilMarke key={s} stil={s} name={inhalt.stilName[s]} />
+                    ))}
+                  </View>
+                ) : null}
+                <Text leise>
+                  {m.dauer} · {m.beschreibung}
+                </Text>
+                {m.datei ? (
+                  aktiv?.id !== m.id && <Button art="neben" titel={inhalt.abspielen} onPress={() => setAktiv(m)} />
+                ) : (
+                  <Text art="klein" leise>
+                    {inhalt.folgt}
+                  </Text>
+                )}
+                {m.quelle ? (
+                  <Text art="klein" leise>
+                    {inhalt.quelleLabel}: {m.quelle}
+                  </Text>
+                ) : null}
+              </Card>
+            ))}
+          </View>
+        );
+      })}
     </Screen>
   );
 }
@@ -74,4 +90,5 @@ function Player({ meditation }: { meditation: Meditation }) {
 
 const styles = StyleSheet.create({
   reihe: { flexDirection: 'row', gap: abstand.m, justifyContent: 'space-between' },
+  bereich: { gap: abstand.s },
 });

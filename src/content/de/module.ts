@@ -5,7 +5,7 @@ import type { Modul } from '../types';
  * Status "bald" zeigt eine Karte mit „kommt bald“ ohne Link.
  */
 export const module: Modul[] = [
-  // Selbstexploration
+  // Entdecken
   {
     id: 'anteile',
     modus: 'selbstexploration',
@@ -25,6 +25,16 @@ export const module: Modul[] = [
     grafik: 'modul-selbsteinschaetzung',
     status: 'verfuegbar',
     pfad: '/selbsteinschaetzung',
+  },
+  {
+    id: 'selbstregulation',
+    modus: 'selbstexploration',
+    zielgruppen: ['patienten'],
+    titel: 'Meine Skills',
+    kurz: 'Was dich zurück ins Fenster bringt und wie du deinem Gefühl antwortest. Ausprobieren und bewerten.',
+    grafik: 'modul-atmen',
+    status: 'verfuegbar',
+    pfad: '/skills',
   },
   {
     id: 'ressourcen',
@@ -57,6 +67,15 @@ export const module: Modul[] = [
     pfad: '/gebrauchsanweisung',
   },
   {
+    id: 'sprachen-der-liebe',
+    modus: 'selbstexploration',
+    zielgruppen: ['patienten'],
+    titel: 'Sprachen der Liebe',
+    kurz: 'Ein Selbsttest: Woran merkst du, dass du gemeint bist?',
+    grafik: 'modul-rituale',
+    status: 'bald',
+  },
+  {
     id: 'notfallkoffer-befuellen',
     modus: 'selbstexploration',
     zielgruppen: ['patienten'],
@@ -68,53 +87,34 @@ export const module: Modul[] = [
   },
   // Regulation
   {
-    id: 'toleranzfenster',
-    modus: 'regulation',
-    zielgruppen: ['patienten'],
-    titel: 'Mein Toleranzfenster',
-    kurz: 'Wo bist du gerade? Sehen, was jetzt hilft.',
-    grafik: 'modul-toleranzfenster',
-    status: 'verfuegbar',
-    pfad: '/toleranzfenster',
-  },
-  {
     id: 'wahrnehmen',
     modus: 'regulation',
     zielgruppen: ['patienten'],
-    titel: 'Wahrnehmen',
-    kurz: 'Übungen zum Anhören und das Modell Gedanken, Gefühl, Bedürfnis, Bitte.',
+    titel: 'Übungen und Meditationen',
+    kurz: 'Zum Anhören: wahrnehmen, dich selbst regulieren, dich mit anderen regulieren.',
     grafik: 'modul-audios',
     status: 'verfuegbar',
     pfad: '/meditation',
   },
   {
-    id: 'selbstregulation',
+    id: 'toleranzfenster',
     modus: 'regulation',
     zielgruppen: ['patienten'],
-    titel: 'Meine Skills',
-    kurz: 'Was dich zurück ins Fenster bringt und wie du deinem Gefühl antwortest. Ausprobieren und bewerten.',
-    grafik: 'modul-atmen',
+    titel: 'Selbstregulation',
+    kurz: 'Wo bist du gerade? Dein Toleranzfenster, passende Skills und deine Gegengiftsätze zum Anhören.',
+    grafik: 'modul-toleranzfenster',
     status: 'verfuegbar',
-    pfad: '/skills',
+    pfad: '/toleranzfenster',
   },
   {
     id: 'koregulation',
     modus: 'regulation',
     zielgruppen: ['patienten'],
     titel: 'Koregulation',
-    kurz: 'Wichtige Menschen und ein Satzbauer für Gefühl, Bedürfnis und Bitte.',
+    kurz: 'Menschen, die dir guttun, und der Satzbauer für Gefühl, Bedürfnis und Bitte.',
     grafik: 'modul-satzbaukasten',
     status: 'verfuegbar',
-    pfad: '/satzbaukasten',
-  },
-  {
-    id: 'sprachen-der-liebe',
-    modus: 'regulation',
-    zielgruppen: ['patienten'],
-    titel: 'Sprachen der Liebe',
-    kurz: 'Woran du merkst, dass du gemeint bist.',
-    grafik: 'modul-rituale',
-    status: 'bald',
+    pfad: '/koregulation',
   },
   {
     id: 'koerperlandkarte',

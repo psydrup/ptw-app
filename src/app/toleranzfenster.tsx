@@ -53,6 +53,7 @@ export default function ToleranzfensterSeite() {
 
   return (
     <Screen>
+      <Text art="untertitel">{inhalt.fensterTitel}</Text>
       <Text>{inhalt.einleitung}</Text>
 
       <View style={styles.bild} accessible accessibilityLabel={`${inhalt.reglerFrage}: ${wert}. ${b.titel}`}>

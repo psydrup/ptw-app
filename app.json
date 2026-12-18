@@ -37,6 +37,12 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Die PTW App nimmt auf Wunsch deine Gegengiftsätze mit deiner eigenen Stimme auf. Die Aufnahmen bleiben auf deinem Gerät."
+        }
       ]
     ],
     "experiments": {

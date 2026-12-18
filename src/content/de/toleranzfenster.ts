@@ -2,7 +2,9 @@ import type { ToleranzfensterInhalt } from '../types';
 
 /** Toleranzfenster mit vier Bereichen und Skill-Vorschlägen. ENTWURF zur Durchsicht durch Uwe. */
 export const toleranzfenster: ToleranzfensterInhalt = {
-  titel: 'Mein Toleranzfenster',
+  titel: 'Selbstregulation',
+  fensterTitel: 'Mein Toleranzfenster',
+  aufnahmenTitel: 'Deine Gegengiftsätze zum Anhören',
   einleitung:
     'Im Toleranzfenster kannst du fühlen und gleichzeitig klar denken. Wo bist du gerade? Stell den Regler ein: 10 ist höchste Anspannung, 0 ist ruhig, und unter 0 wird es leer und taub, bis -5 ganz abgeschaltet.',
   reglerFrage: 'Ich bin gerade bei',

@@ -56,12 +56,13 @@ export const notfallkoffer: NotfallkofferInhalt = {
   },
   festeTitel: 'Hilfe erreichen',
   feste: [
-    { name: 'Praxis Psychotherapie Waldmann', telefon: '0931 4652610', info: 'Sprechzeiten siehe Homepage' },
+    { name: 'Praxis Psychotherapie Waldmann', telefon: '0931 4652610', info: 'Sprechzeiten siehe Homepage', link: 'https://www.psychotherapie-waldmann.de/' },
     { name: 'Telefonseelsorge', telefon: '0800 111 0 111', info: 'rund um die Uhr, kostenfrei' },
     { name: 'Telefonseelsorge', telefon: '0800 111 0 222', info: 'rund um die Uhr, kostenfrei' },
     { name: 'Ärztlicher Bereitschaftsdienst', telefon: '116 117' },
     { name: 'Notruf', telefon: '112', info: 'in akuter Gefahr' },
   ],
   anrufen: 'Anrufen',
+  homepage: 'Zur Homepage',
   entfernen: 'Entfernen',
 };

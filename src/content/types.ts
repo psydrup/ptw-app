@@ -332,8 +332,12 @@ export type GegengiftKarteInhalt = {
 
 /* ---------- Meditationen ---------- */
 
+export type UebungsBereich = 'wahrnehmen' | 'selbstregulation' | 'koregulation';
+
 export type Meditation = {
   id: string;
+  /** Unter welcher Überschrift die Übung erscheint. */
+  bereich: UebungsBereich;
   titel: string;
   beschreibung: string;
   /** Dauer zur Anzeige, z. B. "10 Min." */
@@ -356,6 +360,7 @@ export type MeditationenInhalt = {
   pause: string;
   zurueck15: string;
   quelleLabel: string;
+  bereiche: Record<UebungsBereich, { titel: string; text: string; leer: string }>;
   liste: Meditation[];
 };
 
@@ -423,6 +428,8 @@ export type SkillListeInhalt = {
 
 export type ToleranzfensterInhalt = {
   titel: string;
+  fensterTitel: string;
+  aufnahmenTitel: string;
   einleitung: string;
   reglerFrage: string;
   /** Beschriftung der Skala an den Werten min, 0 und max. */
@@ -556,8 +563,21 @@ export type NotfallkofferInhalt = {
     satz: { titel: string; hinweis: string; beispiel: string };
     nummern: { titel: string; hinweis: string; name: string; telefon: string; neu: string };
   };
-  feste: { name: string; telefon: string; info?: string }[];
+  feste: { name: string; telefon: string; info?: string; link?: string }[];
   festeTitel: string;
   anrufen: string;
+  homepage: string;
   entfernen: string;
+};
+
+/* ---------- Koregulation ---------- */
+
+export type KoregulationInhalt = {
+  titel: string;
+  einleitung: string;
+  menschenTitel: string;
+  menschenLeer: string;
+  neu: string;
+  satzbauer: string;
+  uebungen: string;
 };

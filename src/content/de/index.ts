@@ -21,3 +21,4 @@ export { satzbaukasten } from './satzbaukasten';
 export { infos } from './infos';
 export { infoFenster } from './infoFenster';
 export { notfallkoffer } from './notfallkoffer';
+export { koregulation } from './koregulation';
