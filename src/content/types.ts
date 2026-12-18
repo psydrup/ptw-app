@@ -97,6 +97,11 @@ export type Anbieter = {
   strasse: string;
   ort: string;
   web: string;
+  telefon: string;
+  /** Leer lassen, bis die Adresse feststeht. */
+  email: string;
+  /** Weitere Pflichtangaben als Abschnitte (Kammer, KV, Berufsrecht …). */
+  abschnitte: { titel: string; text: string }[];
   /** Hinweis, solange die Angaben noch nicht final geprüft sind. */
   entwurfHinweis?: string;
 };
@@ -117,7 +122,7 @@ export type AppTexte = {
   eintragLoeschen: string;
   impressum: string;
   datenschutz: string;
-  datenschutzText: string[];
+  datenschutzText: { titel: string; absaetze: string[] }[];
   hilfeTitel: string;
   hilfeEinleitung: string;
   hilfeNotfall: string;

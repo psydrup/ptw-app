@@ -19,9 +19,48 @@ export const texte: AppTexte = {
   impressum: 'Impressum',
   datenschutz: 'Datenschutz',
   datenschutzText: [
-    'Diese App speichert deine Einträge ausschließlich auf deinem Gerät (im Browser bzw. in der App). Es werden keine persönlichen Daten an die Praxis oder an Dritte übertragen.',
-    'Es gibt keine Registrierung, keine Werbung, keine Analyse- oder Tracking-Dienste.',
-    'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du deshalb eine Sicherung als Datei speichern und wieder einspielen.',
+    {
+      titel: 'Verantwortlich',
+      absaetze: [
+        'Dipl.-Psych. Uwe Waldmann, Wilhelmstraße 3, 97070 Würzburg, Telefon 0931 4652610. Die vollständige Datenschutzerklärung der Praxis findest du auf psychotherapie-waldmann.de/datenschutzerklaerung.',
+      ],
+    },
+    {
+      titel: 'Deine Einträge bleiben bei dir',
+      absaetze: [
+        'Alles, was du in der App einträgst oder aufnimmst, wird nur auf deinem Gerät gespeichert. Es wird nichts an die Praxis, an mich oder an Dritte übertragen. Ich kann deine Einträge nicht sehen.',
+        'Es gibt keine Registrierung, kein Benutzerkonto, keine Werbung und keine Analyse- oder Tracking-Dienste.',
+        'In der Handy-App sind deine Einträge verschlüsselt. Der Schlüssel liegt im geschützten Speicher deines Geräts. Im Browser liegen die Einträge unverschlüsselt im Browserspeicher.',
+      ],
+    },
+    {
+      titel: 'Berechtigungen',
+      absaetze: [
+        'Mikrofon: nur, wenn du selbst eine Aufnahme startest. Die Aufnahme bleibt auf deinem Gerät.',
+        'Mitteilungen: nur, wenn du eine Erinnerung einschaltest. Die Erinnerungen plant dein Gerät selbst, ohne Server.',
+        'Face ID oder Fingerabdruck: nur, wenn du es unter PIN-Sperre einschaltest. Die Erkennung übernimmt dein Gerät; die App erfährt nur, ob sie geklappt hat.',
+      ],
+    },
+    {
+      titel: 'Browser-Version',
+      absaetze: [
+        'Wenn du die App im Browser öffnest, wird sie von einem Server des Anbieters Cloudflare geladen. Dabei werden wie bei jeder Internetseite technisch notwendige Daten wie deine IP-Adresse kurzzeitig verarbeitet, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Deine Einträge werden dabei nicht übertragen.',
+      ],
+    },
+    {
+      titel: 'Sicherung und Löschen',
+      absaetze: [
+        'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du eine Sicherung als Datei speichern. Diese Datei ist nicht verschlüsselt, bewahre sie gut auf. Dort kannst du auch alle Einträge löschen.',
+      ],
+    },
+    {
+      titel: 'Deine Rechte',
+      absaetze: [
+        'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Da die App keine Daten an mich überträgt, kannst du die meisten dieser Rechte direkt in der App selbst ausüben.',
+        'Du kannst dich bei einer Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, www.lda.bayern.de.',
+      ],
+    },
+    { titel: 'Stand', absaetze: ['Dezember 2026. Entwurf, vor der Weitergabe bitte prüfen.'] },
   ],
   hilfeTitel: 'Hilfe in Krisen',
   hilfeEinleitung:
