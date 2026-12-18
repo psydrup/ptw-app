@@ -11,12 +11,35 @@ export const notfallkoffer: NotfallkofferInhalt = {
   ansichtEinleitung: 'Atme einmal langsam aus. Du hast vorgesorgt. Hier ist, was dir hilft.',
   leer: 'Dein Notfallkoffer ist noch leer. Pack ihn in einer ruhigen Zeit, dann ist er da, wenn du ihn brauchst.',
   zumBefuellen: 'Notfallkoffer befüllen',
-  faecher: {
-    warnzeichen: {
-      titel: 'Meine Warnzeichen',
-      hinweis: 'Woran merkst du, dass es eng wird? Gedanken, Gefühle, Körper, Verhalten.',
-      beispiel: 'Zum Beispiel: Ich ziehe mich zurück, schlafe schlecht, denke „Alles ist sinnlos“.',
+  fruehwarn: {
+    titel: 'Mein Frühwarnzeichenplan',
+    hinweis:
+      'Je früher du merkst, dass es enger wird, desto mehr kannst du selbst tun. Überlege für jede Stufe: Woran merke ich es? Was tue ich dann? Wer kann mir helfen?',
+    stufen: {
+      gruen: { titel: 'Grün: erste Anzeichen', beschreibung: 'Es fängt an. Noch hast du viel Spielraum.' },
+      gelb: { titel: 'Gelb: es wird mehr', beschreibung: 'Die Anspannung wächst. Jetzt ist es Zeit, aktiv gegenzusteuern.' },
+      rot: { titel: 'Rot: Krise', beschreibung: 'Es ist zu viel. Hol dir jetzt Hilfe.' },
     },
+    felder: {
+      anzeichen: {
+        titel: 'Woran merke ich es?',
+        hinweis: 'Gedanken, Gefühle, Körper, Verhalten.',
+        beispiel: 'Zum Beispiel: Ich schlafe schlecht und ziehe mich zurück.',
+      },
+      tun: {
+        titel: 'Was tue ich dann?',
+        hinweis: 'Was hilft dir auf dieser Stufe?',
+        beispiel: 'Zum Beispiel: Spaziergang, Atemübung, früh ins Bett.',
+      },
+      helfen: {
+        titel: 'Wer kann mir helfen?',
+        hinweis: 'Menschen oder Stellen, an die du dich wendest.',
+        beispiel: 'Zum Beispiel: meine Schwester anrufen',
+      },
+    },
+    rotHinweis: 'Die wichtigen Nummern findest du direkt darunter.',
+  },
+  faecher: {
     skills: {
       titel: 'Was mir hilft',
       hinweis: 'Tippe an, welche Skills in deinen Koffer sollen.',
@@ -56,7 +79,12 @@ export const notfallkoffer: NotfallkofferInhalt = {
   },
   festeTitel: 'Hilfe erreichen',
   feste: [
-    { name: 'Praxis Psychotherapie Waldmann', telefon: '0931 4652610', info: 'Sprechzeiten siehe Homepage', link: 'https://www.psychotherapie-waldmann.de/' },
+    {
+      name: 'Praxis Psychotherapie Waldmann',
+      telefon: '0931 4652610',
+      info: 'Sprechzeiten siehe Homepage',
+      link: 'https://www.psychotherapie-waldmann.de/',
+    },
     { name: 'Telefonseelsorge', telefon: '0800 111 0 111', info: 'rund um die Uhr, kostenfrei' },
     { name: 'Telefonseelsorge', telefon: '0800 111 0 222', info: 'rund um die Uhr, kostenfrei' },
     { name: 'Ärztlicher Bereitschaftsdienst', telefon: '116 117' },

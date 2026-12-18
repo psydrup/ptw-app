@@ -2,22 +2,23 @@ import { useRouter } from 'expo-router';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { notfallkoffer as inhalt } from '@/content';
-import { abstand, farben } from '@/design';
-import { leererKoffer, telLink, type Kontakt, type Notfallkoffer } from '@/logik/notfallkoffer';
+import { abstand, farben, radius, stufenFarben } from '@/design';
+import { kofferLaden, leererKoffer, STUFEN, stufeLeer, telLink, type Kontakt } from '@/logik/notfallkoffer';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
 import { AufnahmenListe, Button, Card, Screen, Text } from '@/ui';
 
 /** Der gepackte Notfallkoffer als ruhige Ansicht mit großen Texten und Anrufen-Knöpfen. */
 export default function NotfallkofferAnsicht() {
   const router = useRouter();
-  const { wert: gespeichert, geladen } = useGespeichert<Notfallkoffer>(SCHLUESSEL.notfallkoffer, leererKoffer);
+  const { wert: gespeichert, geladen } = useGespeichert(SCHLUESSEL.notfallkoffer, leererKoffer);
   if (!geladen) return <Screen>{null}</Screen>;
-  const k: Notfallkoffer = { ...leererKoffer, ...gespeichert };
+  const k = kofferLaden(gespeichert);
+  const plan = STUFEN.filter((st) => !stufeLeer(k.fruehwarn[st]));
   const f = inhalt.faecher;
   const menschen = k.menschen.filter((m) => m.name.trim());
   const nummern = k.nummern.filter((m) => m.name.trim() || m.telefon.trim());
   const leer =
-    !k.warnzeichen && !k.satz && !k.skillsEigene && k.skills.length + k.ressourcen.length + k.gegengifte.length + menschen.length === 0;
+    plan.length === 0 && !k.satz && !k.skillsEigene && k.skills.length + k.ressourcen.length + k.gegengifte.length + menschen.length === 0;
 
   return (
     <Screen>
@@ -48,7 +49,23 @@ export default function NotfallkofferAnsicht() {
           ))}
         </Card>
       ) : null}
-      <Abschnitt titel={f.warnzeichen.titel} eintraege={zeilen(k.warnzeichen)} />
+      {plan.length > 0 ? <Text art="untertitel">{inhalt.fruehwarn.titel}</Text> : null}
+      {plan.map((st) => (
+        <View key={st} style={[styles.stufe, { backgroundColor: stufenFarben[st] }]}>
+          <Text art="textFett">{inhalt.fruehwarn.stufen[st].titel}</Text>
+          {(['anzeichen', 'tun', 'helfen'] as const)
+            .filter((feld) => k.fruehwarn[st][feld].trim())
+            .map((feld) => (
+              <View key={feld}>
+                <Text art="klein" leise>
+                  {inhalt.fruehwarn.felder[feld].titel}
+                </Text>
+                <Text>{k.fruehwarn[st][feld]}</Text>
+              </View>
+            ))}
+          {st === 'rot' ? <Text art="textFett">{inhalt.fruehwarn.rotHinweis}</Text> : null}
+        </View>
+      ))}
 
       <Card>
         <Text art="untertitel">{inhalt.festeTitel}</Text>
@@ -107,4 +124,5 @@ function Anruf({ name, telefon, info, link }: { name: string; telefon: string; i
 const styles = StyleSheet.create({
   anruf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m, paddingVertical: abstand.xs },
   name: { flex: 1, gap: 2 },
+  stufe: { borderRadius: radius.l, padding: abstand.m, gap: abstand.s },
 });

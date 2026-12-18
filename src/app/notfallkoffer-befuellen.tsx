@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { notfallkoffer as inhalt, skills, texte } from '@/content';
-import { abstand, farben, radius } from '@/design';
+import { abstand, farben, radius, stufenFarben } from '@/design';
 import { staerkste, type BereichsDaten } from '@/logik/bereichsliste';
 import { leereGebrauchsanweisung, themaVervollstaendigen, type Gebrauchsanweisung } from '@/logik/gebrauchsanweisung';
-import { leererKoffer, neuerKontakt, umschalten, type Kontakt, type Notfallkoffer } from '@/logik/notfallkoffer';
+import { kofferLaden, leererKoffer, neuerKontakt, STUFEN, umschalten, type Kontakt, type Notfallkoffer } from '@/logik/notfallkoffer';
 import type { SkillBewertungen } from '@/logik/skills';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
 import { Card, Chips, Screen, Text, TextFeld } from '@/ui';
@@ -20,7 +20,7 @@ export default function NotfallkofferBefuellen() {
   const { wert: ga } = useGespeichert<Gebrauchsanweisung>(SCHLUESSEL.gebrauchsanweisung, leereGebrauchsanweisung);
   if (!geladen) return <Screen>{null}</Screen>;
 
-  const k: Notfallkoffer = { ...leererKoffer, ...gespeichert };
+  const k: Notfallkoffer = kofferLaden(gespeichert);
   const aendern = (teil: Partial<Notfallkoffer>) => setzen({ ...k, ...teil });
   const f = inhalt.faecher;
 
@@ -32,7 +32,10 @@ export default function NotfallkofferBefuellen() {
     .filter((name) => !k.menschen.some((m) => m.name === name));
   const gegengifte = [
     ...new Set([
-      ...(ga.themen ?? []).map(themaVervollstaendigen).map((t) => t.gegengift.trim()).filter(Boolean),
+      ...(ga.themen ?? [])
+        .map(themaVervollstaendigen)
+        .map((t) => t.gegengift.trim())
+        .filter(Boolean),
       ...k.gegengifte,
     ]),
   ];
@@ -44,14 +47,34 @@ export default function NotfallkofferBefuellen() {
         <Text key={a}>{a}</Text>
       ))}
 
-      <Card>
-        <TextFeld {...f.warnzeichen} wert={k.warnzeichen} onAendern={(warnzeichen) => aendern({ warnzeichen })} />
-      </Card>
+      <Text art="untertitel">{inhalt.fruehwarn.titel}</Text>
+      <Text leise>{inhalt.fruehwarn.hinweis}</Text>
+      {STUFEN.map((st) => (
+        <View key={st} style={[styles.stufe, { backgroundColor: stufenFarben[st] }]}>
+          <Text art="textFett">{inhalt.fruehwarn.stufen[st].titel}</Text>
+          <Text art="klein" leise>
+            {inhalt.fruehwarn.stufen[st].beschreibung}
+          </Text>
+          {(['anzeichen', 'tun', 'helfen'] as const).map((feld) => (
+            <TextFeld
+              key={feld}
+              {...inhalt.fruehwarn.felder[feld]}
+              wert={k.fruehwarn[st][feld]}
+              onAendern={(t) => aendern({ fruehwarn: { ...k.fruehwarn, [st]: { ...k.fruehwarn[st], [feld]: t } } })}
+            />
+          ))}
+        </View>
+      ))}
 
       <Card>
         <Fach titel={f.skills.titel} hinweis={f.skills.hinweis} />
         {skillOptionen.length > 0 ? (
-          <Chips nebeneinander optionen={optionen(skillOptionen)} gewaehlt={k.skills} onUmschalten={(s) => aendern({ skills: umschalten(k.skills, s) })} />
+          <Chips
+            nebeneinander
+            optionen={optionen(skillOptionen)}
+            gewaehlt={k.skills}
+            onUmschalten={(s) => aendern({ skills: umschalten(k.skills, s) })}
+          />
         ) : (
           <Text leise>{f.skills.leer}</Text>
         )}
@@ -87,17 +110,17 @@ export default function NotfallkofferBefuellen() {
             />
           </>
         ) : null}
-        <Kontakte
-          liste={k.menschen}
-          texte={f.menschen}
-          onAendern={(menschen) => aendern({ menschen })}
-        />
+        <Kontakte liste={k.menschen} texte={f.menschen} onAendern={(menschen) => aendern({ menschen })} />
       </Card>
 
       <Card>
         <Fach titel={f.gegengifte.titel} hinweis={f.gegengifte.hinweis} />
         {gegengifte.length > 0 ? (
-          <Chips optionen={optionen(gegengifte)} gewaehlt={k.gegengifte} onUmschalten={(g) => aendern({ gegengifte: umschalten(k.gegengifte, g) })} />
+          <Chips
+            optionen={optionen(gegengifte)}
+            gewaehlt={k.gegengifte}
+            onUmschalten={(g) => aendern({ gegengifte: umschalten(k.gegengifte, g) })}
+          />
         ) : (
           <Text leise>{f.gegengifte.leer}</Text>
         )}
@@ -159,5 +182,6 @@ function Kontakte({ liste, texte: t, onAendern }: KontakteProps) {
 
 const styles = StyleSheet.create({
   fach: { gap: abstand.xs },
+  stufe: { borderRadius: radius.l, padding: abstand.m, gap: abstand.s },
   kontakt: { gap: abstand.s, padding: abstand.s, borderRadius: radius.m, backgroundColor: farben.flaecheGedaempft },
 });

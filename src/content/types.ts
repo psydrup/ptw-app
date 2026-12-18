@@ -573,8 +573,14 @@ export type NotfallkofferInhalt = {
   ansichtEinleitung: string;
   leer: string;
   zumBefuellen: string;
+  fruehwarn: {
+    titel: string;
+    hinweis: string;
+    stufen: Record<'gruen' | 'gelb' | 'rot', { titel: string; beschreibung: string }>;
+    felder: Record<'anzeichen' | 'tun' | 'helfen', Feldtext>;
+    rotHinweis: string;
+  };
   faecher: {
-    warnzeichen: { titel: string; hinweis: string; beispiel: string };
     skills: { titel: string; hinweis: string; leer: string; eigene: string };
     ressourcen: { titel: string; hinweis: string; leer: string };
     menschen: { titel: string; hinweis: string; aus: string; name: string; telefon: string; neu: string };
