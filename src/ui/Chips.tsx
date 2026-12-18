@@ -49,8 +49,8 @@ export function Chips<T extends string>({ optionen, gewaehlt, onUmschalten, nebe
 
 const styles = StyleSheet.create({
   liste: { gap: abstand.s },
-  reihe: { flexDirection: 'row', flexWrap: 'wrap' },
-  klein: { paddingVertical: abstand.xs + 2, paddingHorizontal: abstand.m, borderRadius: radius.l },
+  reihe: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
+  klein: { maxWidth: '100%', flexShrink: 1, paddingVertical: abstand.xs + 2, paddingHorizontal: abstand.m, borderRadius: radius.l },
   chip: {
     padding: abstand.m,
     borderRadius: radius.m,

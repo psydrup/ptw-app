@@ -4,7 +4,7 @@ import type { BereichsListeInhalt } from '../types';
 export const trigger: BereichsListeInhalt = {
   titel: 'Meine Trigger',
   einleitung: [
-    'Trigger sind Menschen, Situationen oder Themen, die dich aus dem Gleichgewicht bringen. Trage sie nach Lebensbereichen ein und gib an, wie stark sie dich belasten: 0 gar nicht, -10 maximal.',
+    'Wer und/oder was triggert dich? Trigger sind Menschen, Situationen oder Themen, die dich aus dem Gleichgewicht bringen. Trage sie nach Lebensbereichen ein und gib an, wie stark sie dich belasten: 0 gar nicht, -10 maximal.',
     'Die Übersicht hilft dir, in der Therapie deinen Fokus zu setzen: Was triggert dich gerade am meisten?',
   ],
   bereiche: [

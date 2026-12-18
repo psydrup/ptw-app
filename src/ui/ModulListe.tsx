@@ -21,9 +21,7 @@ export function ModulListe({ modus, zielgruppe }: Props) {
       {abschnitte.map((a) => (
         <View key={a.id} style={styles.liste}>
           <View>
-            <Text art="etikett" leise style={styles.abschnittTitel}>
-              {a.titel.toUpperCase()}
-            </Text>
+            <Text art="untertitel">{a.titel}</Text>
             <Text art="klein" leise>
               {a.text}
             </Text>
@@ -85,7 +83,6 @@ export function hatModule(modus: ModusId, zielgruppe: ZielgruppeId) {
 const styles = StyleSheet.create({
   liste: { gap: 0 },
   abschnitte: { gap: abstand.l },
-  abschnittTitel: { letterSpacing: 1 },
   zeile: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -13,6 +13,7 @@ export const grafiken: Record<GrafikId, { beschreibung: string; bild: ImageSourc
   'start-titel': { beschreibung: 'Titelbild: zwei Menschen, die einander halten', bild: null },
   'modul-buch': { beschreibung: 'Buch', bild: null },
   'modul-dreieck': { beschreibung: 'Dreieck auf der Spitze', bild: null },
+  'modul-trigger': { beschreibung: 'Blitz', bild: null },
   'modul-gebrauchsanweisung': { beschreibung: 'Notizbuch', bild: null },
   'modul-notfall': { beschreibung: 'Atem / Pause', bild: null },
   'modul-uebungen': { beschreibung: 'Zwei Hände', bild: null },

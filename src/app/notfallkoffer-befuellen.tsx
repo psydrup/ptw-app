@@ -76,7 +76,12 @@ export default function NotfallkofferBefuellen() {
             onUmschalten={(s) => aendern({ skills: umschalten(k.skills, s) })}
           />
         ) : (
-          <Text leise>{f.skills.leer}</Text>
+          <>
+            <Text leise>{f.skills.leer}</Text>
+            <Card href="/skills" gedaempft>
+              <Text farbe={farben.akzent}>{f.skills.link} ›</Text>
+            </Card>
+          </>
         )}
         <TextFeld titel={f.skills.eigene} wert={k.skillsEigene} onAendern={(skillsEigene) => aendern({ skillsEigene })} />
       </Card>
@@ -91,7 +96,12 @@ export default function NotfallkofferBefuellen() {
             onUmschalten={(r) => aendern({ ressourcen: umschalten(k.ressourcen, r) })}
           />
         ) : (
-          <Text leise>{f.ressourcen.leer}</Text>
+          <>
+            <Text leise>{f.ressourcen.leer}</Text>
+            <Card href="/ressourcen" gedaempft>
+              <Text farbe={farben.akzent}>{f.ressourcen.link} ›</Text>
+            </Card>
+          </>
         )}
       </Card>
 
@@ -122,7 +132,12 @@ export default function NotfallkofferBefuellen() {
             onUmschalten={(g) => aendern({ gegengifte: umschalten(k.gegengifte, g) })}
           />
         ) : (
-          <Text leise>{f.gegengifte.leer}</Text>
+          <>
+            <Text leise>{f.gegengifte.leer}</Text>
+            <Card href="/gebrauchsanweisung" gedaempft>
+              <Text farbe={farben.akzent}>{f.gegengifte.link} ›</Text>
+            </Card>
+          </>
         )}
       </Card>
 

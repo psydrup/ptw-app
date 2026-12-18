@@ -6,7 +6,7 @@ import { BereichsListe, Grafik, Screen } from '@/ui';
 export default function TriggerSeite() {
   return (
     <Screen>
-      <Grafik id="modul-dreieck" hoehe={120} />
+      <Grafik id="modul-trigger" hoehe={120} />
       <BereichsListe inhalt={inhalt} schluessel={SCHLUESSEL.trigger} />
     </Screen>
   );

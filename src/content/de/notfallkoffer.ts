@@ -44,12 +44,14 @@ export const notfallkoffer: NotfallkofferInhalt = {
       titel: 'Was mir hilft',
       hinweis: 'Tippe an, welche Skills in deinen Koffer sollen.',
       leer: 'Markiere unter „Meine Skills“, was dir geholfen hat. Dann kannst du es hier übernehmen.',
+      link: 'Zu meinen Skills',
       eigene: 'Weitere Dinge, die mir helfen',
     },
     ressourcen: {
       titel: 'Meine stärksten Ressourcen',
       hinweis: 'Tippe an, was in deinen Koffer soll. Die stärksten stehen oben.',
       leer: 'Trage zuerst unter „Meine Ressourcen“ ein, was dich stärkt.',
+      link: 'Ressourcen eintragen',
     },
     menschen: {
       titel: 'Menschen, die mir nahe stehen',
@@ -62,7 +64,8 @@ export const notfallkoffer: NotfallkofferInhalt = {
     gegengifte: {
       titel: 'Meine Gegengiftsätze',
       hinweis: 'Tippe an, welche Sätze in deinen Koffer sollen.',
-      leer: 'Trage zuerst unter „Kernverletzungen und Gegengifte“ deine Gegengifte ein.',
+      leer: 'Trage zuerst unter „Meine Kernverletzungen und Gegengifte“ deine Gegengifte ein.',
+      link: 'Gegengifte eintragen',
     },
     satz: {
       titel: 'Ein Satz an mich selbst',

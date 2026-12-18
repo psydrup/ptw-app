@@ -26,6 +26,7 @@ export type GrafikId =
   | 'start-titel'
   | 'modul-buch'
   | 'modul-dreieck'
+  | 'modul-trigger'
   | 'modul-gebrauchsanweisung'
   | 'modul-notfall'
   | 'modul-uebungen'
@@ -583,10 +584,10 @@ export type NotfallkofferInhalt = {
     rotHinweis: string;
   };
   faecher: {
-    skills: { titel: string; hinweis: string; leer: string; eigene: string };
-    ressourcen: { titel: string; hinweis: string; leer: string };
+    skills: { titel: string; hinweis: string; leer: string; link: string; eigene: string };
+    ressourcen: { titel: string; hinweis: string; leer: string; link: string };
     menschen: { titel: string; hinweis: string; aus: string; name: string; telefon: string; neu: string };
-    gegengifte: { titel: string; hinweis: string; leer: string };
+    gegengifte: { titel: string; hinweis: string; leer: string; link: string };
     satz: { titel: string; hinweis: string; beispiel: string };
     nummern: { titel: string; hinweis: string; name: string; telefon: string; neu: string };
   };

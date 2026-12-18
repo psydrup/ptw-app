@@ -34,7 +34,8 @@ export function Grafik({ id, hoehe, groesse, einfarbig }: Props) {
     );
   }
   const stil = grafikStil[id];
-  const ton = einfarbig ? toene.erde : toene[stil.ton];
+  // Breite Grafiken oben auf Seiten und Listen-Symbole erscheinen einheitlich im Petrol-Ton der Marke.
+  const ton = einfarbig || art === 'band' ? toene.erde : toene[stil.ton];
   return (
     <View
       accessibilityLabel={beschreibung}
@@ -51,5 +52,5 @@ export function Grafik({ id, hoehe, groesse, einfarbig }: Props) {
 
 const styles = StyleSheet.create({
   kachel: { borderRadius: radius.m, alignItems: 'center', justifyContent: 'center' },
-  band: { width: '100%', borderRadius: radius.l, alignItems: 'center', justifyContent: 'center' },
+  band: { width: '100%', borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });
