@@ -1,0 +1,17 @@
+# Einstellungen für Netlify (Hosting der Web-App). Netlify liest sie automatisch.
+[build]
+  command = "npm run build:web"
+  publish = "dist"
+  # Nur der Zweig main wird gebaut und veröffentlicht; andere Zweige (z. B. entwicklung) kosten keine Build-Credits.
+  ignore = "if [ \"$BRANCH\" = \"main\" ]; then exit 1; else exit 0; fi"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Keine Telemetrie an Expo senden.
+  EXPO_NO_TELEMETRY = "1"
+
+# Alle Pfade auf die App leiten (Single-Page-App).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

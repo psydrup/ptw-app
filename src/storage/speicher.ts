@@ -1,0 +1,67 @@
+/**
+ * LOKALE SPEICHERUNG
+ *
+ * Alle Einträge bleiben auf dem Gerät (Web: Browserspeicher, Handy: App-Speicher).
+ * Es gibt bewusst keinen Server. Jeder Bereich speichert unter einem eigenen
+ * Schlüssel mit dem Präfix `fd:`. Das Format trägt eine Versionsnummer, damit
+ * spätere Änderungen alte Einträge sauber übernehmen können.
+ */
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const PRAEFIX = 'fd:';
+export const SPEICHER_VERSION = 1;
+
+type Umschlag<T> = { v: number; daten: T; geaendert: string };
+
+export async function lesen<T>(schluessel: string): Promise<T | null> {
+  const roh = await AsyncStorage.getItem(PRAEFIX + schluessel);
+  if (roh === null) return null;
+  try {
+    const umschlag = JSON.parse(roh) as Umschlag<T>;
+    return umschlag.daten;
+  } catch {
+    return null;
+  }
+}
+
+export async function schreiben<T>(schluessel: string, daten: T): Promise<void> {
+  const umschlag: Umschlag<T> = { v: SPEICHER_VERSION, daten, geaendert: new Date().toISOString() };
+  await AsyncStorage.setItem(PRAEFIX + schluessel, JSON.stringify(umschlag));
+}
+
+export async function loeschen(schluessel: string): Promise<void> {
+  await AsyncStorage.removeItem(PRAEFIX + schluessel);
+}
+
+/** Sicherung: alle Einträge der App als ein Objekt (Grundlage für Export als Datei). */
+export type Sicherung = { app: 'fuereinander-da'; v: number; erstellt: string; eintraege: Record<string, string> };
+
+export async function sicherungErstellen(): Promise<Sicherung> {
+  const alle = await AsyncStorage.getAllKeys();
+  const eigene = alle.filter((k) => k.startsWith(PRAEFIX));
+  const paare = await AsyncStorage.multiGet(eigene);
+  const eintraege: Record<string, string> = {};
+  for (const [k, wert] of paare) if (wert !== null) eintraege[k.slice(PRAEFIX.length)] = wert;
+  return { app: 'fuereinander-da', v: SPEICHER_VERSION, erstellt: new Date().toISOString(), eintraege };
+}
+
+export async function sicherungEinspielen(sicherung: Sicherung): Promise<number> {
+  if (sicherung.app !== 'fuereinander-da') throw new Error('Keine Sicherung dieser App.');
+  const paare = Object.entries(sicherung.eintraege).map(
+    ([k, wert]) => [PRAEFIX + k, wert] as [string, string],
+  );
+  await AsyncStorage.multiSet(paare);
+  return paare.length;
+}
+
+/** Löscht alle Einträge dieser App auf dem Gerät. */
+export async function allesLoeschen(): Promise<void> {
+  const alle = await AsyncStorage.getAllKeys();
+  await AsyncStorage.multiRemove(alle.filter((k) => k.startsWith(PRAEFIX)));
+}
+
+/** Prüft, ob ein eingelesenes Objekt eine Sicherung dieser App ist. */
+export function istSicherung(x: unknown): x is Sicherung {
+  const s = x as Sicherung;
+  return !!s && s.app === 'fuereinander-da' && typeof s.eintraege === 'object' && s.eintraege !== null;
+}

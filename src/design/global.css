@@ -1,0 +1,5 @@
+/* DESIGN-EBENE (nur Web): Schriftfamilien. */
+:root {
+  --schrift-text: 'Montserrat_400Regular', system-ui, sans-serif;
+  --schrift-titel: 'Montserrat_600SemiBold', system-ui, sans-serif;
+}

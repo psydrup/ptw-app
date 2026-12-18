@@ -1,0 +1,66 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Redirect, Tabs } from 'expo-router';
+import type { ComponentProps } from 'react';
+
+import { infos, modi, texte } from '@/content';
+import { farben, infosTabSymbol, modusSymbol, schrift } from '@/design';
+import { SCHLUESSEL, useGespeichert, type Profil } from '@/storage';
+import { KopfKnoepfe, Screen } from '@/ui';
+
+type SymbolName = ComponentProps<typeof Ionicons>['name'];
+const route = { vorbereiten: 'index', alltag: 'alltag', konflikt: 'konflikt', versoehnung: 'versoehnung' } as const;
+
+/** Die vier Bereiche und „Infos“ mit der Leiste unten. Beim ersten Start geht es zur Auswahl. */
+export default function BereicheLayout() {
+  const { wert: profil, geladen } = useGespeichert<Profil | null>(SCHLUESSEL.profil, null);
+  if (!geladen) return <Screen>{null}</Screen>;
+  if (!profil) return <Redirect href="/willkommen" />;
+
+  return (
+    <Tabs
+      screenOptions={{
+        headerStyle: { backgroundColor: farben.hintergrund },
+        headerTitleStyle: { color: farben.text },
+        headerShadowVisible: false,
+        headerRight: () => <KopfKnoepfe />,
+        sceneStyle: { backgroundColor: farben.hintergrund },
+        tabBarStyle: { backgroundColor: farben.flaeche, borderTopColor: farben.rand, height: 66 },
+        tabBarItemStyle: { paddingVertical: 6, paddingHorizontal: 0 },
+        tabBarActiveTintColor: farben.akzent,
+        tabBarInactiveTintColor: farben.textLeise,
+        tabBarLabelStyle: { fontFamily: schrift.klein.fontFamily, fontSize: 11, lineHeight: 15 },
+      }}>
+      {modi.map((m) => (
+        <Tabs.Screen
+          key={m.id}
+          name={route[m.id]}
+          options={{
+            title: m.id === 'vorbereiten' ? texte.appName : m.titel,
+            tabBarLabel: m.tabTitel,
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons
+                name={(focused ? modusSymbol[m.id].aktiv : modusSymbol[m.id].inaktiv) as SymbolName}
+                color={String(color)}
+                size={size}
+              />
+            ),
+          }}
+        />
+      ))}
+      <Tabs.Screen
+        name="infos"
+        options={{
+          title: infos.titel,
+          tabBarLabel: infos.tabTitel,
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={(focused ? infosTabSymbol.aktiv : infosTabSymbol.inaktiv) as SymbolName}
+              color={String(color)}
+              size={size}
+            />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+}

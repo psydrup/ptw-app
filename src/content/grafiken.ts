@@ -1,0 +1,39 @@
+import type { ImageSourcePropType } from 'react-native';
+
+import type { GrafikId } from './types';
+
+/**
+ * Zuordnung Grafik-Platzhalter → Bilddatei.
+ *
+ * Solange hier `null` steht, zeigt die App einen gestalteten Platzhalter mit
+ * Beschriftung. Für eine echte Grafik die Datei unter `assets/grafiken/`
+ * ablegen und hier eintragen, z. B. `require('../../assets/grafiken/hilfe.png')`.
+ */
+export const grafiken: Record<GrafikId, { beschreibung: string; bild: ImageSourcePropType | null }> = {
+  'start-titel': { beschreibung: 'Titelbild: zwei Menschen, die einander halten', bild: null },
+  'modul-buch': { beschreibung: 'Buch', bild: null },
+  'modul-dreieck': { beschreibung: 'Dreieck auf der Spitze', bild: null },
+  'modul-gebrauchsanweisung': { beschreibung: 'Notizbuch', bild: null },
+  'modul-notfall': { beschreibung: 'Atem / Pause', bild: null },
+  'modul-uebungen': { beschreibung: 'Zwei Hände', bild: null },
+  'modul-analyse': { beschreibung: 'Kreislauf aus zwei Pfeilen', bild: null },
+  'modul-rituale': { beschreibung: 'Kalender mit Herz', bild: null },
+  'modul-gespraech': { beschreibung: 'Zwei Sprechblasen', bild: null },
+  'modul-toleranzfenster': { beschreibung: 'Fenster mit Wellenlinie', bild: null },
+  'modul-satzbaukasten': { beschreibung: 'Sprechblase mit Bausteinen', bild: null },
+  'modul-versoehnung': { beschreibung: 'Ausgestreckte Hand', bild: null },
+  'modul-pause': { beschreibung: 'Stopp-Hand', bild: null },
+  'modul-atmen': { beschreibung: 'Blatt', bild: null },
+  'modul-audios': { beschreibung: 'Kopfhörer / Welle', bild: null },
+  'modul-suche': { beschreibung: 'Kompass', bild: null },
+  'modul-selbsteinschaetzung': { beschreibung: 'Anker, Insel und Welle nebeneinander', bild: null },
+  'modul-beschuetzer': { beschreibung: 'Schutzschild / Mantel', bild: null },
+  'modul-ressourcen': { beschreibung: 'Schatzkiste / Quelle', bild: null },
+  'modul-gegengift': { beschreibung: 'Schlüssel zum Herzen', bild: null },
+  'modul-reparatur': { beschreibung: 'Brücke', bild: null },
+  'modul-vom-anderen': { beschreibung: 'Zwei Sprechblasen', bild: null },
+  'stil-anker': { beschreibung: 'Anker', bild: null },
+  'stil-insel': { beschreibung: 'Insel', bild: null },
+  'stil-welle': { beschreibung: 'Welle', bild: null },
+  hilfe: { beschreibung: 'Rettungsring', bild: null },
+};

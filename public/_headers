@@ -1,0 +1,5 @@
+# Für Cloudflare Pages: Service Worker und Startseite nie lange zwischenspeichern, damit Updates ankommen.
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
