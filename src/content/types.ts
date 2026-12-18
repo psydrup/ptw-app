@@ -695,3 +695,35 @@ export type KoerperkarteInhalt = {
   eintraegeTitel: string;
   leer: string;
 };
+
+/* ---------- Sanfte Erinnerungen ---------- */
+
+type Feld = { titel: string; hinweis: string; beispiel: string };
+type Wahl<T extends string = string> = { id: T; name: string };
+
+export type ErinnerungenInhalt = {
+  titel: string;
+  einleitung: string;
+  aktuellTitel: string;
+  keineMitnahme: string;
+  neu: string;
+  bearbeiten: string;
+  felder: { text: Feld; veraendert: Feld };
+  erinnerungTitel: string;
+  takte: Wahl<'keine' | 'taeglich' | 'woechentlich'>[];
+  wochentagTitel: string;
+  wochentage: Wahl[];
+  uhrzeitTitel: string;
+  stunde: string;
+  minuten: Wahl[];
+  nurInApp: string;
+  keineErlaubnis: string;
+  benachrichtigungTitel: string;
+  protokollTitel: string;
+  protokollLeer: string;
+  veraendertLabel: string;
+  speichern: string;
+  abbrechen: string;
+  loeschen: string;
+  loeschenBestaetigen: string;
+};

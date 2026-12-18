@@ -165,6 +165,7 @@ export const module: Modul[] = [
     titel: 'Sanfte Erinnerungen',
     kurz: 'Erinnerungen an das, was du aus der Sitzung mitgenommen hast. Du legst fest, wann und wie oft.',
     grafik: 'modul-uebungen',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/erinnerungen',
   },
 ];
