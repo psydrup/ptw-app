@@ -8,9 +8,16 @@ Notifications.setNotificationHandler({
 
 export const benachrichtigungMoeglich = true;
 
-/** Plant die Erinnerung an die aktuelle Mitnahme neu (alte wird ersetzt). Gibt false zurück, wenn keine Erlaubnis. */
-export async function erinnerungPlanen(e: ErinnerungsEinstellung, titel: string, text: string | undefined): Promise<boolean> {
-  await Notifications.cancelAllScheduledNotificationsAsync();
+export type ErinnerungsKennung = 'mitnahme' | 'dankbarkeit';
+
+/** Plant eine Erinnerung neu (die alte mit derselben Kennung wird ersetzt). Gibt false zurück, wenn keine Erlaubnis. */
+export async function erinnerungPlanen(
+  kennung: ErinnerungsKennung,
+  e: ErinnerungsEinstellung,
+  titel: string,
+  text: string | undefined,
+): Promise<boolean> {
+  await Notifications.cancelScheduledNotificationAsync(kennung).catch(() => {});
   if (e.takt === 'keine' || !text) return true;
   const erlaubnis = await Notifications.requestPermissionsAsync();
   if (!erlaubnis.granted) return false;
@@ -18,6 +25,6 @@ export async function erinnerungPlanen(e: ErinnerungsEinstellung, titel: string,
     e.takt === 'taeglich'
       ? { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: e.stunde, minute: e.minute }
       : { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday: e.wochentag, hour: e.stunde, minute: e.minute };
-  await Notifications.scheduleNotificationAsync({ content: { title: titel, body: text }, trigger });
+  await Notifications.scheduleNotificationAsync({ identifier: kennung, content: { title: titel, body: text }, trigger });
   return true;
 }

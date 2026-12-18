@@ -143,6 +143,17 @@ export const module: Modul[] = [
     pfad: '/meditation?bereich=selbstregulation',
   },
   {
+    id: 'dankbarkeit',
+    modus: 'regulation',
+    abschnitt: 'selbstregulation',
+    zielgruppen: ['patienten'],
+    titel: 'Dankbarkeitstagebuch',
+    kurz: 'Drei Dinge, für die du heute dankbar bist. Auf Wunsch mit Erinnerung am Abend.',
+    grafik: 'modul-uebungen',
+    status: 'verfuegbar',
+    pfad: '/dankbarkeit',
+  },
+  {
     id: 'koregulation',
     modus: 'regulation',
     abschnitt: 'koregulation',

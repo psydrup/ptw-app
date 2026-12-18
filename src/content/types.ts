@@ -764,3 +764,24 @@ export type DreiEbenenInhalt = {
   weiterHinweis: string;
   neu: string;
 };
+
+/* ---------- Dankbarkeitstagebuch ---------- */
+
+export type DankbarkeitInhalt = {
+  titel: string;
+  einleitung: string;
+  neu: string;
+  felder: Feldtext[];
+  speichern: string;
+  abbrechen: string;
+  loeschen: string;
+  loeschenBestaetigen: string;
+  erinnerungTitel: string;
+  erinnerungOptionen: { id: 'keine' | 'taeglich'; name: string }[];
+  uhrzeitTitel: string;
+  stunde: string;
+  benachrichtigungTitel: string;
+  benachrichtigungText: string;
+  listeTitel: string;
+  leer: string;
+};

@@ -31,7 +31,7 @@ export default function ErinnerungenSeite() {
 
   const speichernUndPlanen = async (neu: MitnahmenDaten) => {
     await setzen(neu);
-    const ok = await erinnerungPlanen(neu.erinnerung, inhalt.benachrichtigungTitel, neu.liste[0]?.text);
+    const ok = await erinnerungPlanen('mitnahme', neu.erinnerung, inhalt.benachrichtigungTitel, neu.liste[0]?.text);
     setKeineErlaubnis(!ok);
   };
   const erinnerungAendern = (teil: Partial<ErinnerungsEinstellung>) => speichernUndPlanen({ ...daten, erinnerung: { ...e, ...teil } });

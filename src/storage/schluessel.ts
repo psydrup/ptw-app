@@ -11,6 +11,7 @@ export const SCHLUESSEL = {
   ziele: 'ziele',
   sitzung: 'sitzung',
   mitnahmen: 'mitnahmen',
+  dankbarkeit: 'dankbarkeit',
   koerperkarte: 'koerperkarte',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',

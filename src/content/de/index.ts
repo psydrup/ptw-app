@@ -27,5 +27,6 @@ export { sprachenDerLiebe } from './sprachenDerLiebe';
 export { ziele } from './ziele';
 export { sitzung } from './sitzung';
 export { dreiEbenen } from './dreiEbenen';
+export { dankbarkeit } from './dankbarkeit';
 export { erinnerungen } from './erinnerungen';
 export { koerperkarte } from './koerperkarte';
