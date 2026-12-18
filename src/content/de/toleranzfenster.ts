@@ -40,6 +40,7 @@ export const toleranzfenster: ToleranzfensterInhalt = {
       reihenfolge: ['nb', 'sr', 'kr'],
     },
   },
+  ressourcenTitel: 'Deine stärksten Ressourcen',
   hilfreichTitel: 'Was dir schon geholfen hat',
   hilfreichLeer: 'Hier erscheinen Skills, die du als hilfreich markiert hast.',
   vorschlaegeTitel: {

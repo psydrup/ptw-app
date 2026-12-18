@@ -260,25 +260,21 @@ export type Schaubilder = {
 
 /* ---------- Ressourcen ---------- */
 
-export type RessourcenBereich = Feldtext & { id: string };
-
-export type RessourcenGruppe = {
-  id: string;
-  titel: string;
-  einleitung: string;
-  /** Für welche Zielgruppen die Gruppe erscheint. */
-  zielgruppen: ZielgruppeId[];
-  bereiche: RessourcenBereich[];
-};
-
-export type RessourcenInhalt = {
+/** Liste nach Lebensbereichen mit Wert je Eintrag (Trigger 0 bis -10, Ressourcen 0 bis +10). */
+export type BereichsListeInhalt = {
   titel: string;
   einleitung: string[];
-  gruppen: RessourcenGruppe[];
-  ansehen: string;
-  bearbeiten: string;
-  ansehenLeer: string;
-  ansehenEinleitung: string;
+  bereiche: { id: string; titel: string; beispiel?: string }[];
+  /** Skala; die Seite mit dem größeren Betrag ist „stark“ (z. B. min -10 bei Triggern). */
+  skala: { min: number; max: number; links: string; rechts: string };
+  wertFrage: string;
+  textTitel: string;
+  neu: string;
+  speichern: string;
+  abbrechen: string;
+  loeschen: string;
+  leer: string;
+  hinweis?: string;
 };
 
 /* ---------- Datensicherung ---------- */
@@ -444,6 +440,7 @@ export type ToleranzfensterInhalt = {
       reihenfolge: SkillArt[];
     }
   >;
+  ressourcenTitel: string;
   hilfreichTitel: string;
   hilfreichLeer: string;
   vorschlaegeTitel: Record<SkillArt, string>;

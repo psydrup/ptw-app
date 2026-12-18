@@ -7,6 +7,7 @@ export { selbsteinschaetzung } from './selbsteinschaetzung';
 export { gebrauchsanweisung } from './gebrauchsanweisung';
 export { listen } from './listen';
 export { ressourcen } from './ressourcen';
+export { trigger } from './trigger';
 export { sicherung } from './sicherung';
 export { modi } from './modi';
 export { ueber } from './ueber';

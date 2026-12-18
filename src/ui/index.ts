@@ -16,3 +16,5 @@ export { PinFeld } from './PinFeld';
 export { PinSperre } from './PinSperre';
 export { InfoFensterRahmen, useInfoFenster } from './InfoFenster';
 export { SkillKarte } from './SkillKarte';
+export { Regler } from './Regler';
+export { BereichsListe } from './BereichsListe';

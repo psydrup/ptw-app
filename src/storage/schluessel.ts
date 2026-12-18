@@ -3,7 +3,8 @@ export const SCHLUESSEL = {
   profil: 'profil',
   selbsteinschaetzungen: 'selbsteinschaetzungen',
   gebrauchsanweisung: 'gebrauchsanweisung',
-  ressourcen: 'ressourcen',
+  ressourcen: 'ressourcen-bereiche',
+  trigger: 'trigger',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',
 } as const;

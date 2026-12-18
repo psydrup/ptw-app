@@ -1,33 +1,28 @@
-import type { RessourcenInhalt } from '../types';
+import type { BereichsListeInhalt } from '../types';
 
-/** Ressourcenliste. ENTWURF zur Durchsicht. */
-export const ressourcen: RessourcenInhalt = {
+/** Meine Ressourcen nach dem Arbeitsblatt „Ressourcen & Unterstützungsgrad“. ENTWURF zur Durchsicht durch Uwe. */
+export const ressourcen: BereichsListeInhalt = {
   titel: 'Meine Ressourcen',
   einleitung: [
-    'Ressourcen sind alles, was dich stärkt und dir hilft, wieder zu dir zu finden. Wir sammeln sie hier, damit du dich in schwierigen Momenten an sie erinnern kannst. Sie helfen dir, in dir selbst Halt zu finden.',
-    'Schreib in jeden Bereich, was dir einfällt, gern eine Sache pro Zeile. Es muss nicht vollständig sein.',
+    'Ressourcen sind alles, was dich stärkt und dir hilft, wieder zu dir zu finden. Trage sie nach Lebensbereichen ein und gib an, wie sehr sie dich unterstützen: 0 gar nicht, +10 sehr stark.',
+    'Deine stärksten Ressourcen zeigt dir auch das Toleranzfenster, damit du in schwierigen Momenten an sie denkst.',
   ],
-  gruppen: [
-    {
-      id: 'ich',
-      titel: 'Bei mir',
-      einleitung: 'Menschen, Orte, Tätigkeiten und Seiten an dir, die dir guttun.',
-      zielgruppen: ['paare', 'suche', 'patienten'],
-      bereiche: [
-        { id: 'familie', titel: 'Menschen', hinweis: 'Wer aus Familie und Freundeskreis stärkt dich? Mit wem kannst du lachen, reden, schweigen?', beispiel: 'Zum Beispiel: Telefonate mit meiner Schwester' },
-        { id: 'beruhigt', titel: 'Was mich schnell beruhigt', hinweis: 'Was hilft dir in einem aufgewühlten Moment, wieder bei dir anzukommen?', beispiel: 'Zum Beispiel: langsam ausatmen, „Das geht vorbei“, ums Haus gehen' },
-        { id: 'koerper', titel: 'Körper und Sinne', hinweis: 'Was tut deinem Körper gut?', beispiel: 'Zum Beispiel: Musik, eine warme Dusche, Natur, Sport' },
-        { id: 'erinnerungen', titel: 'Gute Erinnerungen und innere Bilder', hinweis: 'Ein sicherer Ort, Menschen, bei denen du dich gehalten gefühlt hast.' },
-        { id: 'hobbys', titel: 'Hobbys und Orte', hinweis: 'Was machst du gern? Wo fühlst du dich wohl?' },
-        { id: 'eigenschaften', titel: 'Eigenschaften', hinweis: 'Was mögen andere an dir? Was magst du selbst?' },
-        { id: 'faehigkeiten', titel: 'Fähigkeiten', hinweis: 'Was kannst du gut? Was hast du schon gemeistert?' },
-        { id: 'werte', titel: 'Werte', hinweis: 'Was ist dir wichtig im Leben?' },
-        { id: 'sinn', titel: 'Sinn und Halt', hinweis: 'Was trägt dich? Glaube, Spiritualität, eine Überzeugung.' },
-      ],
-    },
+  bereiche: [
+    { id: 'partnerschaft', titel: 'Partnerschaft', beispiel: 'Zum Beispiel: gemeinsame Spaziergänge' },
+    { id: 'freundschaften', titel: 'Freundschaften', beispiel: 'Zum Beispiel: Telefonate mit Anna' },
+    { id: 'familie', titel: 'Herkunftsfamilie', beispiel: 'Zum Beispiel: meine Schwester' },
+    { id: 'beruf', titel: 'Beruf', beispiel: 'Zum Beispiel: mein Kollege Tom' },
+    { id: 'kinder', titel: 'Kinder', beispiel: 'Zum Beispiel: Vorlesen am Abend' },
+    { id: 'freizeit', titel: 'Freizeit und Hobbys', beispiel: 'Zum Beispiel: Gartenarbeit, Laufen' },
+    { id: 'eigenschaften', titel: 'Eigenschaften', beispiel: 'Zum Beispiel: Humor, Ausdauer' },
+    { id: 'werte', titel: 'Werte und Sinn', beispiel: 'Zum Beispiel: Ehrlichkeit, Glaube' },
   ],
-  ansehen: 'Alles ansehen',
-  bearbeiten: 'Bearbeiten',
-  ansehenLeer: 'Noch nichts eingetragen. Tippe auf „Bearbeiten“, um anzufangen.',
-  ansehenEinleitung: 'Das alles gehört zu dir. Nimm dir einen Moment und lass es wirken.',
+  skala: { min: 0, max: 10, links: '0 gar nicht', rechts: '+10 sehr stark' },
+  wertFrage: 'Wie stark unterstützt dich das?',
+  textTitel: 'Was stärkt dich?',
+  neu: '+ Ressource hinzufügen',
+  speichern: 'Speichern',
+  abbrechen: 'Abbrechen',
+  loeschen: 'Löschen',
+  leer: 'Noch nichts eingetragen.',
 };

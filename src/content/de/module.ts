@@ -43,7 +43,8 @@ export const module: Modul[] = [
     titel: 'Meine Trigger',
     kurz: 'Was dich aus dem Gleichgewicht bringt. Hilft dir, deinen Therapiefokus zu setzen.',
     grafik: 'modul-dreieck',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/trigger',
   },
   {
     id: 'kernverletzungen',

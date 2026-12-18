@@ -1,4 +1,3 @@
-import Slider from '@react-native-community/slider';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -7,7 +6,7 @@ import { gebrauchsanweisung as allgemein, listen, texte, type ListeId, type List
 import { abstand, farben } from '@/design';
 import { eintragEntfernen, eintragSetzen, listenSchluessel, neuerEintrag, type ListenEintrag } from '@/logik/liste';
 import { useGespeichert } from '@/storage';
-import { Button, Card, Screen, Text, TextFeld } from '@/ui';
+import { Button, Card, Regler, Screen, Text, TextFeld } from '@/ui';
 
 /** Einen Eintrag einer Liste anlegen oder bearbeiten. */
 export default function EintragSeite() {
@@ -87,7 +86,7 @@ function Formular({ inhalt, start, istNeu, speichern, entfernen, abbrechen }: Fo
               </Text>
             ) : null}
             {f.regler ? (
-              <Regler feld={f} wert={eintrag.werte[f.id]} onAendern={(w) => setzeWert(f.id, w)} />
+              <ReglerFeld feld={f} wert={eintrag.werte[f.id]} onAendern={(w) => setzeWert(f.id, w)} />
             ) : (
               <TextFeld
                 {...f}
@@ -115,7 +114,7 @@ function Formular({ inhalt, start, istNeu, speichern, entfernen, abbrechen }: Fo
 }
 
 /** Regler mit ganzen Zahlen; der Wert wird wie die Textfelder als Text gespeichert. */
-function Regler({ feld, wert, onAendern }: { feld: ListenFeld; wert?: string; onAendern: (w: string) => void }) {
+function ReglerFeld({ feld, wert, onAendern }: { feld: ListenFeld; wert?: string; onAendern: (w: string) => void }) {
   const r = feld.regler!;
   const zahl = wert === undefined || wert === '' ? r.start : Number(wert);
   return (
@@ -128,32 +127,14 @@ function Regler({ feld, wert, onAendern }: { feld: ListenFeld; wert?: string; on
           {feld.hinweis}
         </Text>
       ) : null}
-      <Slider
-        accessibilityLabel={feld.titel}
-        // Der Regler läuft intern ab 0: Die Web-Version setzt einen Startwert 0 sonst auf das Minimum.
-        minimumValue={0}
-        maximumValue={r.max - r.min}
-        step={1}
-        value={zahl - r.min}
-        onValueChange={(w) => onAendern(String(Math.round(w) + r.min))}
-        minimumTrackTintColor={farben.akzent}
-        maximumTrackTintColor={farben.rand}
-        thumbTintColor={farben.akzent}
-        style={styles.regler}
+      <Regler
+        beschriftung={feld.titel}
+        min={r.min}
+        max={r.max}
+        wert={zahl}
+        onAendern={(w) => onAendern(String(w))}
+        skala={{ links: r.links, mitte: r.mitte, rechts: r.rechts }}
       />
-      <View style={styles.skala}>
-        <Text art="klein" leise>
-          {r.links}
-        </Text>
-        {r.mitte ? (
-          <Text art="klein" leise>
-            {r.mitte}
-          </Text>
-        ) : null}
-        <Text art="klein" leise>
-          {r.rechts}
-        </Text>
-      </View>
     </View>
   );
 }
@@ -162,6 +143,4 @@ const styles = StyleSheet.create({
   feld: { gap: abstand.s },
   abschnitt: { marginTop: abstand.m },
   knoepfe: { flexDirection: 'row', gap: abstand.m, justifyContent: 'space-between' },
-  skala: { flexDirection: 'row', justifyContent: 'space-between' },
-  regler: { width: '100%', height: 44 },
 });

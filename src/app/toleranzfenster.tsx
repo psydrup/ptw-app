@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { skills, toleranzfenster as inhalt, type ToleranzBereich } from '@/content';
 import { abstand, farben, radius, zonenFarben } from '@/design';
 import { listenSchluessel, type ListenEintrag } from '@/logik/liste';
+import { staerkste, type BereichsDaten } from '@/logik/bereichsliste';
 import { bereichFuer, bewerten, skillsFuer, type SkillBewertungen } from '@/logik/skills';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
 import { Card, Chips, Screen, SkillKarte, Text } from '@/ui';
@@ -35,6 +36,7 @@ function punktY(wert: number) {
 export default function ToleranzfensterSeite() {
   const { wert: anteile } = useGespeichert<ListenEintrag[]>(listenSchluessel('anteile'), []);
   const { wert: bewertungen, setzen } = useGespeichert<SkillBewertungen>(SCHLUESSEL.skillBewertungen, {});
+  const { wert: ressourcen } = useGespeichert<BereichsDaten>(SCHLUESSEL.ressourcen, {});
   const [wert, setWert] = useState(3);
   const [aktiver, setAktiver] = useState<string | null>(null);
   const [gefuehle, setGefuehle] = useState<string[]>([]);
@@ -111,6 +113,17 @@ export default function ToleranzfensterSeite() {
           </Card>
         ))}
       </Card>
+
+      {staerkste(ressourcen, 5, false).length > 0 ? (
+        <Card href="/ressourcen">
+          <Text art="textFett">{inhalt.ressourcenTitel}</Text>
+          {staerkste(ressourcen, 5, false).map((r) => (
+            <Text key={r.id}>
+              {r.text} <Text farbe={farben.akzent}>+{r.wert}</Text>
+            </Text>
+          ))}
+        </Card>
+      ) : null}
 
       <Text art="untertitel">{inhalt.hilfreichTitel}</Text>
       {vorschlag.hilfreich.length > 0 ? vorschlag.hilfreich.map(karte) : <Text leise>{inhalt.hilfreichLeer}</Text>}

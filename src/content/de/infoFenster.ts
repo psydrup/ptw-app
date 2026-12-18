@@ -22,6 +22,9 @@ export const infoFenster: InfoFensterInhalt = {
     '/ressourcen': {
       text: 'Ressourcen sind alles, was dich trägt: Menschen, Fähigkeiten, Werte, schöne Momente. In schwierigen Zeiten fällt es schwer, daran zu denken. Deshalb sammelst du sie jetzt, in ruhigen Zeiten.',
     },
+    '/trigger': {
+      text: 'Hier sammelst du, was dich aus dem Gleichgewicht bringt, und wie stark. So siehst du, wo du in der Therapie ansetzen möchtest.',
+    },
 
     /* ---------- Regulation ---------- */
     '/meditation': {
