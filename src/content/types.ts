@@ -673,3 +673,25 @@ export type SitzungInhalt = {
   leeren: string;
   leerenBestaetigen: string;
 };
+
+/* ---------- Körperlandkarte ---------- */
+
+export type KoerperSeite = 'vorne' | 'hinten';
+
+export type KoerperkarteInhalt = {
+  titel: string;
+  einleitung: string;
+  seiten: Record<KoerperSeite, string>;
+  bereiche: Record<string, Partial<Record<KoerperSeite, string>> & { alle?: string }>;
+  antippen: string;
+  empfindung: { titel: string; hinweis: string; vorschlaege: string[]; eigene: string };
+  wann: { titel: string; hinweis: string; beispiel: string };
+  gefuehl: { titel: string; hinweis: string; beispiel: string };
+  beduerfnis: { titel: string; hinweis: string; beispiel: string };
+  optional: string;
+  speichern: string;
+  abbrechen: string;
+  loeschen: string;
+  eintraegeTitel: string;
+  leer: string;
+};

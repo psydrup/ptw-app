@@ -122,9 +122,10 @@ export const module: Modul[] = [
     modus: 'regulation',
     zielgruppen: ['patienten'],
     titel: 'Körperlandkarte',
-    kurz: 'Wo im Körper spürst du Gefühle und Anteile?',
+    kurz: 'Wo im Körper spürst du etwas? Empfindung markieren und erkunden.',
     grafik: 'modul-dreieck',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/koerperkarte',
   },
   {
     id: 'notfallkoffer',

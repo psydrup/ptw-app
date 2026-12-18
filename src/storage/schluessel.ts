@@ -10,6 +10,7 @@ export const SCHLUESSEL = {
   sprachenDerLiebe: 'sprachen-der-liebe',
   ziele: 'ziele',
   sitzung: 'sitzung',
+  koerperkarte: 'koerperkarte',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',
 } as const;

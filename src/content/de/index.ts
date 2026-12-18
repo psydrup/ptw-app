@@ -26,3 +26,4 @@ export { aufnahme } from './aufnahme';
 export { sprachenDerLiebe } from './sprachenDerLiebe';
 export { ziele } from './ziele';
 export { sitzung } from './sitzung';
+export { koerperkarte } from './koerperkarte';
