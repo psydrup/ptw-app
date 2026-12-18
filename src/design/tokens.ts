@@ -6,8 +6,16 @@
  * deshalb nur diese Datei (und ggf. Bilder unter `assets/`).
  *
  * Ruhige, warme Grundfarben mit sanften Farbtönen je Thema.
+ *
+ * Dunkelmodus: Die App folgt beim Start der Einstellung des Geräts (bzw. des
+ * Browsers). Die Farben werden einmal beim Laden gewählt; ein Wechsel wirkt
+ * nach dem nächsten Öffnen der App.
  */
-export const farben = {
+import { Appearance } from 'react-native';
+
+export const dunkel = Appearance.getColorScheme() === 'dark';
+
+const hell = {
   hintergrund: '#EFEDE8',
   flaeche: '#FFFFFF',
   flaecheGedaempft: '#E3E1DA',
@@ -23,17 +31,47 @@ export const farben = {
   trenner: '#E2E0D9',
   /** Abgedunkelter Hintergrund hinter Info-Fenstern. */
   schleier: 'rgba(16, 40, 40, 0.45)',
-} as const;
+};
 
-/** Sanfte Farbtöne für Symbole und Flächen je Thema (Fläche + Symbolfarbe). */
-export const toene = {
+const nacht: typeof hell = {
+  hintergrund: '#0F1818',
+  flaeche: '#1A2626',
+  flaecheGedaempft: '#223030',
+  rand: '#334343',
+  text: '#E8E6E0',
+  textLeise: '#A3B0AD',
+  akzent: '#7CC1B8',
+  akzentText: '#0F1818',
+  akzentSanft: '#25403D',
+  hilfe: '#F08A80',
+  hilfeSanft: '#3D2422',
+  platzhalter: '#6E7C79',
+  trenner: '#2A3838',
+  schleier: 'rgba(0, 0, 0, 0.6)',
+};
+
+export const farben = dunkel ? nacht : hell;
+
+const toeneHell = {
   erde: { flaeche: '#DCE7E4', symbol: '#164E4E' },
   salbei: { flaeche: '#E2EBE3', symbol: '#4F7559' },
   sand: { flaeche: '#F3E9D6', symbol: '#94713F' },
   rose: { flaeche: '#F4E1DE', symbol: '#9E5249' },
   himmel: { flaeche: '#E1E9F0', symbol: '#4D6C87' },
   lavendel: { flaeche: '#E9E4F1', symbol: '#6A5A8C' },
-} as const;
+};
+
+const toeneNacht: typeof toeneHell = {
+  erde: { flaeche: '#213634', symbol: '#7CC1B8' },
+  salbei: { flaeche: '#243328', symbol: '#9CC2A5' },
+  sand: { flaeche: '#3A3122', symbol: '#D9B67F' },
+  rose: { flaeche: '#3D2826', symbol: '#E5A096' },
+  himmel: { flaeche: '#22303D', symbol: '#9DBBD6' },
+  lavendel: { flaeche: '#2E2A3B', symbol: '#BBAAD9' },
+};
+
+/** Sanfte Farbtöne für Symbole und Flächen je Thema (Fläche + Symbolfarbe). */
+export const toene = dunkel ? toeneNacht : toeneHell;
 
 export type Ton = keyof typeof toene;
 
@@ -41,7 +79,7 @@ export type Ton = keyof typeof toene;
 export const schatten = {
   karte: {
     shadowColor: '#103030',
-    shadowOpacity: 0.07,
+    shadowOpacity: dunkel ? 0 : 0.07,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 3 },
     elevation: 2,
@@ -84,4 +122,6 @@ export type SchriftArt = keyof typeof schrift;
 export const maxInhaltsbreite = 720;
 
 /** Farben des Toleranzfensters: Übererregung, Fenster, Untererregung und der Punkt. */
-export const zonenFarben = { hoch: '#F4E1DE', mittel: '#F3E9D6', niedrig: '#E2EBE3', ab: '#E1E9F0', rand: '#164E4E', punkt: '#164E4E' } as const;
+export const zonenFarben = dunkel
+  ? { hoch: '#3D2826', mittel: '#3A3122', niedrig: '#243328', ab: '#22303D', rand: '#7CC1B8', punkt: '#7CC1B8' }
+  : { hoch: '#F4E1DE', mittel: '#F3E9D6', niedrig: '#E2EBE3', ab: '#E1E9F0', rand: '#164E4E', punkt: '#164E4E' };
