@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { skills, toleranzfenster as inhalt, type ToleranzBereich } from '@/content';
-import { abstand, farben, radius, zonenFarben } from '@/design';
+import { abstand, farben, radius, schrift, zonenFarben } from '@/design';
 import { listenSchluessel, type ListenEintrag } from '@/logik/liste';
 import { staerkste, type BereichsDaten } from '@/logik/bereichsliste';
 import { bereichFuer, bewerten, skillsFuer, type SkillBewertungen } from '@/logik/skills';
@@ -77,9 +77,12 @@ export default function ToleranzfensterSeite() {
       </View>
 
       <Card>
-        <Text art="textFett">
-          {inhalt.reglerFrage} {wert}
-        </Text>
+        <View style={styles.wertZeile}>
+          <Text leise>{inhalt.reglerFrage}</Text>
+          <Text style={styles.grosseZahl} farbe={farben.akzent}>
+            {wert}
+          </Text>
+        </View>
         <Slider
           accessibilityLabel={inhalt.reglerFrage}
           minimumValue={min}
@@ -200,6 +203,8 @@ const styles = StyleSheet.create({
   fensterOben: { borderTopWidth: 2, borderColor: zonenFarben.rand },
   fensterUnten: { borderBottomWidth: 2, borderColor: zonenFarben.rand },
   gruppe: { gap: abstand.s },
+  wertZeile: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  grosseZahl: { ...schrift.titel, fontSize: 44, lineHeight: 50 },
   punkt: {
     position: 'absolute',
     right: abstand.m,
