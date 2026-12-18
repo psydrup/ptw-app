@@ -13,6 +13,7 @@ type SymbolName = ComponentProps<typeof Ionicons>['name'];
 export default function Infos() {
   return (
     <Screen>
+      <Text art="titel">{inhalt.titel}</Text>
       {inhalt.gruppen.map((g) => (
         <View key={g.titel} style={styles.gruppe}>
           <Text art="klein" leise>
@@ -24,8 +25,7 @@ export default function Infos() {
                 <Pressable
                   accessibilityRole="link"
                   accessibilityLabel={`${e.titel}. ${e.kurz}`}
-                  style={({ pressed }) => pressed && styles.gedrueckt}
-                >
+                  style={({ pressed }) => pressed && styles.gedrueckt}>
                   <View style={[styles.zeile, i > 0 && styles.mitTrenner]}>
                     <View style={[styles.symbol, e.id === 'hilfe' && styles.symbolHilfe]}>
                       <Ionicons

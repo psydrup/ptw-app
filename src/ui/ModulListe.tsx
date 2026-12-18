@@ -4,7 +4,7 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { modi, module, texte, type Modul, type ModusId, type ZielgruppeId } from '@/content';
-import { abstand, farben, radius, schatten } from '@/design';
+import { abstand, farben } from '@/design';
 
 import { Grafik } from './Grafik';
 import { Text } from './Text';
@@ -21,8 +21,12 @@ export function ModulListe({ modus, zielgruppe }: Props) {
       {abschnitte.map((a) => (
         <View key={a.id} style={styles.liste}>
           <View>
-            <Text art="untertitel">{a.titel}</Text>
-            <Text leise>{a.text}</Text>
+            <Text art="etikett" leise style={styles.abschnittTitel}>
+              {a.titel.toUpperCase()}
+            </Text>
+            <Text art="klein" leise>
+              {a.text}
+            </Text>
           </View>
           <Zeilen module={imBereich.filter((m) => m.abschnitt === a.id)} />
         </View>
@@ -43,7 +47,7 @@ function Zeilen({ module: imBereich }: { module: Modul[] }) {
             accessibilityLabel={`${m.titel}. ${m.kurz}`}
             style={({ pressed }) => pressed && styles.gedrueckt}>
             <View style={styles.zeile}>
-              <Grafik id={m.grafik} groesse="kachel" />
+              <Grafik id={m.grafik} groesse="kachel" einfarbig />
               <View style={styles.texte}>
                 <Text art="textFett">{m.titel}</Text>
                 <Text art="klein" leise>
@@ -57,7 +61,7 @@ function Zeilen({ module: imBereich }: { module: Modul[] }) {
       ))}
       {bald.map((m) => (
         <View key={m.id} style={[styles.zeile, styles.bald]} accessibilityLabel={`${m.titel}. ${texte.baldVerfuegbar}`}>
-          <Grafik id={m.grafik} groesse="kachel" />
+          <Grafik id={m.grafik} groesse="kachel" einfarbig />
           <View style={styles.texte}>
             <Text art="textFett">{m.titel}</Text>
             <Text art="klein" leise>
@@ -79,17 +83,17 @@ export function hatModule(modus: ModusId, zielgruppe: ZielgruppeId) {
 }
 
 const styles = StyleSheet.create({
-  liste: { gap: abstand.s + 4 },
+  liste: { gap: 0 },
   abschnitte: { gap: abstand.l },
+  abschnittTitel: { letterSpacing: 1 },
   zeile: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: abstand.m,
-    padding: abstand.m,
-    backgroundColor: farben.flaeche,
-    borderRadius: radius.l,
-    minHeight: 76,
-    ...schatten.karte,
+    paddingVertical: abstand.m - 2,
+    borderBottomWidth: 1,
+    borderBottomColor: farben.trenner,
+    minHeight: 72,
   },
   texte: { flex: 1, gap: 2 },
   bald: { opacity: 0.7 },

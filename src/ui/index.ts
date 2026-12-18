@@ -19,3 +19,4 @@ export { SkillKarte } from './SkillKarte';
 export { Regler } from './Regler';
 export { BereichsListe } from './BereichsListe';
 export { AufnahmenListe, GegengiftAufnahme, SchleifenPlayer } from './Aufnahme';
+export { BereichsKopf } from './BereichsKopf';

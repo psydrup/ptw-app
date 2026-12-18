@@ -19,12 +19,12 @@ export function KopfKnoepfe() {
         </Pressable>
       )}
       <Link href="/notfallkoffer" asChild>
-        <Pressable accessibilityRole="link" accessibilityLabel={texte.notfallkofferKnopf} style={styles.knopf}>
-          <Ionicons name="briefcase-outline" size={22} color={farben.akzent} />
+        <Pressable accessibilityRole="link" accessibilityLabel={texte.notfallkofferKnopf} style={styles.kreis}>
+          <Ionicons name="briefcase-outline" size={19} color={farben.akzent} />
         </Pressable>
       </Link>
       <Link href="/hilfe" asChild>
-        <Pressable accessibilityRole="link" style={styles.knopf}>
+        <Pressable accessibilityRole="link" style={styles.hilfe}>
           <Text art="textFett" farbe={farben.hilfe}>
             {texte.hilfeKnopfKurz}
           </Text>
@@ -35,6 +35,15 @@ export function KopfKnoepfe() {
 }
 
 const styles = StyleSheet.create({
-  reihe: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
+  reihe: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   knopf: { paddingHorizontal: abstand.s },
+  kreis: { width: 38, height: 38, borderRadius: 19, backgroundColor: farben.flaeche, alignItems: 'center', justifyContent: 'center' },
+  hilfe: {
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: farben.hilfeSanft,
+    paddingHorizontal: abstand.m,
+    justifyContent: 'center',
+    marginRight: abstand.s,
+  },
 });

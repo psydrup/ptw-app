@@ -108,6 +108,8 @@ export type Anbieter = {
 
 export type AppTexte = {
   appName: string;
+  gruss: { morgen: string; tag: string; abend: string };
+  mitnahmeKarte: string;
   datenHinweis: string;
   keinErsatzHinweis: string;
   hilfeKnopf: string;

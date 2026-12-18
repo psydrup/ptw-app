@@ -6,17 +6,22 @@ import { grafiken, type GrafikId } from '@/content';
 import { grafikStil, radius, toene } from '@/design';
 
 type SymbolName = ComponentProps<typeof Ionicons>['name'];
-type Props = { id: GrafikId; hoehe?: number; groesse?: 'kachel' | 'band' };
+type Props = {
+  id: GrafikId;
+  hoehe?: number;
+  groesse?: 'kachel' | 'band';
+  /** Alle Symbole im Petrol-Ton der Marke (Stil „Ruhig und klar“). */ einfarbig?: boolean;
+};
 
 /**
  * Zeigt die Grafik zu `id`. Ist noch keine Bilddatei hinterlegt
  * (siehe `src/content/grafiken.ts`), erscheint ein Symbol auf einer Farbfläche.
  * „kachel“ = kleines Quadrat (z. B. in Listen), „band“ = breite Fläche oben auf einer Seite.
  */
-export function Grafik({ id, hoehe, groesse }: Props) {
+export function Grafik({ id, hoehe, groesse, einfarbig }: Props) {
   const { bild, beschreibung } = grafiken[id];
   const art = groesse ?? ((hoehe ?? 120) <= 80 ? 'kachel' : 'band');
-  const h = art === 'kachel' ? 48 : Math.min(hoehe ?? 120, 120);
+  const h = art === 'kachel' ? 44 : Math.min(hoehe ?? 120, 120);
 
   if (bild) {
     return (
@@ -29,7 +34,7 @@ export function Grafik({ id, hoehe, groesse }: Props) {
     );
   }
   const stil = grafikStil[id];
-  const ton = toene[stil.ton];
+  const ton = einfarbig ? toene.erde : toene[stil.ton];
   return (
     <View
       accessibilityLabel={beschreibung}

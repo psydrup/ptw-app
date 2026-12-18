@@ -1,6 +1,6 @@
 import { modi, zielgruppen } from '@/content';
 import { SCHLUESSEL, useGespeichert, type Profil } from '@/storage';
-import { ModulListe, Screen, Text } from '@/ui';
+import { BereichsKopf, ModulListe, Screen } from '@/ui';
 
 const modus = modi.find((m) => m.id === 'selbstexploration')!;
 
@@ -11,9 +11,7 @@ export default function Selbstexploration() {
 
   return (
     <Screen>
-      <Text leise>{gruppe.begruessung}</Text>
-      <Text art="untertitel">{modus.titel}</Text>
-      <Text leise>{modus.einleitung}</Text>
+      <BereichsKopf titel={modus.tabTitel} einleitung={modus.einleitung} mitGruss mitMitnahme />
       <ModulListe modus="selbstexploration" zielgruppe={gruppe.id} />
     </Screen>
   );

@@ -1,9 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
+import { Image } from 'react-native';
 
 import { infos, modi, texte } from '@/content';
-import { farben, infosTabSymbol, modusSymbol, schrift } from '@/design';
+import { farben, infosTabSymbol, modusSymbol, schrift, therapieTabLogo } from '@/design';
 import { SCHLUESSEL, useGespeichert, type Profil } from '@/storage';
 import { KopfKnoepfe, Screen } from '@/ui';
 
@@ -36,14 +37,21 @@ export default function BereicheLayout() {
           name={route[m.id]}
           options={{
             title: m.id === 'selbstexploration' ? texte.appName : m.titel,
+            headerTitle: '',
             tabBarLabel: m.tabTitel,
-            tabBarIcon: ({ color, size, focused }) => (
-              <Ionicons
-                name={(focused ? modusSymbol[m.id].aktiv : modusSymbol[m.id].inaktiv) as SymbolName}
-                color={String(color)}
-                size={size}
-              />
-            ),
+            tabBarIcon: ({ color, size, focused }) =>
+              m.id === 'therapiefokus' ? (
+                <Image
+                  source={therapieTabLogo}
+                  style={{ width: size, height: size, tintColor: String(color), opacity: focused ? 1 : 0.85 }}
+                />
+              ) : (
+                <Ionicons
+                  name={(focused ? modusSymbol[m.id].aktiv : modusSymbol[m.id].inaktiv) as SymbolName}
+                  color={String(color)}
+                  size={size}
+                />
+              ),
           }}
         />
       ))}
@@ -51,13 +59,10 @@ export default function BereicheLayout() {
         name="infos"
         options={{
           title: infos.titel,
+          headerTitle: '',
           tabBarLabel: infos.tabTitel,
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={(focused ? infosTabSymbol.aktiv : infosTabSymbol.inaktiv) as SymbolName}
-              color={String(color)}
-              size={size}
-            />
+            <Ionicons name={(focused ? infosTabSymbol.aktiv : infosTabSymbol.inaktiv) as SymbolName} color={String(color)} size={size} />
           ),
         }}
       />

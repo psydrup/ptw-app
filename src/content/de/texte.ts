@@ -3,6 +3,8 @@ import type { AppTexte } from '../types';
 /** Allgemeine Texte der Oberfläche. */
 export const texte: AppTexte = {
   appName: 'PTW App',
+  gruss: { morgen: 'Guten Morgen', tag: 'Guten Tag', abend: 'Guten Abend' },
+  mitnahmeKarte: 'Aus der letzten Sitzung',
   datenHinweis: 'Alles, was du hier einträgst, bleibt auf diesem Gerät. Es gibt kein Konto, keinen Server und kein Tracking.',
   keinErsatzHinweis: 'Die App ist eine Begleitung. Sie ersetzt keine Beratung, Therapie oder ärztliche Hilfe.',
   hilfeKnopf: 'Hilfe in Krisen',

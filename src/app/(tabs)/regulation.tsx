@@ -1,7 +1,7 @@
 import { modi, texte, zielgruppen } from '@/content';
 import { farben } from '@/design';
 import { SCHLUESSEL, useGespeichert, type Profil } from '@/storage';
-import { Card, ModulListe, Screen, Text } from '@/ui';
+import { BereichsKopf, Card, ModulListe, Screen, Text } from '@/ui';
 
 const modus = modi.find((m) => m.id === 'regulation')!;
 
@@ -11,7 +11,7 @@ export default function Bereich() {
 
   return (
     <Screen>
-      <Text leise>{modus.einleitung}</Text>
+      <BereichsKopf titel={modus.tabTitel} einleitung={modus.einleitung} />
       <ModulListe modus={modus.id} zielgruppe={gruppe.id} />
       {modus.id === 'regulation' && (
         <Card href="/hilfe">
