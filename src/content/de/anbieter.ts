@@ -11,10 +11,6 @@ export const anbieter: Anbieter = {
   email: 'sekretariat@psychotherapie-waldmann.de',
   abschnitte: [
     {
-      titel: 'Praxisgemeinschaft',
-      text: 'Die Praxis teilt sich die Räume mit anderen, rechtlich selbstständigen Praxen (Praxisgemeinschaft, keine Gemeinschaftspraxis). Ein Behandlungsvertrag kommt jeweils nur mit der einzelnen Therapeutin oder dem einzelnen Therapeuten zustande.',
-    },
-    {
       titel: 'Berufsbezeichnung und Approbation',
       text: 'Psychologischer Psychotherapeut, verliehen in der Bundesrepublik Deutschland. Approbation vom 15.10.2018, Fachkunde tiefenpsychologisch fundierte Psychotherapie (Einzel und Gruppe).',
     },
