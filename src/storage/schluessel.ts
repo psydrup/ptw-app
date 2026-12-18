@@ -7,6 +7,7 @@ export const SCHLUESSEL = {
   trigger: 'trigger',
   notfallkoffer: 'notfallkoffer',
   aufnahmen: 'aufnahmen',
+  sprachenDerLiebe: 'sprachen-der-liebe',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',
 } as const;

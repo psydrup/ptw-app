@@ -603,3 +603,31 @@ export type AufnahmeInhalt = {
   /** Pause zwischen den Wiederholungen in Sekunden. */
   pauseSekunden: number;
 };
+
+/* ---------- Sprachen der Liebe (Selbsttest) ---------- */
+
+export type SprachenTestInhalt = {
+  titel: string;
+  einleitung: string[];
+  starten: string;
+  frageVon: string;
+  zurueck: string;
+  weiter: string;
+  ergebnisZeigen: string;
+  skala: { wert: number; text: string }[];
+  sprachen: { id: SpracheDerLiebeId; name: string; beschreibung: string }[];
+  aussagen: { id: string; sprache: SpracheDerLiebeId; text: string }[];
+  ergebnisTitel: string;
+  ergebnisHinweis: string;
+  auswahlTitel: string;
+  auswahlHinweis: string;
+  weitereTitel: string;
+  weitere: string[];
+  eigeneTitel: string;
+  eigeneBeispiel: string;
+  hinzufuegen: string;
+  nochmal: string;
+  meineTitel: string;
+  leer: string;
+  zumTest: string;
+};

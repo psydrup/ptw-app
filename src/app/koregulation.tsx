@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { koregulation as inhalt } from '@/content';
+import { koregulation as inhalt, sprachenDerLiebe } from '@/content';
 import { abstand, farben } from '@/design';
 import { sortiert, type BereichsDaten } from '@/logik/bereichsliste';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
@@ -14,6 +14,7 @@ const MENSCHEN_BEREICHE = ['partnerschaft', 'familie', 'freundschaften'];
 export default function KoregulationSeite() {
   const router = useRouter();
   const { wert: ressourcen } = useGespeichert<BereichsDaten>(SCHLUESSEL.ressourcen, {});
+  const { wert: sprachen } = useGespeichert<{ gewaehlt: string[] }>(SCHLUESSEL.sprachenDerLiebe, { gewaehlt: [] });
   const menschen = sortiert(
     MENSCHEN_BEREICHE.flatMap((b) => ressourcen[b] ?? []),
     false,
@@ -36,6 +37,18 @@ export default function KoregulationSeite() {
         <Pressable accessibilityRole="link" onPress={() => router.push('/ressourcen')}>
           <Text farbe={farben.akzent}>{inhalt.neu}</Text>
         </Pressable>
+      </Card>
+      <Card href="/sprachen-der-liebe">
+        <Text art="untertitel">{sprachenDerLiebe.meineTitel}</Text>
+        {sprachen.gewaehlt?.length ? (
+          sprachen.gewaehlt.map((s) => (
+            <Text key={s} art="textFett" farbe={farben.akzent}>
+              {s}
+            </Text>
+          ))
+        ) : (
+          <Text leise>{sprachenDerLiebe.leer}</Text>
+        )}
       </Card>
       <Card href="/satzbaukasten" gedaempft>
         <Text farbe={farben.akzent}>{inhalt.satzbauer} ›</Text>

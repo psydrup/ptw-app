@@ -73,7 +73,8 @@ export const module: Modul[] = [
     titel: 'Sprachen der Liebe',
     kurz: 'Ein Selbsttest: Woran merkst du, dass du gemeint bist?',
     grafik: 'modul-rituale',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/sprachen-der-liebe',
   },
   {
     id: 'notfallkoffer-befuellen',
