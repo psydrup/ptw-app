@@ -29,8 +29,8 @@ export const koerperkarte: KoerperkarteInhalt = {
   gefuehl: { titel: 'Welches Gefühl könnte damit verbunden sein?', hinweis: 'Eine Vermutung reicht.', beispiel: 'Zum Beispiel: Angst, Traurigkeit, Ärger' },
   beduerfnis: {
     titel: 'Auf welches Bedürfnis weist mich dieses Gefühl hin?',
-    hinweis: 'Was bräuchtest du jetzt?',
-    beispiel: 'Zum Beispiel: Sicherheit, Ruhe, Anerkennung',
+    hinweis: 'Was bräuchtest du jetzt? Tippe eines der fünf Grundbedürfnisse an oder schreib ein eigenes.',
+    beispiel: 'Zum Beispiel: Sicherheit, Orientierung, Zuwendung, Wertschätzung, Autonomie',
   },
   optional: 'Wenn du magst',
   speichern: 'Speichern',

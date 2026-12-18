@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
-import { koerperkarte as inhalt, type KoerperSeite } from '@/content';
+import { gebrauchsanweisung, koerperkarte as inhalt, type KoerperSeite } from '@/content';
 import { abstand, farben, radius } from '@/design';
 import { neueId } from '@/logik/gebrauchsanweisung';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
@@ -42,6 +42,13 @@ const name = (bereich: string, seite: KoerperSeite) => {
 };
 
 /** Körperlandkarte: Stelle antippen, Empfindung beschreiben, optional Situation, Gefühl und Bedürfnis. */
+/** Kommagetrennte Angaben als Liste (für die Bedürfnis-Kacheln). */
+const teile = (text: string) =>
+  text
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+
 export default function KoerperkarteSeite() {
   const { wert: eintraege, setzen } = useGespeichert<Eintrag[]>(SCHLUESSEL.koerperkarte, []);
   const [seite, setSeite] = useState<KoerperSeite>('vorne');
@@ -118,6 +125,15 @@ export default function KoerperkarteSeite() {
           <TextFeld {...inhalt.wann} wert={e.wann} onAendern={(wann) => setE({ ...e, wann })} />
           <TextFeld {...inhalt.gefuehl} wert={e.gefuehl} onAendern={(gefuehl) => setE({ ...e, gefuehl })} />
           <TextFeld {...inhalt.beduerfnis} wert={e.beduerfnis} onAendern={(beduerfnis) => setE({ ...e, beduerfnis })} />
+          <Chips
+            nebeneinander
+            optionen={gebrauchsanweisung.grundbeduerfnisse.map((b) => ({ id: b.name, name: b.name }))}
+            gewaehlt={teile(e.beduerfnis)}
+            onUmschalten={(n) => {
+              const t = teile(e.beduerfnis);
+              setE({ ...e, beduerfnis: (t.includes(n) ? t.filter((x) => x !== n) : [...t, n]).join(', ') });
+            }}
+          />
           <View style={styles.knoepfe}>
             <Button art="neben" titel={inhalt.abbrechen} onPress={() => setE(null)} />
             {empfindung ? <Button titel={inhalt.speichern} onPress={speichern} /> : null}
