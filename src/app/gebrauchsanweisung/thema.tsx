@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { gebrauchsanweisung as inhalt, type GrundbeduerfnisId } from '@/content';
+import { aufnahme, gebrauchsanweisung as inhalt, type GrundbeduerfnisId } from '@/content';
 import { abstand } from '@/design';
 import {
   leereGebrauchsanweisung,
@@ -13,8 +13,8 @@ import {
   type Gebrauchsanweisung,
   type Kernthema,
 } from '@/logik/gebrauchsanweisung';
-import { SCHLUESSEL, useGespeichert } from '@/storage';
-import { Button, Card, Chips, Screen, Text, TextFeld } from '@/ui';
+import { aufnahmeLoeschen, SCHLUESSEL, useGespeichert } from '@/storage';
+import { Button, Card, Chips, GegengiftAufnahme, Screen, Text, TextFeld } from '@/ui';
 
 const umschalten = <T,>(liste: T[], x: T) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
 
@@ -66,6 +66,7 @@ function Formular({ start, istNeu, g, setzen, zurueck }: FormularProps) {
 
   async function loeschen() {
     if (!loeschenGefragt) return setLoeschenGefragt(true);
+    await aufnahmeLoeschen(t.id);
     await setzen(themaEntfernen(g, t.id));
     zurueck();
   }
@@ -110,6 +111,13 @@ function Formular({ start, istNeu, g, setzen, zurueck }: FormularProps) {
         <TextFeld {...text('gegengift')} />
         <TextFeld {...text('gegengiftWie')} />
       </Card>
+      {istNeu ? (
+        <Text art="klein" leise>
+          {aufnahme.erstNachSpeichern}
+        </Text>
+      ) : (
+        <GegengiftAufnahme id={t.id} />
+      )}
       <View style={styles.knoepfe}>
         <Button art="neben" titel={inhalt.abbrechen} onPress={zurueck} />
         <Button titel={inhalt.speichern} onPress={speichern} />

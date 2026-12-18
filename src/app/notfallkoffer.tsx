@@ -5,7 +5,7 @@ import { notfallkoffer as inhalt } from '@/content';
 import { abstand, farben } from '@/design';
 import { leererKoffer, telLink, type Kontakt, type Notfallkoffer } from '@/logik/notfallkoffer';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
-import { Button, Card, Screen, Text } from '@/ui';
+import { AufnahmenListe, Button, Card, Screen, Text } from '@/ui';
 
 /** Der gepackte Notfallkoffer als ruhige Ansicht mit großen Texten und Anrufen-Knöpfen. */
 export default function NotfallkofferAnsicht() {
@@ -37,6 +37,7 @@ export default function NotfallkofferAnsicht() {
         </Card>
       ) : null}
       <Abschnitt titel={f.gegengifte.titel} eintraege={k.gegengifte} gross />
+      <AufnahmenListe titel={inhalt.aufnahmenTitel} />
       <Abschnitt titel={f.skills.titel} eintraege={[...k.skills, ...zeilen(k.skillsEigene)]} />
       <Abschnitt titel={f.ressourcen.titel} eintraege={k.ressourcen} />
       {menschen.length > 0 ? (

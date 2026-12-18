@@ -62,6 +62,7 @@ export const notfallkoffer: NotfallkofferInhalt = {
     { name: 'Ärztlicher Bereitschaftsdienst', telefon: '116 117' },
     { name: 'Notruf', telefon: '112', info: 'in akuter Gefahr' },
   ],
+  aufnahmenTitel: 'Mit deiner eigenen Stimme',
   anrufen: 'Anrufen',
   homepage: 'Zur Homepage',
   entfernen: 'Entfernen',

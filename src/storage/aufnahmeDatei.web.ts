@@ -1,0 +1,14 @@
+/** Aufnahme-Dateien im Browser: als Daten-URL im App-Speicher, weil Blob-Adressen nach dem Neuladen verfallen. */
+export async function aufnahmeDauerhaftSichern(tempUri: string, _id: string): Promise<string> {
+  const blob = await (await fetch(tempUri)).blob();
+  return new Promise((aufloesen, ablehnen) => {
+    const leser = new FileReader();
+    leser.onload = () => aufloesen(String(leser.result));
+    leser.onerror = () => ablehnen(leser.error);
+    leser.readAsDataURL(blob);
+  });
+}
+
+export function aufnahmeDateiLoeschen(_uri: string) {
+  // Im Browser steckt die Aufnahme im Speicher-Eintrag selbst.
+}

@@ -9,7 +9,7 @@ import { listenSchluessel, type ListenEintrag } from '@/logik/liste';
 import { staerkste, type BereichsDaten } from '@/logik/bereichsliste';
 import { bereichFuer, bewerten, skillsFuer, type SkillBewertungen } from '@/logik/skills';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
-import { Card, Chips, Screen, SkillKarte, Text } from '@/ui';
+import { AufnahmenListe, Card, Chips, Screen, SkillKarte, Text } from '@/ui';
 
 const ZONE = 56;
 /** So viele Vorschläge je Art, bevor „Weitere anzeigen“ erscheint. */
@@ -125,6 +125,8 @@ export default function ToleranzfensterSeite() {
           ))}
         </Card>
       ) : null}
+
+      <AufnahmenListe titel={inhalt.aufnahmenTitel} />
 
       <Text art="untertitel">{inhalt.hilfreichTitel}</Text>
       {vorschlag.hilfreich.length > 0 ? vorschlag.hilfreich.map(karte) : <Text leise>{inhalt.hilfreichLeer}</Text>}

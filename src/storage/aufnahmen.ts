@@ -1,0 +1,24 @@
+/** Eigene Sprachaufnahmen der Gegengiftsätze, je Kernthema eine. Bleiben auf dem Gerät. */
+import { aufnahmeDateiLoeschen, aufnahmeDauerhaftSichern } from './aufnahmeDatei';
+import { SCHLUESSEL } from './schluessel';
+import { lesen, schreiben } from './speicher';
+
+export type Aufnahme = { id: string; uri: string; erstellt: string };
+export type Aufnahmen = Record<string, Aufnahme>;
+
+export async function aufnahmeSpeichern(id: string, tempUri: string): Promise<Aufnahmen> {
+  const alle = (await lesen<Aufnahmen>(SCHLUESSEL.aufnahmen)) ?? {};
+  if (alle[id]) aufnahmeDateiLoeschen(alle[id].uri);
+  const uri = await aufnahmeDauerhaftSichern(tempUri, id);
+  const neu = { ...alle, [id]: { id, uri, erstellt: new Date().toISOString() } };
+  await schreiben(SCHLUESSEL.aufnahmen, neu);
+  return neu;
+}
+
+export async function aufnahmeLoeschen(id: string): Promise<Aufnahmen> {
+  const alle = (await lesen<Aufnahmen>(SCHLUESSEL.aufnahmen)) ?? {};
+  if (alle[id]) aufnahmeDateiLoeschen(alle[id].uri);
+  const { [id]: _weg, ...rest } = alle;
+  await schreiben(SCHLUESSEL.aufnahmen, rest);
+  return rest;
+}

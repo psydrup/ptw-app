@@ -565,6 +565,7 @@ export type NotfallkofferInhalt = {
   };
   feste: { name: string; telefon: string; info?: string; link?: string }[];
   festeTitel: string;
+  aufnahmenTitel: string;
   anrufen: string;
   homepage: string;
   entfernen: string;
@@ -580,4 +581,25 @@ export type KoregulationInhalt = {
   neu: string;
   satzbauer: string;
   uebungen: string;
+};
+
+/* ---------- Sprachaufnahmen ---------- */
+
+export type AufnahmeInhalt = {
+  titel: string;
+  hinweis: string;
+  aufnehmen: string;
+  neuAufnehmen: string;
+  stopp: string;
+  laeuft: string;
+  anhoeren: string;
+  anhalten: string;
+  schleifeHinweis: string;
+  loeschen: string;
+  loeschenBestaetigen: string;
+  keineErlaubnis: string;
+  fehler: string;
+  erstNachSpeichern: string;
+  /** Pause zwischen den Wiederholungen in Sekunden. */
+  pauseSekunden: number;
 };

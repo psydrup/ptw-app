@@ -6,6 +6,7 @@ export const SCHLUESSEL = {
   ressourcen: 'ressourcen-bereiche',
   trigger: 'trigger',
   notfallkoffer: 'notfallkoffer',
+  aufnahmen: 'aufnahmen',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',
 } as const;
