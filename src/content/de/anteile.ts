@@ -6,7 +6,7 @@ export const anteile: ListenInhalt = {
   titel: 'Meine inneren Anteile',
   grafik: 'modul-beschuetzer',
   einleitung: [
-    'In uns gibt es verschiedene Anteile. Beschützer wollen verhindern, dass alte Wunden wieder wehtun: Sie treiben an, kontrollieren, lenken ab oder ziehen sich zurück. Verletzte Anteile (Exiles) tragen alten Schmerz, Angst oder Scham.',
+    'In uns gibt es verschiedene Anteile. Beschützer wollen verhindern, dass alte Wunden wieder wehtun: Sie treiben an, kontrollieren, lenken ab oder ziehen sich zurück. Verletzte Anteile (Exiles) tragen die Lasten alter Gefühle und Erfahrungen.',
     'Mit dieser Übung lernst du deine Anteile kennen, um nach und nach eine bessere Beziehung zu ihnen zu entwickeln. Was du einträgst, kannst du in die Therapie mitbringen.',
   ],
   felder: [
