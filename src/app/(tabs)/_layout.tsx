@@ -8,9 +8,9 @@ import { SCHLUESSEL, useGespeichert, type Profil } from '@/storage';
 import { KopfKnoepfe, Screen } from '@/ui';
 
 type SymbolName = ComponentProps<typeof Ionicons>['name'];
-const route = { vorbereiten: 'index', alltag: 'alltag', konflikt: 'konflikt', versoehnung: 'versoehnung' } as const;
+const route = { selbstexploration: 'index', regulation: 'regulation', therapiefokus: 'therapiefokus' } as const;
 
-/** Die vier Bereiche und „Infos“ mit der Leiste unten. Beim ersten Start geht es zur Auswahl. */
+/** Die drei Bereiche und „Infos“ mit der Leiste unten. Beim ersten Start geht es zur Auswahl. */
 export default function BereicheLayout() {
   const { wert: profil, geladen } = useGespeichert<Profil | null>(SCHLUESSEL.profil, null);
   if (!geladen) return <Screen>{null}</Screen>;
@@ -35,7 +35,7 @@ export default function BereicheLayout() {
           key={m.id}
           name={route[m.id]}
           options={{
-            title: m.id === 'vorbereiten' ? texte.appName : m.titel,
+            title: m.id === 'selbstexploration' ? texte.appName : m.titel,
             tabBarLabel: m.tabTitel,
             tabBarIcon: ({ color, size, focused }) => (
               <Ionicons

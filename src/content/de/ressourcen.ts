@@ -12,7 +12,7 @@ export const ressourcen: RessourcenInhalt = {
       id: 'ich',
       titel: 'Bei mir',
       einleitung: 'Menschen, Orte, Tätigkeiten und Seiten an dir, die dir guttun.',
-      zielgruppen: ['paare', 'suche'],
+      zielgruppen: ['paare', 'suche', 'patienten'],
       bereiche: [
         { id: 'familie', titel: 'Menschen', hinweis: 'Wer aus Familie und Freundeskreis stärkt dich? Mit wem kannst du lachen, reden, schweigen?', beispiel: 'Zum Beispiel: Telefonate mit meiner Schwester' },
         { id: 'beruhigt', titel: 'Was mich schnell beruhigt', hinweis: 'Was hilft dir in einem aufgewühlten Moment, wieder bei dir anzukommen?', beispiel: 'Zum Beispiel: langsam ausatmen, „Das geht vorbei“, ums Haus gehen' },

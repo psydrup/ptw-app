@@ -20,7 +20,7 @@ export default function RessourcenSeite() {
   const [modus, setModus] = useState<'ansehen' | 'bearbeiten' | null>(null);
 
   if (!geladen) return <Screen>{null}</Screen>;
-  const gruppen = inhalt.gruppen.filter((g) => g.zielgruppen.includes(profil?.zielgruppe ?? 'paare'));
+  const gruppen = inhalt.gruppen.filter((g) => g.zielgruppen.includes(profil?.zielgruppe ?? 'patienten'));
   const hatEintraege = Object.values(daten).some((t) => zeilen(t).length > 0);
   const aktuell = modus ?? (hatEintraege ? 'ansehen' : 'bearbeiten');
 

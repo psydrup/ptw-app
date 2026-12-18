@@ -1,11 +1,11 @@
 import { modi, zielgruppen } from '@/content';
 import { SCHLUESSEL, useGespeichert, type Profil } from '@/storage';
-import { Anerkennung, ModulListe, Screen, Text } from '@/ui';
+import { ModulListe, Screen, Text } from '@/ui';
 
-const modus = modi.find((m) => m.id === 'vorbereiten')!;
+const modus = modi.find((m) => m.id === 'selbstexploration')!;
 
-/** Startseite = Bereich „Vorbereiten“. */
-export default function Vorbereiten() {
+/** Startseite = Bereich „Selbstexploration“. */
+export default function Selbstexploration() {
   const { wert: profil } = useGespeichert<Profil | null>(SCHLUESSEL.profil, null);
   const gruppe = zielgruppen.find((z) => z.id === profil?.zielgruppe) ?? zielgruppen[0];
 
@@ -14,8 +14,7 @@ export default function Vorbereiten() {
       <Text leise>{gruppe.begruessung}</Text>
       <Text art="untertitel">{modus.titel}</Text>
       <Text leise>{modus.einleitung}</Text>
-      <ModulListe modus="vorbereiten" zielgruppe={gruppe.id} />
-      {gruppe.id === 'paare' ? <Anerkennung /> : null}
+      <ModulListe modus="selbstexploration" zielgruppe={gruppe.id} />
     </Screen>
   );
 }

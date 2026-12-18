@@ -4,7 +4,7 @@ import type { EinfuehrungInhalt } from '../types';
 export const einfuehrung: EinfuehrungInhalt = {
   titel: 'So funktioniert die App',
   bereicheTitel: 'Vier Bereiche',
-  bereicheText: 'Unten findest du vier Bereiche. Beginne am besten mit „Vorbereiten“, dann kommt der „Alltag“. „Konflikt“ und „Versöhnung“ sind für die schwierigen Momente da. Unter „Infos“ findest du Hilfe, PIN-Sperre, deine Daten und das Impressum.',
+  bereicheText: 'Unten findest du drei Bereiche: „Entdecken“ hilft dir, dich selbst besser kennenzulernen. „Regulation“ ist für Momente da, in denen es dir zu viel oder zu wenig wird. „Therapie“ hilft dir, deine Sitzungen vorzubereiten und deine Ziele im Blick zu behalten. Unter „Infos“ findest du Hilfe, PIN-Sperre, deine Daten und das Impressum.',
   schritte: [
     {
       titel: 'Vier Bereiche',

@@ -8,10 +8,9 @@ import type { ModusId } from '@/content';
 export const teilenSymbol = 'qr-code-outline';
 
 export const modusSymbol: Record<ModusId, { aktiv: string; inaktiv: string }> = {
-  vorbereiten: { aktiv: 'book', inaktiv: 'book-outline' },
-  alltag: { aktiv: 'sunny', inaktiv: 'sunny-outline' },
-  konflikt: { aktiv: 'flash', inaktiv: 'flash-outline' },
-  versoehnung: { aktiv: 'heart', inaktiv: 'heart-outline' },
+  selbstexploration: { aktiv: 'compass', inaktiv: 'compass-outline' },
+  regulation: { aktiv: 'leaf', inaktiv: 'leaf-outline' },
+  therapiefokus: { aktiv: 'flag', inaktiv: 'flag-outline' },
 };
 
 /** Tab „Infos“ unten und die Symbole seiner Zeilen. */

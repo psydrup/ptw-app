@@ -7,7 +7,7 @@
  */
 
 /** Kennung einer Zielgruppe. Neue Zielgruppen werden hier ergänzt. */
-export type ZielgruppeId = 'paare' | 'suche';
+export type ZielgruppeId = 'paare' | 'suche' | 'patienten';
 
 export type Zielgruppe = {
   id: ZielgruppeId;
@@ -53,7 +53,7 @@ export type GrafikId =
 export type ModulStatus = 'verfuegbar' | 'bald';
 
 /** Die drei Bereiche der App, unten in der Leiste umschaltbar. */
-export type ModusId = 'vorbereiten' | 'alltag' | 'konflikt' | 'versoehnung';
+export type ModusId = 'selbstexploration' | 'regulation' | 'therapiefokus';
 
 export type Modus = {
   id: ModusId;

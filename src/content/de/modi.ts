@@ -1,33 +1,26 @@
 import type { Modus } from '../types';
 
-/** Die vier Bereiche der App. Reihenfolge = Reihenfolge in der Leiste unten. */
+/** Die drei Bereiche der App (dazu kommt „Infos“). Reihenfolge = Reihenfolge in der Leiste unten. */
 export const modi: Modus[] = [
   {
-    id: 'vorbereiten',
-    tabTitel: 'Vorbereiten',
-    titel: 'Vorbereiten',
-    einleitung: 'In ruhigen Zeiten sammeln, was in schwierigen Momenten hilft: dich selbst verstehen, deine Kernthemen und Gegengifte, deine Beschützer und Ressourcen.',
+    id: 'selbstexploration',
+    tabTitel: 'Entdecken',
+    titel: 'Selbstexploration',
+    einleitung: 'Dich selbst besser kennenlernen: deine inneren Anteile, deine Bindungsmuster, was dich stärkt und was dich triggert.',
     leer: '',
   },
   {
-    id: 'alltag',
-    tabTitel: 'Alltag',
-    titel: 'Im Alltag',
-    einleitung: 'Kleine Momente, die Sicherheit und Verbindung stärken.',
-    leer: 'Übungen kommen bald dazu.',
-  },
-  {
-    id: 'konflikt',
-    tabTitel: 'Konflikt',
-    titel: 'Wenn es kracht',
-    einleitung: 'Für den Moment, in dem ihr drin seid: erst zur Ruhe kommen, dann wieder zueinander finden.',
+    id: 'regulation',
+    tabTitel: 'Regulation',
+    titel: 'Regulation',
+    einleitung: 'Wahrnehmen, was in dir los ist, und gut für dich sorgen: allein oder mit anderen.',
     leer: '',
   },
   {
-    id: 'versoehnung',
-    tabTitel: 'Versöhnung',
-    titel: 'Wieder zueinander finden',
-    einleitung: 'Wenn der Sturm vorbei ist: zeigen, wo du stehst, verstehen, was passiert ist, und die Verbindung reparieren.',
+    id: 'therapiefokus',
+    tabTitel: 'Therapie',
+    titel: 'Therapiefokus',
+    einleitung: 'Deine Sitzungen vorbereiten und deine Ziele im Blick behalten.',
     leer: '',
   },
 ];

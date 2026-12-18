@@ -9,7 +9,7 @@ import { abstand, farben, modusSymbol, radius, toene } from '@/design';
 import { Button, Card, Screen, Text } from '@/ui';
 
 type SymbolName = ComponentProps<typeof Ionicons>['name'];
-const modusTon = { vorbereiten: toene.sand, alltag: toene.salbei, konflikt: toene.rose, versoehnung: toene.lavendel } as const;
+const modusTon = { selbstexploration: toene.sand, regulation: toene.salbei, therapiefokus: toene.himmel } as const;
 
 /** Kurze, überspringbare Einführung in Schritten. */
 export default function Einfuehrung() {
