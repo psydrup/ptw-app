@@ -23,7 +23,6 @@ export const infos: InfosInhalt = {
         { id: 'einfuehrung', titel: 'Einführung ansehen', kurz: 'Wie die App aufgebaut ist', pfad: '/einfuehrung' },
         { id: 'sicherung', titel: 'Meine Daten', kurz: 'Sicherung speichern und wiederherstellen', pfad: '/sicherung' },
         { id: 'pin', titel: 'PIN-Sperre', kurz: 'Die App mit einer PIN schützen', pfad: '/pin' },
-        { id: 'auswahl', titel: 'Auswahl ändern', kurz: 'In Beziehung oder auf der Suche', pfad: '/willkommen' },
       ],
     },
     {

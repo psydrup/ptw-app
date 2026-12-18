@@ -17,6 +17,7 @@ export const texte: AppTexte = {
     'Dieser Bereich ist vorbereitet und wird in einem der nächsten Schritte gefüllt.',
   zurStartseite: 'Zur Startseite',
   seiteNichtGefunden: 'Diese Seite gibt es nicht.',
+  eintragLoeschen: 'Eintrag löschen',
   impressum: 'Impressum',
   datenschutz: 'Datenschutz',
   datenschutzText: [

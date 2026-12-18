@@ -2,7 +2,7 @@ import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { meditationen as inhalt, uebungen, type Meditation } from '@/content';
+import { meditationen as inhalt, type Meditation } from '@/content';
 import { abstand } from '@/design';
 import { mmss } from '@/logik/useCountdown';
 import { Balken, Button, Card, Screen, StilMarke, Text } from '@/ui';
@@ -20,7 +20,7 @@ export default function MeditationSeite() {
           {m.fuer.length > 0 ? (
             <View style={styles.reihe}>
               {m.fuer.map((s) => (
-                <StilMarke key={s} stil={s} name={uebungen.stilName[s]} />
+                <StilMarke key={s} stil={s} name={inhalt.stilName[s]} />
               ))}
             </View>
           ) : null}

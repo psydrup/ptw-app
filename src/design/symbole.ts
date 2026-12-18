@@ -5,8 +5,6 @@
 import type { ModusId } from '@/content';
 
 /** Symbol für „Teilen“ oben rechts (Teilen per QR-Code). */
-export const teilenSymbol = 'qr-code-outline';
-
 export const modusSymbol: Record<ModusId, { aktiv: string; inaktiv: string }> = {
   selbstexploration: { aktiv: 'compass', inaktiv: 'compass-outline' },
   regulation: { aktiv: 'leaf', inaktiv: 'leaf-outline' },

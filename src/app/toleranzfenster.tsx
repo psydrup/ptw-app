@@ -6,9 +6,8 @@ import { StyleSheet, View } from 'react-native';
 import { toleranzfenster as inhalt, type ToleranzBereich } from '@/content';
 import { abstand, farben, radius, zonenFarben } from '@/design';
 import { listenSchluessel, type ListenEintrag } from '@/logik/liste';
-import type { GeteiltesPaket } from '@/logik/teilen';
-import { SCHLUESSEL, textTeilen, useGespeichert } from '@/storage';
-import { Button, Card, Chips, Screen, Text } from '@/ui';
+import { useGespeichert } from '@/storage';
+import { Card, Chips, Screen, Text } from '@/ui';
 
 const ZONE = 64;
 
@@ -32,31 +31,17 @@ function punktY(wert: number) {
   return ZONE + ZONE * (1 - rein(wert, untenGrenze, obenGrenze));
 }
 
-/** Toleranzfenster: Wert von -5 bis 10 einstellen, sehen, was jetzt hilft, und es dem anderen zeigen. */
+/** Toleranzfenster: Wert von -5 bis 10 einstellen und sehen, was jetzt hilft. */
 export default function ToleranzfensterSeite() {
-  const { wert: beschuetzer } = useGespeichert<ListenEintrag[]>(listenSchluessel('beschuetzer'), []);
-  const { wert: anderer } = useGespeichert<GeteiltesPaket | null>(SCHLUESSEL.vomAnderen, null);
+  const { wert: beschuetzer } = useGespeichert<ListenEintrag[]>(listenSchluessel('anteile'), []);
   const [wert, setWert] = useState(3);
   const [aktiver, setAktiver] = useState<string | null>(null);
   const [gefuehle, setGefuehle] = useState<string[]>([]);
-  const [kopiert, setKopiert] = useState(false);
 
   const bereich = bereichFuer(wert);
   const b = inhalt.bereiche[bereich];
   const namen = beschuetzer.map((e) => e.werte.name).filter(Boolean);
   const angespannt = wert >= rand || wert <= unten;
-  const nachricht = [
-    b.nachricht.replace('{wert}', String(wert)),
-    angespannt && aktiver && inhalt.beschuetzerSatz.replace('{name}', aktiver),
-    angespannt && gefuehle.length > 0 && inhalt.gefuehlSatz.replace('{gefuehle}', gefuehle.join(', ')),
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  async function senden() {
-    setKopiert((await textTeilen(nachricht)) === 'kopiert');
-  }
-
   return (
     <Screen>
       <Text>{inhalt.einleitung}</Text>
@@ -88,7 +73,7 @@ export default function ToleranzfensterSeite() {
           maximumValue={max}
           step={1}
           value={wert}
-          onValueChange={(w) => (setWert(Math.round(w)), setKopiert(false))}
+          onValueChange={(w) => setWert(Math.round(w))}
           minimumTrackTintColor={farben.akzent}
           maximumTrackTintColor={farben.rand}
           thumbTintColor={farben.akzent}
@@ -151,21 +136,6 @@ export default function ToleranzfensterSeite() {
         </>
       ) : null}
 
-      <Card gedaempft>
-        <Text art="klein" leise>
-          {inhalt.vorschau}
-        </Text>
-        <Text>{nachricht}</Text>
-        <Button titel={inhalt.senden} onPress={senden} />
-        {kopiert ? <Text farbe={farben.akzent}>{inhalt.kopiert}</Text> : null}
-      </Card>
-
-      {anderer?.k?.length ? (
-        <Card href="/gegengift">
-          <Text art="textFett">{inhalt.anderenTitel}</Text>
-          <Text farbe={farben.akzent}>{inhalt.gegengiftLink}</Text>
-        </Card>
-      ) : null}
     </Screen>
   );
 }

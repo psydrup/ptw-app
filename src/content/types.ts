@@ -109,6 +109,7 @@ export type AppTexte = {
   modulBaldText: string;
   zurStartseite: string;
   seiteNichtGefunden: string;
+  eintragLoeschen: string;
   impressum: string;
   datenschutz: string;
   datenschutzText: string[];
@@ -212,12 +213,14 @@ export type GebrauchsanweisungInhalt = {
 /* ---------- Eigene Listen (z. B. Beschützer) ---------- */
 
 /** Kennung einer Liste; bestimmt Route und Speicher-Schlüssel. */
-export type ListeId = 'beschuetzer' | 'konflikte' | 'rituale' | 'versoehnung';
+export type ListeId = 'anteile';
 
 export type ListenFeld = Feldtext & {
   id: string;
   /** Überschrift, die vor diesem Feld einen neuen Abschnitt beginnt. */
   abschnitt?: string;
+  /** Statt Text ein Regler mit ganzen Zahlen, z. B. -10 bis 10. */
+  regler?: { min: number; max: number; start: number; links: string; mitte?: string; rechts: string };
 };
 
 /**
@@ -241,12 +244,6 @@ export type ListenInhalt = {
   schaubilder?: Schaubilder;
   /** Neue Einträge oben statt unten (z. B. Konfliktanalysen). */
   neuesteZuerst?: boolean;
-  /** Im Formular zeigen, was der andere zu Gegengift und Sprachen der Liebe geteilt hat. */
-  zeigeVomAnderen?: { titel: string; leer: string };
-  /** Eintrag als große Karte zeigen (Text des Knopfs), z. B. Versöhnung. */
-  karte?: string;
-  /** Einträge als Kalendertermin (.ics) exportierbar (Rituale). */
-  kalender?: KalenderInhalt;
 };
 
 export type Schaubilder = {
@@ -343,75 +340,13 @@ export type GegengiftKarteInhalt = {
   hilftLabel: string;
   wieLabel: string;
   zurueck: string;
-  tabIch: string;
-  tabAnderer: string;
-  leerAnderer: string;
-  themaLabelAnderer: string;
-  hilftLabelAnderer: string;
   antippen: string;
 };
 
 /* ---------- Pause und Atem (Notfall) ---------- */
 
-export type AtemRhythmus = { id: string; name: string; ein: number; aus: number };
-
-export type NotfallInhalt = {
-  titel: string;
-  einleitung: string;
-  leitsatz: string;
-  wahlIch: string;
-  wahlIchText: string;
-  wahlAndere: string;
-  wahlAndereText: string;
-  dauerTitel: string;
-  dauerAndereTitel: string;
-  dauerHinweis: string;
-  minuten: number[];
-  minutenEinheit: string;
-  ankuendigenTitel: string;
-  /** {min} wird durch die Minuten ersetzt. */
-  ankuendigenSatz: string;
-  starten: string;
-  pauseIchTitel: string;
-  pauseAndereTitel: string;
-  pauseAndereText: string;
-  einatmen: string;
-  ausatmen: string;
-  rhythmusTitel: string;
-  rhythmen: AtemRhythmus[];
-  atemQuelle: string;
-  meineRessourcen: string;
-  beenden: string;
-  endeIchFrage: string;
-  endeJa: string;
-  endeJaText: string;
-  endeNein: string;
-  endeNeinText: string;
-  endeAndereFrage: string;
-  endeAndereText: string;
-  verlaengern: string;
-  fertig: string;
-  planTitel: string;
-  planEinleitung: string;
-  plan: { selbst: Feldtext; ko: Feldtext; ablenkung: Feldtext };
-  koHinweis: string;
-};
 
 /* ---------- Reparatur ---------- */
-
-export type ReparaturInhalt = {
-  titel: string;
-  einleitung: string;
-  frage: string;
-  /** {prozent} wird ersetzt. */
-  satz: string;
-  brauche: Feldtext;
-  braucheLabel: string;
-  zeigen: string;
-  bearbeiten: string;
-  weniger: string;
-  mehr: string;
-};
 
 /* ---------- Meditationen ---------- */
 
@@ -431,6 +366,8 @@ export type Meditation = {
 
 export type MeditationenInhalt = {
   titel: string;
+  /** Namen der Bindungsanteile für die Marken an den Übungen. */
+  stilName: { insel: string; welle: string };
   einleitung: string;
   folgt: string;
   abspielen: string;
@@ -442,72 +379,10 @@ export type MeditationenInhalt = {
 
 /* ---------- Teilen ---------- */
 
-export type TeilenInhalt = {
-  titel: string;
-  einleitung: string;
-  auswahlTitel: string;
-  teile: { id: 'kernthemen' | 'beschuetzer' | 'ressourcen' | 'konflikt' | 'rituale'; name: string; beschreibung: string }[];
-  name: Feldtext;
-  erzeugen: string;
-  alsNachricht: string;
-  nachrichtHinweis: string;
-  nachrichtKopiert: string;
-  nachrichtVon: string;
-  nachrichtLink: string;
-  qrHinweis: string;
-  zuGross: string;
-  linkKopieren: string;
-  linkKopiert: string;
-  linkHinweis: string;
-  nichtVerfuegbar: string;
-  empfangenTitel: string;
-  empfangenText: string;
-  empfangenFehler: string;
-  empfangenSpeichern: string;
-  empfangenGespeichert: string;
-  vomAnderenTitel: string;
-  vomAnderenLeer: string;
-  vomAnderenVon: string;
-  vomAnderenStand: string;
-  vomAnderenLoeschen: string;
-  vomAnderenLoeschenBestaetigen: string;
-  abschnitt: { kernthemen: string; sprachen: string; beschuetzer: string; ressourcen: string; konflikt: string; rituale: string };
-  kurz: { ausloeser: string; gefuehle: string; beduerfnis: string; gegengift: string; wie: string };
-};
-
 /* ---------- Übungen ---------- */
 
 /** Für wen eine Übung oder Meditation besonders hilfreich ist. Leer = für alle. */
 export type FuerStil = 'insel' | 'welle';
-
-export type UebungBereich = 'verbindung' | 'verstehen' | 'sprechen' | 'regulieren' | 'naehe';
-
-export type Uebung = {
-  id: string;
-  bereich: UebungBereich;
-  titel: string;
-  untertitel: string;
-  ansatz: string;
-  fuerText: string;
-  zeit: string;
-  fuer: FuerStil[];
-  worum: string[];
-  schritte: string[];
-  gutZuWissen: string;
-  austausch: string[];
-};
-
-export type UebungenInhalt = {
-  titel: string;
-  einleitung: string;
-  bereiche: Record<UebungBereich, string>;
-  filter: { alle: string; insel: string; welle: string; beide: string };
-  stilName: Record<FuerStil, string>;
-  /** {stil} wird ersetzt. */
-  hinweisSelbsteinschaetzung: string;
-  labels: { ansatz: string; zeit: string; worum: string; schritte: string; gutZuWissen: string; austausch: string };
-  liste: Uebung[];
-};
 
 /* ---------- PIN-Sperre ---------- */
 
@@ -536,45 +411,6 @@ export type PinInhalt = {
 };
 
 /* ---------- Heute für dich ---------- */
-
-export type HeuteInhalt = {
-  titel: string;
-  vonAnderem: string;
-  ausRitual: string;
-  leer: string;
-  /** Kleine Ideen je Sprache der Liebe (Name wie in der Gebrauchsanweisung). */
-  ideen: Record<string, string[]>;
-};
-
-export type KalenderInhalt = { knopf: string; hinweis: string; dateiname: string };
-
-/* ---------- Sprechen und Zuhören ---------- */
-
-export type GespraechInhalt = {
-  titel: string;
-  einleitung: string;
-  regelnTitel: string;
-  regelnSprechen: string[];
-  regelnZuhoeren: string[];
-  zeitTitel: string;
-  zeiten: number[];
-  minuten: string;
-  starten: string;
-  person: { a: string; b: string };
-  sprichtJetzt: string;
-  hoertZu: string;
-  satzanfaengeTitel: string;
-  satzanfaenge: string[];
-  checkTitel: string;
-  check: string;
-  spiegelnTitel: string;
-  spiegeln: string[];
-  zeitUm: string;
-  weiterSpiegeln: string;
-  wechseln: string;
-  beenden: string;
-  ende: string;
-};
 
 /* ---------- Toleranzfenster ---------- */
 
@@ -634,35 +470,6 @@ export type EinfuehrungInhalt = {
 
 /* ---------- Pausen-Vereinbarung, Atmen zu zweit, Anerkennung ---------- */
 
-export type PausenVereinbarungInhalt = {
-  titel: string;
-  einleitung: string[];
-  felder: (Feldtext & { id: string })[];
-  imKonfliktTitel: string;
-  bearbeiten: string;
-};
-
-export type AtmenZuZweitInhalt = {
-  titel: string;
-  einleitung: string;
-  schritte: string[];
-  starten: string;
-  einatmen: string;
-  ausatmen: string;
-  fertig: string;
-  nochmal: string;
-};
-
-export type AktivitaetArt = 'ritual' | 'gespraech' | 'atmen' | 'versoehnung' | 'konflikt';
-
-export type AnerkennungInhalt = {
-  titel: string;
-  leer: string;
-  zeilen: Record<AktivitaetArt, string>;
-  schluss: string;
-  ritualGemacht: string;
-  ritualGezaehlt: string;
-};
 
 /* ---------- Satzbaukasten und Mentalisieren ---------- */
 

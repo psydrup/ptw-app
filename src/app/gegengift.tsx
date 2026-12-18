@@ -9,45 +9,38 @@ import {
   themaVervollstaendigen,
   type Gebrauchsanweisung,
 } from '@/logik/gebrauchsanweisung';
-import type { GeteiltesPaket } from '@/logik/teilen';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
-import { Button, Card, Chips, Screen, Text } from '@/ui';
+import { Button, Card, Screen, Text } from '@/ui';
 
-type Wer = 'ich' | 'anderer';
 type Eintrag = { kernsatz: string; gegengift: string; wie: string };
 
-/** Herzstück im Konflikt: eigene Kernsätze mit Gegengift und die des anderen, groß zeigbar. */
+/** Eigene Kernsätze mit Gegengift, groß zeigbar. */
 export default function GegengiftSeite() {
   const router = useRouter();
   const { wert: g, geladen } = useGespeichert<Gebrauchsanweisung>(SCHLUESSEL.gebrauchsanweisung, leereGebrauchsanweisung);
-  const { wert: paket } = useGespeichert<GeteiltesPaket | null>(SCHLUESSEL.vomAnderen, null);
-  const [wer, setWer] = useState<Wer>('ich');
   const [gross, setGross] = useState<number | null>(null);
 
   if (!geladen) return <Screen>{null}</Screen>;
-  const name = paket?.n || inhalt.tabAnderer;
   const eigene: Eintrag[] = (g.themen ?? [])
     .map(themaVervollstaendigen)
     .filter((t) => t.kernsatz && t.gegengift)
     .map((t) => ({ kernsatz: t.kernsatz, gegengift: t.gegengift, wie: t.gegengiftWie }));
-  const fremde: Eintrag[] = (paket?.k ?? []).filter((k) => k.s && k.g).map((k) => ({ kernsatz: k.s, gegengift: k.g, wie: k.w }));
-  const liste = wer === 'ich' ? eigene : fremde;
+  const liste = eigene;
   const thema = gross !== null ? liste[gross] : undefined;
-  const label = (t: string) => t.replace('{name}', name);
 
   if (thema) {
     return (
       <Screen>
-        <View style={[styles.karte, wer === 'anderer' && styles.karteAnderer]}>
+        <View style={styles.karte}>
           <Text art="klein" farbe={farben.akzentText}>
-            {wer === 'ich' ? inhalt.themaLabel : label(inhalt.themaLabelAnderer)}
+            {inhalt.themaLabel}
           </Text>
           <Text art="untertitel" farbe={farben.akzentText}>
             {thema.kernsatz}
           </Text>
           <View style={styles.trenner} />
           <Text art="klein" farbe={farben.akzentText}>
-            {wer === 'ich' ? inhalt.hilftLabel : label(inhalt.hilftLabelAnderer)}
+            {inhalt.hilftLabel}
           </Text>
           <Text art="titel" farbe={farben.akzentText}>
             {thema.gegengift}
@@ -69,21 +62,10 @@ export default function GegengiftSeite() {
   return (
     <Screen>
       <Text leise>{inhalt.einleitung}</Text>
-      <Chips
-        nebeneinander
-        optionen={[
-          { id: 'ich', name: inhalt.tabIch },
-          { id: 'anderer', name: paket?.n || inhalt.tabAnderer },
-        ]}
-        gewaehlt={[wer]}
-        onUmschalten={(id) => setWer(id as Wer)}
-      />
       {liste.length === 0 ? (
         <Card gedaempft>
-          <Text>{wer === 'ich' ? inhalt.leer : inhalt.leerAnderer}</Text>
-          {wer === 'ich' ? (
-            <Button art="neben" titel={inhalt.zurGebrauchsanweisung} onPress={() => router.push('/gebrauchsanweisung')} />
-          ) : null}
+          <Text>{inhalt.leer}</Text>
+          <Button art="neben" titel={inhalt.zurGebrauchsanweisung} onPress={() => router.push('/gebrauchsanweisung')} />
         </Card>
       ) : null}
       {liste.map((t, i) => (
@@ -112,7 +94,6 @@ const styles = StyleSheet.create({
     minHeight: 360,
     justifyContent: 'center',
   },
-  karteAnderer: { backgroundColor: farben.text },
   trenner: { height: 1, backgroundColor: farben.akzentText, opacity: 0.4, marginVertical: abstand.m },
   zeile: {
     backgroundColor: farben.flaeche,

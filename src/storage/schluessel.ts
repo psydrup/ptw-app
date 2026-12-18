@@ -4,10 +4,5 @@ export const SCHLUESSEL = {
   selbsteinschaetzungen: 'selbsteinschaetzungen',
   gebrauchsanweisung: 'gebrauchsanweisung',
   ressourcen: 'ressourcen',
-  notfallplan: 'notfallplan',
-  reparatur: 'reparatur',
-  vomAnderen: 'vom-anderen',
-  pausenvereinbarung: 'pausenvereinbarung',
-  aktivitaeten: 'aktivitaeten',
   infoGesehen: 'info-gesehen',
 } as const;

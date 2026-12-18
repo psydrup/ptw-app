@@ -14,7 +14,7 @@ export const module: Modul[] = [
     kurz: 'Welche Anteile gibt es in dir, seit wann, wo spürst du sie und wovor schützen sie dich?',
     grafik: 'modul-beschuetzer',
     status: 'verfuegbar',
-    pfad: '/liste/beschuetzer',
+    pfad: '/liste/anteile',
   },
   {
     id: 'selbsteinschaetzung',

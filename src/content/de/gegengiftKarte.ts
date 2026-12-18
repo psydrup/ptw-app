@@ -9,11 +9,5 @@ export const gegengiftKarte: GegengiftKarteInhalt = {
   hilftLabel: 'Was mir jetzt hilft:',
   wieLabel: 'Und zwar so:',
   zurueck: 'Zurück zur Übersicht',
-  tabIch: 'Meine',
-  tabAnderer: 'Vom anderen',
-  leerAnderer:
-    'Hier erscheinen die Kernsätze und Gegengifte des anderen, sobald er oder sie sie mit dir teilt (oben rechts „Teilen“ → Kernthemen und Gegengifte).',
-  themaLabelAnderer: 'Bei {name} ist vielleicht berührt:',
-  hilftLabelAnderer: 'Was {name} jetzt hilft:',
   antippen: 'Groß zeigen',
 };

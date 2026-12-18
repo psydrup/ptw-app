@@ -17,7 +17,7 @@ export const toleranzfenster: ToleranzfensterInhalt = {
     fenster: {
       titel: 'Ihr könnt reden',
       text: 'Du bist in deinem Fenster. Ein guter Moment, um einander zuzuhören.',
-      links: [{ text: 'Sprechen und Zuhören', pfad: '/gespraech' }],
+      links: [{ text: 'Satzbauer', pfad: '/satzbaukasten' }],
       nachricht: '🟢 Ich bin gerade bei {wert} (Skala -5 bis 10). Ich bin offen für dich.',
     },
     rand: {
@@ -26,7 +26,7 @@ export const toleranzfenster: ToleranzfensterInhalt = {
       links: [
         { text: 'Satzbaukasten', pfad: '/satzbaukasten' },
         { text: 'Unsere Gegengifte', pfad: '/gegengift' },
-        { text: '2 Minuten gemeinsam atmen', pfad: '/atmen' },
+        { text: 'Wahrnehmen', pfad: '/meditation' },
       ],
       nachricht: '🟡 Ich bin gerade bei {wert} (Skala -5 bis 10). Es wird mir viel. Lass uns langsamer machen.',
     },
@@ -34,7 +34,7 @@ export const toleranzfenster: ToleranzfensterInhalt = {
       titel: 'Zeit für eine Pause',
       text: 'Du bist über deinem Fenster. Jetzt helfen keine Argumente, sondern Beruhigung: die Pause ankündigen, langsam ausatmen, den Körper zur Ruhe bringen. Danach kommt ihr wieder zusammen.',
       links: [
-        { text: 'Pause und Atem', pfad: '/notfall' },
+        { text: 'Hilfe in Krisen', pfad: '/hilfe' },
         { text: 'Meditationen', pfad: '/meditation' },
       ],
       nachricht: '🔴 Ich bin gerade bei {wert} (Skala -5 bis 10). Ich brauche eine Pause und komme zu dir zurück.',
@@ -42,7 +42,7 @@ export const toleranzfenster: ToleranzfensterInhalt = {
     unter: {
       titel: 'Wieder in Bewegung kommen',
       text: 'Du bist unter deinem Fenster. Jetzt hilft eher Aktivierung als Ruhe: aufstehen, dich bewegen, kaltes Wasser, bewusst fünf Dinge im Raum benennen. Dann kannst du wieder Kontakt aufnehmen.',
-      links: [{ text: 'Pause und Atem', pfad: '/notfall' }],
+      links: [{ text: 'Hilfe in Krisen', pfad: '/hilfe' }],
       nachricht:
         '🔵 Ich bin gerade bei {wert} (Skala -5 bis 10), also wie erstarrt und abgeschaltet. Ich brauche einen Moment und komme zu dir zurück.',
     },

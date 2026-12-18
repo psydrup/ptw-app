@@ -21,6 +21,7 @@ import type { MeditationenInhalt } from '../types';
  */
 export const meditationen: MeditationenInhalt = {
   titel: 'Meditationen',
+  stilName: { insel: 'Insel', welle: 'Welle' },
   einleitung: 'Nimm dir ein paar Minuten. Setz oder leg dich bequem hin und lass dich von der Stimme begleiten. Palme und Welle zeigen, ob eine Meditation besonders Inseln oder Wellen hilft.',
   folgt: 'Aufnahme folgt',
   abspielen: 'Abspielen',

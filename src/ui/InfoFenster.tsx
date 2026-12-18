@@ -2,7 +2,7 @@ import { useRouter, type Href } from 'expo-router';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { infoFenster as inhalt, module, uebungen, type SeitenInfo } from '@/content';
+import { infoFenster as inhalt, module, type SeitenInfo } from '@/content';
 import { abstand, farben, radius, schatten } from '@/design';
 import { lesen, SCHLUESSEL, schreiben } from '@/storage';
 
@@ -19,15 +19,11 @@ const InfoKontext = createContext<Kontext>({
 export const useInfoFenster = () => useContext(InfoKontext);
 
 function titelFuer(pfad: string) {
-  const id = pfad.startsWith('/uebungen/') ? pfad.slice('/uebungen/'.length) : null;
-  if (id) return uebungen.liste.find((u) => u.id === id)?.titel ?? '';
   return module.find((m) => m.pfad === pfad)?.titel ?? '';
 }
 
-function textFuer(pfad: string, info: SeitenInfo) {
-  if (info.text) return info.text;
-  const id = pfad.slice('/uebungen/'.length);
-  return uebungen.liste.find((u) => u.id === id)?.untertitel ?? '';
+function textFuer(info: SeitenInfo) {
+  return info.text ?? '';
 }
 
 /**
@@ -69,7 +65,7 @@ export function InfoFensterRahmen({ pfad, gesperrt, children }: { pfad: string; 
           <View style={styles.fenster} accessibilityViewIsModal>
             <ScrollView contentContainerStyle={styles.inhalt}>
               <Text art="untertitel">{titelFuer(pfad)}</Text>
-              <Text>{textFuer(pfad, info)}</Text>
+              <Text>{textFuer(info)}</Text>
               <View style={styles.buch}>
                 <Text art="klein" leise>
                   {inhalt.buchLabel}

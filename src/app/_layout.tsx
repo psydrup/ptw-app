@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, View } from 'react-native';
 
-import { teilen, gebrauchsanweisung, gegengiftKarte, meditationen, notfall, reparatur, ressourcen, selbsteinschaetzung, sicherung, texte, uebungen, pin, gespraech, toleranzfenster, satzbaukasten, einfuehrung, pausenvereinbarung, atmenZuZweit, professionelleHilfe } from '@/content';
+import { gebrauchsanweisung, gegengiftKarte, meditationen, ressourcen, selbsteinschaetzung, sicherung, texte, pin, toleranzfenster, satzbaukasten, einfuehrung, professionelleHilfe } from '@/content';
 import { farben } from '@/design';
 import { pinVorhanden } from '@/storage';
 import { InfoFensterRahmen, KopfKnoepfe, PinSperre } from '@/ui';
@@ -60,18 +60,11 @@ function Inhalt() {
         headerTitleStyle: { color: farben.text },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: farben.hintergrund },
-        headerRight: () => <KopfKnoepfe ohneTeilen />,
+        headerRight: () => <KopfKnoepfe />,
       }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="teilen" options={{ title: texte.teilen }} />
-      <Stack.Screen name="empfangen" options={{ title: teilen.empfangenTitel }} />
-      <Stack.Screen name="vom-anderen" options={{ title: teilen.vomAnderenTitel }} />
-      <Stack.Screen name="notfall" options={{ title: notfall.titel }} />
       <Stack.Screen name="meditation" options={{ title: meditationen.titel }} />
-      <Stack.Screen name="reparatur" options={{ title: reparatur.titel }} />
       <Stack.Screen name="gegengift" options={{ title: gegengiftKarte.titel }} />
-      <Stack.Screen name="uebungen/index" options={{ title: uebungen.titel }} />
-      <Stack.Screen name="uebungen/[id]" options={{ title: '' }} />
       <Stack.Screen name="professionelle-hilfe" options={{ title: professionelleHilfe.titel }} />
       <Stack.Screen name="ueber" options={{ title: texte.ueberDieApp }} />
       <Stack.Screen name="hilfe" options={{ title: texte.hilfeTitel, headerRight: () => null }} />
@@ -85,12 +78,9 @@ function Inhalt() {
       <Stack.Screen name="liste/[liste]/eintrag" options={{ title: '' }} />
       <Stack.Screen name="ressourcen" options={{ title: ressourcen.titel }} />
       <Stack.Screen name="sicherung" options={{ title: sicherung.titel }} />
-      <Stack.Screen name="gespraech" options={{ title: gespraech.titel }} />
       <Stack.Screen name="toleranzfenster" options={{ title: toleranzfenster.titel }} />
       <Stack.Screen name="satzbaukasten" options={{ title: satzbaukasten.titel }} />
       <Stack.Screen name="einfuehrung" options={{ title: einfuehrung.titel }} />
-      <Stack.Screen name="pausenvereinbarung" options={{ title: pausenvereinbarung.titel }} />
-      <Stack.Screen name="atmen" options={{ title: atmenZuZweit.titel }} />
       <Stack.Screen name="pin" options={{ title: pin.titel }} />
       <Stack.Screen name="modul/[id]" options={{ title: '' }} />
       <Stack.Screen name="impressum" options={{ title: texte.impressum }} />
