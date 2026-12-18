@@ -4,9 +4,9 @@
  * von „Alles löschen“ betroffen (das Zurücksetzen entfernt sie eigens).
  * Hinweis: Die Sperre ist ein Sichtschutz, keine Verschlüsselung der Einträge.
  */
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const SCHLUESSEL = 'fdpin';
+const SCHLUESSEL = "fdpin";
 
 type PinDaten = { salz: string; hash: string };
 
@@ -14,13 +14,19 @@ async function hashen(salz: string, pin: string): Promise<string> {
   const text = `${salz}:${pin}`;
   const subtle = globalThis.crypto?.subtle;
   if (subtle) {
-    const puffer = await subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(puffer), (b) => b.toString(16).padStart(2, '0')).join('');
+    const puffer = await subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(text),
+    );
+    return Array.from(new Uint8Array(puffer), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
   }
   // Ersatz ohne WebCrypto (z. B. ältere native Umgebung): einfacher FNV-1a-Hash.
   let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
-  return 'fnv' + h.toString(16);
+  for (let i = 0; i < text.length; i++)
+    h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  return "fnv" + h.toString(16);
 }
 
 export const pinGueltig = (pin: string) => /^\d{4,6}$/.test(pin);

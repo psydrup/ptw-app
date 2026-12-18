@@ -386,6 +386,11 @@ export type PinInhalt = {
   ungleich: string;
   zuKurz: string;
   speichern: string;
+  biometrie: string;
+  biometrieHinweis: string;
+  biometrieGrund: string;
+  biometrieAbbrechen: string;
+  biometrieKnopf: string;
   sperreTitel: string;
   sperreText: string;
   eingabe: string;
