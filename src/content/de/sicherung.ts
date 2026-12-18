@@ -13,7 +13,7 @@ export const sicherung: SicherungInhalt = {
   einspielenText: 'Holt die Einträge aus einer Sicherungsdatei zurück, auch auf einem neuen Gerät. Bereiche, die schon Einträge haben, bekommen dabei den Stand aus der Sicherung.',
   einspielenKnopf: 'Sicherungsdatei auswählen',
   einspielenErfolg: 'Sicherung eingespielt ({anzahl} Bereiche).',
-  einspielenFehler: 'Diese Datei ist keine Sicherung von „Füreinander da“.',
+  einspielenFehler: 'Diese Datei ist keine Sicherung der PTW App.',
   nichtVerfuegbar: 'Auf dem Handy kommt die Sicherung mit der Store-Version. In der Web-App funktioniert sie schon.',
   loeschenTitel: 'Alles löschen',
   loeschenText: 'Entfernt alle deine Einträge von diesem Gerät. Das lässt sich nicht rückgängig machen.',
