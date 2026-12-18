@@ -1,4 +1,4 @@
-import { Montserrat_400Regular, Montserrat_600SemiBold, useFonts } from '@expo-google-fonts/montserrat';
+import { Montserrat_400Regular, Montserrat_600SemiBold, Montserrat_700Bold, useFonts } from '@expo-google-fonts/montserrat';
 import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
@@ -42,6 +42,7 @@ export default function Layout() {
   const [schriftGeladen] = useFonts({
     Montserrat_400Regular,
     Montserrat_600SemiBold,
+    Montserrat_700Bold,
   });
   // null = wird noch geprüft, true = gesperrt, false = offen
   const [gesperrt, setGesperrt] = useState<boolean | null>(null);

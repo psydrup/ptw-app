@@ -54,6 +54,6 @@ export function BereichsKopf({
 
 const styles = StyleSheet.create({
   kopf: { gap: abstand.s, marginBottom: abstand.s },
-  mitnahme: { backgroundColor: farben.akzent, borderRadius: radius.l, padding: abstand.l - 4, gap: abstand.s, marginTop: abstand.s },
+  mitnahme: { backgroundColor: farben.akzent, borderRadius: 26, padding: abstand.l - 4, gap: abstand.s, marginTop: abstand.s },
   etikett: { opacity: 0.8, letterSpacing: 1 },
 });

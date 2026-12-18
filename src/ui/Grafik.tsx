@@ -41,6 +41,7 @@ export function Grafik({ id, hoehe, groesse, einfarbig }: Props) {
       accessibilityRole="image"
       style={[
         art === 'kachel' ? styles.kachel : styles.band,
+        einfarbig && art === 'kachel' ? { borderRadius: h / 2 } : null,
         { height: h, width: art === 'kachel' ? h : '100%', backgroundColor: ton.flaeche },
       ]}>
       <Ionicons name={stil.symbol as SymbolName} size={art === 'kachel' ? 24 : 44} color={ton.symbol} />

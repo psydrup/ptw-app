@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import { Image } from 'react-native';
 
 import { infos, modi, texte } from '@/content';
-import { farben, infosTabSymbol, modusSymbol, schrift, therapieTabLogo } from '@/design';
+import { farben, infosTabSymbol, modusSymbol, schatten, schrift, therapieTabLogo } from '@/design';
 import { SCHLUESSEL, useGespeichert, type Profil } from '@/storage';
 import { KopfKnoepfe, Screen } from '@/ui';
 
@@ -24,8 +24,20 @@ export default function BereicheLayout() {
         headerTitleStyle: { color: farben.text },
         headerShadowVisible: false,
         headerRight: () => <KopfKnoepfe />,
-        sceneStyle: { backgroundColor: farben.hintergrund },
-        tabBarStyle: { backgroundColor: farben.flaeche, borderTopColor: farben.rand, height: 66 },
+        sceneStyle: { backgroundColor: farben.hintergrund, paddingBottom: 92 },
+        tabBarStyle: {
+          position: 'absolute',
+          left: 14,
+          right: 14,
+          bottom: 14,
+          marginHorizontal: 14,
+          backgroundColor: farben.flaeche,
+          borderTopWidth: 0,
+          borderRadius: 30,
+          height: 70,
+          ...schatten.karte,
+          shadowOpacity: 0.1,
+        },
         tabBarItemStyle: { paddingVertical: 6, paddingHorizontal: 0 },
         tabBarActiveTintColor: farben.akzent,
         tabBarInactiveTintColor: farben.textLeise,

@@ -105,10 +105,10 @@ export const radius = {
 /** Montserrat, geladen in `src/app/_layout.tsx` (je Schriftstärke eine eigene Familie). */
 const schriftFamilie = 'Montserrat_400Regular';
 const schriftFamilieFett = 'Montserrat_600SemiBold';
-const schriftFamilieTitel = 'Montserrat_600SemiBold';
+const schriftFamilieTitel = 'Montserrat_700Bold';
 
 export const schrift = {
-  titel: { fontFamily: schriftFamilieTitel, fontSize: 30, lineHeight: 37, fontWeight: '600', letterSpacing: -0.3 },
+  titel: { fontFamily: schriftFamilieTitel, fontSize: 32, lineHeight: 38, fontWeight: '700', letterSpacing: -0.8 },
   untertitel: { fontFamily: schriftFamilieTitel, fontSize: 21, lineHeight: 28, fontWeight: '600' },
   text: { fontFamily: schriftFamilie, fontSize: 17, lineHeight: 26, fontWeight: '400' },
   textFett: { fontFamily: schriftFamilieFett, fontSize: 17, lineHeight: 26, fontWeight: '600' },
