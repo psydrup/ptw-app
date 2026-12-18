@@ -38,33 +38,24 @@ npm run build:web         # Web-Version nach dist/ inkl. PWA (Manifest, Service 
 
 ## Hosting
 
-**Cloudflare Workers (aktuell):** https://fuereinander-da-app.u-waldmann.workers.dev, verbunden mit GitHub.
+**Cloudflare Workers:** https://ptw-app.u-waldmann.workers.dev (sobald in Cloudflare mit dem GitHub-Repo verbunden).
 `wrangler.jsonc` baut mit `npm run build:web` und liefert `dist` als statische Dateien mit SPA-Fallback aus.
-Node-Version aus `.node-version`, Cache-Regeln aus `public/_headers`. Push auf `main` = veröffentlichen;
-andere Zweige (z. B. `entwicklung`) werden als Vorschau-Versionen hochgeladen.
-
-### Netlify (bisher)
-
-`netlify.toml` enthält Build-Befehl und Weiterleitungen. Jeder Push auf `main` geht automatisch online.
+Node-Version aus `.node-version`, Cache-Regeln aus `public/_headers`. Push auf `main` = veröffentlichen.
 
 ## Neue Liste anlegen
 
-Eine Liste wie „Meine Beschützer“ besteht nur aus Inhalt: neue Datei nach dem Muster
-`src/content/de/beschuetzer.ts`, in `src/content/de/listen.ts` eintragen, `ListeId` in
+Eine Liste wie „Meine inneren Anteile“ besteht nur aus Inhalt: neue Datei nach dem Muster
+`src/content/de/anteile.ts`, in `src/content/de/listen.ts` eintragen, `ListeId` in
 `src/content/types.ts` ergänzen und in `module.ts` mit `pfad: '/liste/<id>'` verlinken.
 
-Listen können Abschnitte haben (`abschnitt` am Feld, z. B. Konfliktanalyse), neueste Einträge
-zuerst zeigen (`neuesteZuerst`) und Geteiltes vom anderen einblenden (`zeigeVomAnderen`, Rituale).
+Listen können Abschnitte haben (`abschnitt` am Feld), neueste Einträge zuerst zeigen
+(`neuesteZuerst`) und Regler-Felder enthalten (`regler`, z. B. Beziehung -10 bis 10).
 
 ## Weitere Inhalte
 
-- **Übungen:** `src/content/de/uebungen.ts` (aus den Übungsblättern erzeugt mit
-  `scripts/uebungen_import.py`). `fuer: ['insel', 'welle']` steuert die Marken Palme/Welle und den Filter.
 - **Meditationen:** MP3 nach `assets/audio/`, Eintrag nach der Vorlage oben in `src/content/de/meditationen.ts`. Audios werden nicht vorab offline gespeichert (zu groß).
-- **Teilen:** Inhalt steckt komprimiert im `#`-Teil des Links (`/empfangen#fd2…`), geht nie an einen Server.
-  Was geteilt wird: `src/logik/teilen.ts`. QR-Codes ab ca. 2200 Zeichen werden zu groß.
 - **PIN-Sperre:** `src/storage/pin.ts` (nur Hash mit Salz, Schlüssel `fdpin` außerhalb der Sicherung), Sperre in `src/app/_layout.tsx` (Hilfe bleibt erreichbar, Neu-Sperre nach 3 Min. Abwesenheit). Sichtschutz, keine Verschlüsselung.
-- **App-Symbol:** `python3 scripts/icon.py`.
+- **App-Symbol:** aus dem Praxis-Logo erzeugt (Dateien unter `assets/images/` und `public/`).
 
 ## Prüfen vor dem Hochladen
 

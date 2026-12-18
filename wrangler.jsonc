@@ -1,7 +1,7 @@
 // Cloudflare Workers: liefert die Web-App (dist) als statische Dateien aus.
 // Der Build läuft über `build.command`, damit es nicht von den Dashboard-Einstellungen abhängt.
 {
-  "name": "fuereinander-da-app",
+  "name": "ptw-app",
   "compatibility_date": "2025-09-01",
   "build": { "command": "npm run build:web" },
   "assets": {
