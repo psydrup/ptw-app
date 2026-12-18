@@ -678,7 +678,9 @@ export type ZieleInhalt = {
   };
   takte: { id: 'keine' | 'woechentlich' | 'monatlich'; name: string }[];
   erinnerungFolgt: string;
-  verlaufTitel: string;
+  alsErreicht: string;
+  wiederAufnehmen: string;
+  erreichtTitel: string;
   bis: string;
   speichern: string;
   abbrechen: string;

@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { trigger, ziele as inhalt } from '@/content';
-import { abstand, farben, radius } from '@/design';
+import { abstand, farben } from '@/design';
 import { sortiert, type BereichsDaten } from '@/logik/bereichsliste';
-import { MAX_ZIELE, neuesZiel, zielSpeichern, type ErinnerungsTakt, type Ziel } from '@/logik/ziele';
+import { aktuelle, erreichte, MAX_ZIELE, neuesZiel, zielSpeichern, type ErinnerungsTakt, type Ziel } from '@/logik/ziele';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
 import { Balken, Button, Card, Chips, Regler, Screen, Text, TextFeld } from '@/ui';
 
@@ -63,6 +63,20 @@ export default function ZieleSeite() {
             onPress={() => (z.titel.trim() ? setzen(zielSpeichern(liste, z)) : Promise.resolve()).then(() => setBearbeitet(null))}
           />
         </View>
+        {vorhanden && !z.erreicht && z.titel.trim() ? (
+          <Button
+            art="neben"
+            titel={inhalt.alsErreicht}
+            onPress={() => setzen(zielSpeichern(liste, { ...z, erreicht: true, prozent: 100 })).then(() => setBearbeitet(null))}
+          />
+        ) : null}
+        {vorhanden && z.erreicht && aktuelle(liste).length < MAX_ZIELE ? (
+          <Button
+            art="neben"
+            titel={inhalt.wiederAufnehmen}
+            onPress={() => setzen(zielSpeichern(liste, { ...z, erreicht: false })).then(() => setBearbeitet(null))}
+          />
+        ) : null}
         {vorhanden ? (
           <Button
             art="neben"
@@ -103,8 +117,8 @@ export default function ZieleSeite() {
         </Card>
       </Card>
 
-      {liste.length === 0 ? <Text leise>{inhalt.leer}</Text> : null}
-      {liste.map((z) => (
+      {aktuelle(liste).length === 0 ? <Text leise>{inhalt.leer}</Text> : null}
+      {aktuelle(liste).map((z) => (
         <Pressable key={z.id} accessibilityRole="button" onPress={() => (setLoeschenGefragt(false), setBearbeitet(z))}>
           <Card>
             <Text art="untertitel">{z.titel}</Text>
@@ -114,39 +128,34 @@ export default function ZieleSeite() {
               </Text>
             ) : null}
             <Balken beschriftung={z.woran || inhalt.felder.prozent} prozent={z.prozent} />
-            {z.verlauf.length > 1 ? <Verlauf punkte={z.verlauf} /> : null}
           </Card>
         </Pressable>
       ))}
-      {liste.length < MAX_ZIELE ? (
+      {aktuelle(liste).length < MAX_ZIELE ? (
         <Button titel={inhalt.neu} onPress={() => (setLoeschenGefragt(false), setBearbeitet(neuesZiel()))} />
       ) : (
         <Text art="klein" leise>
           {inhalt.maxErreicht}
         </Text>
       )}
-    </Screen>
-  );
-}
 
-/** Kleine Säulen für die bisherigen Einschätzungen, älteste links. */
-function Verlauf({ punkte }: { punkte: Ziel['verlauf'] }) {
-  const letzte = punkte.slice(-12);
-  return (
-    <View style={styles.verlauf} accessibilityLabel={`${inhalt.verlaufTitel}: ${letzte.map((p) => `${p.prozent} %`).join(', ')}`}>
-      {letzte.map((p) => (
-        <View key={p.datum} style={styles.saeuleRahmen}>
-          <View style={[styles.saeule, { height: `${Math.max(4, p.prozent)}%` }]} />
-        </View>
-      ))}
-    </View>
+      {erreichte(liste).length > 0 ? (
+        <>
+          <Text art="untertitel">{inhalt.erreichtTitel}</Text>
+          {erreichte(liste).map((z) => (
+            <Pressable key={z.id} accessibilityRole="button" onPress={() => (setLoeschenGefragt(false), setBearbeitet(z))}>
+              <Card gedaempft>
+                <Text art="textFett">✓ {z.titel}</Text>
+              </Card>
+            </Pressable>
+          ))}
+        </>
+      ) : null}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   knoepfe: { flexDirection: 'row', gap: abstand.m, justifyContent: 'space-between' },
   bereich: { gap: 2 },
-  verlauf: { flexDirection: 'row', alignItems: 'flex-end', gap: abstand.xs, height: 40 },
-  saeuleRahmen: { flex: 1, height: '100%', justifyContent: 'flex-end' },
-  saeule: { backgroundColor: farben.akzent, borderRadius: radius.s, opacity: 0.8 },
 });

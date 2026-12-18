@@ -1,4 +1,4 @@
-/** LOGIK: Therapieziele mit Zielerreichung in Prozent und Verlauf. */
+/** LOGIK: Therapieziele mit Zielerreichung in Prozent (bewusst ohne Verlauf und ohne Datum). Bis zu drei aktuelle Ziele, erreichte stehen gesondert. */
 import { neueId } from './gebrauchsanweisung';
 
 export type ErinnerungsTakt = 'keine' | 'woechentlich' | 'monatlich';
@@ -9,7 +9,7 @@ export type Ziel = {
   prozent: number;
   zieldatum: string;
   erinnerung: ErinnerungsTakt;
-  verlauf: { datum: string; prozent: number }[];
+  erreicht?: boolean;
 };
 
 export const MAX_ZIELE = 3;
@@ -21,15 +21,13 @@ export const neuesZiel = (): Ziel => ({
   prozent: 0,
   zieldatum: '',
   erinnerung: 'keine',
-  verlauf: [],
 });
 
-/** Speichert ein Ziel; hat sich die Zielerreichung geändert, kommt ein Punkt in den Verlauf. */
+/** Speichert ein Ziel (neu oder bearbeitet); ein alter Verlauf aus früheren Versionen wird verworfen. */
 export function zielSpeichern(ziele: Ziel[], z: Ziel): Ziel[] {
-  const letzter = z.verlauf[z.verlauf.length - 1];
-  const mitVerlauf =
-    !letzter || letzter.prozent !== z.prozent
-      ? { ...z, verlauf: [...z.verlauf, { datum: new Date().toISOString(), prozent: z.prozent }] }
-      : z;
-  return ziele.some((x) => x.id === z.id) ? ziele.map((x) => (x.id === z.id ? mitVerlauf : x)) : [...ziele, mitVerlauf];
+  const { verlauf: _alt, ...sauber } = z as Ziel & { verlauf?: unknown };
+  return ziele.some((x) => x.id === z.id) ? ziele.map((x) => (x.id === z.id ? sauber : x)) : [...ziele, sauber];
 }
+
+export const aktuelle = (ziele: Ziel[]) => ziele.filter((z) => !z.erreicht);
+export const erreichte = (ziele: Ziel[]) => ziele.filter((z) => z.erreicht);
