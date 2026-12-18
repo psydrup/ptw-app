@@ -7,7 +7,7 @@ import type { ModusId } from '@/content';
 /** Symbol für „Teilen“ oben rechts (Teilen per QR-Code). */
 export const modusSymbol: Record<ModusId, { aktiv: string; inaktiv: string }> = {
   selbstexploration: { aktiv: 'compass', inaktiv: 'compass-outline' },
-  regulation: { aktiv: 'water', inaktiv: 'water-outline' },
+  regulation: { aktiv: 'pulse', inaktiv: 'pulse-outline' },
   therapiefokus: { aktiv: 'flag', inaktiv: 'flag-outline' },
 };
 
