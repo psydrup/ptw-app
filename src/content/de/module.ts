@@ -63,7 +63,8 @@ export const module: Modul[] = [
     titel: 'Notfallkoffer befüllen',
     kurz: 'In ruhigen Zeiten packen, was dir in schweren Momenten hilft.',
     grafik: 'modul-notfall',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/notfallkoffer-befuellen',
   },
   // Regulation
   {
@@ -131,7 +132,8 @@ export const module: Modul[] = [
     titel: 'Mein Notfallkoffer',
     kurz: 'Was dir in schweren Momenten hilft, und wichtige Nummern.',
     grafik: 'modul-notfall',
-    status: 'bald',
+    status: 'verfuegbar',
+    pfad: '/notfallkoffer',
   },
   // Therapiefokus
   {

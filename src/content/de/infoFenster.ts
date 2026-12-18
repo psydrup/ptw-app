@@ -26,6 +26,10 @@ export const infoFenster: InfoFensterInhalt = {
       text: 'Hier sammelst du, was dich aus dem Gleichgewicht bringt, und wie stark. So siehst du, wo du in der Therapie ansetzen möchtest.',
     },
 
+    '/notfallkoffer-befuellen': {
+      text: 'Pack in einer ruhigen Zeit, was dir in schweren Momenten hilft. Unter „Regulation“ öffnest du den Koffer, wenn du ihn brauchst.',
+    },
+
     /* ---------- Regulation ---------- */
     '/meditation': {
       text: 'Die Übungen zum Anhören helfen dir, dein Nervensystem zu beruhigen und bei dir anzukommen. Die Marken Insel und Welle zeigen, welche besonders gut zu deinem Stil passt.',

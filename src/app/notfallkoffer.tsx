@@ -1,0 +1,104 @@
+import { useRouter } from 'expo-router';
+import { Linking, StyleSheet, View } from 'react-native';
+
+import { notfallkoffer as inhalt } from '@/content';
+import { abstand, farben } from '@/design';
+import { leererKoffer, telLink, type Kontakt, type Notfallkoffer } from '@/logik/notfallkoffer';
+import { SCHLUESSEL, useGespeichert } from '@/storage';
+import { Button, Card, Screen, Text } from '@/ui';
+
+/** Der gepackte Notfallkoffer als ruhige Ansicht mit großen Texten und Anrufen-Knöpfen. */
+export default function NotfallkofferAnsicht() {
+  const router = useRouter();
+  const { wert: gespeichert, geladen } = useGespeichert<Notfallkoffer>(SCHLUESSEL.notfallkoffer, leererKoffer);
+  if (!geladen) return <Screen>{null}</Screen>;
+  const k: Notfallkoffer = { ...leererKoffer, ...gespeichert };
+  const f = inhalt.faecher;
+  const menschen = k.menschen.filter((m) => m.name.trim());
+  const nummern = k.nummern.filter((m) => m.name.trim() || m.telefon.trim());
+  const leer =
+    !k.warnzeichen && !k.satz && !k.skillsEigene && k.skills.length + k.ressourcen.length + k.gegengifte.length + menschen.length === 0;
+
+  return (
+    <Screen>
+      <Text art="untertitel">{inhalt.ansichtEinleitung}</Text>
+      {leer ? (
+        <Card gedaempft>
+          <Text>{inhalt.leer}</Text>
+        </Card>
+      ) : null}
+
+      {k.satz ? (
+        <Card>
+          <Text art="klein" leise>
+            {f.satz.titel}
+          </Text>
+          <Text art="titel">{k.satz}</Text>
+        </Card>
+      ) : null}
+      <Abschnitt titel={f.gegengifte.titel} eintraege={k.gegengifte} gross />
+      <Abschnitt titel={f.skills.titel} eintraege={[...k.skills, ...zeilen(k.skillsEigene)]} />
+      <Abschnitt titel={f.ressourcen.titel} eintraege={k.ressourcen} />
+      {menschen.length > 0 ? (
+        <Card>
+          <Text art="untertitel">{f.menschen.titel}</Text>
+          {menschen.map((m) => (
+            <Anruf key={m.id} name={m.name} telefon={m.telefon} />
+          ))}
+        </Card>
+      ) : null}
+      <Abschnitt titel={f.warnzeichen.titel} eintraege={zeilen(k.warnzeichen)} />
+
+      <Card>
+        <Text art="untertitel">{inhalt.festeTitel}</Text>
+        {inhalt.feste.map((n) => (
+          <Anruf key={n.telefon} name={n.name} telefon={n.telefon} info={n.info} />
+        ))}
+        {nummern.map((n: Kontakt) => (
+          <Anruf key={n.id} name={n.name} telefon={n.telefon} />
+        ))}
+      </Card>
+
+      <Button art="neben" titel={inhalt.zumBefuellen} onPress={() => router.push('/notfallkoffer-befuellen')} />
+    </Screen>
+  );
+}
+
+const zeilen = (text: string) =>
+  text
+    .split('\n')
+    .map((z) => z.trim())
+    .filter(Boolean);
+
+function Abschnitt({ titel, eintraege, gross }: { titel: string; eintraege: string[]; gross?: boolean }) {
+  if (eintraege.length === 0) return null;
+  return (
+    <Card>
+      <Text art="untertitel">{titel}</Text>
+      {eintraege.map((e) => (
+        <Text key={e} art={gross ? 'untertitel' : 'text'} farbe={gross ? farben.akzent : undefined}>
+          {gross ? e : `· ${e}`}
+        </Text>
+      ))}
+    </Card>
+  );
+}
+
+function Anruf({ name, telefon, info }: { name: string; telefon: string; info?: string }) {
+  return (
+    <View style={styles.anruf}>
+      <View style={styles.name}>
+        <Text art="textFett">{name}</Text>
+        <Text art="klein" leise>
+          {[telefon, info].filter(Boolean).join(' · ')}
+        </Text>
+      </View>
+      {telefon.trim() ? <Button titel={inhalt.anrufen} onPress={() => Linking.openURL(telLink(telefon))} /> : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  anruf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m, paddingVertical: abstand.xs },
+  name: { flex: 1, gap: 2 },
+});

@@ -18,7 +18,10 @@ export const toleranzfenster: ToleranzfensterInhalt = {
     hoch: {
       titel: 'Hochspannung',
       text: 'Dein Körper ist im Alarm. Jetzt helfen keine Gedanken, sondern zuerst eine Notbremse, die dich spürbar herunterbringt. Danach kannst du dich deinem Gefühl zuwenden.',
-      links: [{ text: 'Hilfe in Krisen', pfad: '/hilfe' }],
+      links: [
+        { text: 'Mein Notfallkoffer', pfad: '/notfallkoffer' },
+        { text: 'Hilfe in Krisen', pfad: '/hilfe' },
+      ],
       reihenfolge: ['nb', 'sr', 'kr'],
     },
     mittel: {
@@ -36,7 +39,10 @@ export const toleranzfenster: ToleranzfensterInhalt = {
     ab: {
       titel: 'Abgeschaltet',
       text: 'Alles fühlt sich leer, taub oder weit weg an. Jetzt hilft eher Aktivierung als Ruhe: zuerst eine Notbremse, die dich zurück in den Körper holt. Danach kannst du nachspüren, was da ist.',
-      links: [{ text: 'Hilfe in Krisen', pfad: '/hilfe' }],
+      links: [
+        { text: 'Mein Notfallkoffer', pfad: '/notfallkoffer' },
+        { text: 'Hilfe in Krisen', pfad: '/hilfe' },
+      ],
       reihenfolge: ['nb', 'sr', 'kr'],
     },
   },

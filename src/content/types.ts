@@ -537,3 +537,27 @@ export type InfoFensterInhalt = {
   /** Schlüssel = Pfad der Seite, z. B. "/gegengift" oder "/uebungen/u9". */
   seiten: Record<string, SeitenInfo>;
 };
+
+/* ---------- Notfallkoffer ---------- */
+
+export type NotfallkofferInhalt = {
+  titel: string;
+  befuellenTitel: string;
+  befuellenEinleitung: string[];
+  ansichtEinleitung: string;
+  leer: string;
+  zumBefuellen: string;
+  faecher: {
+    warnzeichen: { titel: string; hinweis: string; beispiel: string };
+    skills: { titel: string; hinweis: string; leer: string; eigene: string };
+    ressourcen: { titel: string; hinweis: string; leer: string };
+    menschen: { titel: string; hinweis: string; aus: string; name: string; telefon: string; neu: string };
+    gegengifte: { titel: string; hinweis: string; leer: string };
+    satz: { titel: string; hinweis: string; beispiel: string };
+    nummern: { titel: string; hinweis: string; name: string; telefon: string; neu: string };
+  };
+  feste: { name: string; telefon: string; info?: string }[];
+  festeTitel: string;
+  anrufen: string;
+  entfernen: string;
+};
