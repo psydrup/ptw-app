@@ -5,7 +5,7 @@ export const dankbarkeit: DankbarkeitInhalt = {
   titel: 'Dankbarkeitstagebuch',
   einleitung:
     'Unser Gehirn achtet von selbst vor allem auf das, was schwierig ist. Wer regelmäßig festhält, wofür er dankbar ist, lenkt den Blick sanft auch auf das, was gut tut. Schreib dazu drei Dinge auf, gern ganz kleine.',
-  neu: 'Heute dankbar für …',
+  neu: 'Heute bin ich dankbar für …',
   felder: [
     { titel: '1.', hinweis: '', beispiel: 'Zum Beispiel: der erste Kaffee in Ruhe' },
     { titel: '2.', hinweis: '', beispiel: 'Zum Beispiel: eine Nachricht von einer Freundin' },

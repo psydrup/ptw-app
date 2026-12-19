@@ -75,6 +75,7 @@ export default function NotfallkofferAnsicht() {
         {nummern.map((n: Kontakt) => (
           <Anruf key={n.id} name={n.name} telefon={n.telefon} />
         ))}
+        <Button art="neben" titel={inhalt.alleHilfe} onPress={() => router.push('/hilfe')} />
       </Card>
 
       <Button art="neben" titel={inhalt.zumBefuellen} onPress={() => router.push('/notfallkoffer-befuellen')} />

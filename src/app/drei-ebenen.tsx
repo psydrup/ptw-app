@@ -53,7 +53,7 @@ export default function DreiEbenenSeite() {
           {inhalt.ebene3Hinweis}
         </Text>
         <Chips
-          optionen={gebrauchsanweisung.grundbeduerfnisse.map((x) => ({ id: x.id, name: `${x.name}: ${x.beschreibung}` }))}
+          optionen={gebrauchsanweisung.grundbeduerfnisse.map((x) => ({ id: x.id, name: x.name }))}
           gewaehlt={beduerfnis ? [beduerfnis] : []}
           onUmschalten={(x) => setBeduerfnis(beduerfnis === x ? null : x)}
         />

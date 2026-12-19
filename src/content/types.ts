@@ -46,6 +46,15 @@ export type GrafikId =
   | 'modul-gegengift'
   | 'modul-reparatur'
   | 'modul-vom-anderen'
+  | 'modul-koerper'
+  | 'modul-dankbarkeit'
+  | 'modul-stift'
+  | 'modul-flagge'
+  | 'modul-erinnerung'
+  | 'modul-herz'
+  | 'modul-koffer'
+  | 'modul-skills'
+  | 'modul-sprechblasen'
   | 'stil-anker'
   | 'stil-insel'
   | 'stil-welle'
@@ -512,9 +521,14 @@ export type SatzbaukastenInhalt = {
     gefuehl: string;
     /** Wenn „Was ist passiert?“ leer bleibt. */
     gefuehlOhneSituation: string;
+    /** Hängt an das Gefühl an. */
+    weil: string;
+    /** Bedürfnis ohne Gefühl, nach „Was ist passiert?“. */
     beduerfnis: string;
-    /** Eigenes Bedürfnis statt eines der Grundbedürfnisse. */
-    beduerfnisEigen: string;
+    /** Bedürfnis ohne Gefühl und ohne Situation. */
+    beduerfnisOhneSituation: string;
+    /** Verbindet Grundbedürfnis und eigenes Bedürfnis. */
+    und: string;
     bitte: string;
   };
   eigenesGefuehl: Feldtext;
@@ -576,6 +590,7 @@ export type NotfallkofferInhalt = {
   ansichtEinleitung: string;
   leer: string;
   zumBefuellen: string;
+  alleHilfe: string;
   fruehwarn: {
     titel: string;
     hinweis: string;

@@ -6,9 +6,8 @@ import { infoFenster, texte } from '@/content';
 import { abstand, farben } from '@/design';
 
 import { useInfoFenster } from './InfoFenster';
-import { Text } from './Text';
 
-/** Rechts in der Kopfzeile: Info (wenn vorhanden), Notfallkoffer und Hilfe (beide immer erreichbar). */
+/** Rechts in der Kopfzeile: Info (wenn vorhanden), Notfallkoffer (immer erreichbar, enthält alle Hilfsangebote). */
 export function KopfKnoepfe() {
   const info = useInfoFenster();
   return (
@@ -23,13 +22,6 @@ export function KopfKnoepfe() {
           <Ionicons name="briefcase-outline" size={19} color={farben.akzent} />
         </Pressable>
       </Link>
-      <Link href="/hilfe" asChild>
-        <Pressable accessibilityRole="link" style={styles.hilfe}>
-          <Text art="textFett" farbe={farben.hilfe}>
-            {texte.hilfeKnopfKurz}
-          </Text>
-        </Pressable>
-      </Link>
     </View>
   );
 }
@@ -37,13 +29,13 @@ export function KopfKnoepfe() {
 const styles = StyleSheet.create({
   reihe: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   knopf: { paddingHorizontal: abstand.s },
-  kreis: { width: 38, height: 38, borderRadius: 19, backgroundColor: farben.flaeche, alignItems: 'center', justifyContent: 'center' },
-  hilfe: {
+  kreis: {
+    width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: farben.hilfeSanft,
-    paddingHorizontal: abstand.m,
-    justifyContent: 'center',
     marginRight: abstand.s,
+    backgroundColor: farben.flaeche,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

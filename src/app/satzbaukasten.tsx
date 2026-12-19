@@ -28,16 +28,13 @@ export default function SatzbaukastenSeite() {
   const b = gebrauchsanweisung.grundbeduerfnisse.find((x) => x.id === beduerfnis);
   const g = [...gefuehle, eigenesGefuehl.trim()].filter(Boolean).join(', ');
   const s = inhalt.satz;
-  const satz = [
-    situation.trim() && s.situation.replace('{text}', situation.trim()) + (g ? s.gefuehl.replace('{gefuehle}', g) : ''),
-    !situation.trim() && g && s.gefuehlOhneSituation.replace('{gefuehle}', g),
-    b && s.beduerfnis.replace('{beduerfnis}', b.name).replace('{beschreibung}', b.beschreibung),
-    eigenesBeduerfnis.trim() && s.beduerfnisEigen.replace('{text}', eigenesBeduerfnis.trim()),
-    bitte.trim() && s.bitte.replace('{text}', bitte.trim()),
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .trim();
+  const n = [b?.name, eigenesBeduerfnis.trim()].filter(Boolean).join(s.und);
+  const sit = situation.trim() ? s.situation.replace('{text}', situation.trim()) : '';
+  let erster = '';
+  if (g) erster = (sit ? sit + s.gefuehl : s.gefuehlOhneSituation).replace('{gefuehle}', g) + (n ? s.weil.replace('{beduerfnis}', n) : '');
+  else if (n) erster = (sit ? sit + s.beduerfnis : s.beduerfnisOhneSituation).replace('{beduerfnis}', n);
+  else erster = sit.trim().replace(/,$/, '');
+  const satz = [erster && `${erster}.`, bitte.trim() && s.bitte.replace('{text}', bitte.trim())].filter(Boolean).join(' ');
 
   if (gross) {
     return (
@@ -71,7 +68,7 @@ export default function SatzbaukastenSeite() {
       <Card>
         <Text art="textFett">{inhalt.beduerfnisTitel}</Text>
         <Chips
-          optionen={gebrauchsanweisung.grundbeduerfnisse.map((x) => ({ id: x.id, name: `${x.name}: ${x.beschreibung}` }))}
+          optionen={gebrauchsanweisung.grundbeduerfnisse.map((x) => ({ id: x.id, name: x.name }))}
           gewaehlt={beduerfnis ? [beduerfnis] : []}
           onUmschalten={(x) => setBeduerfnis(beduerfnis === x ? null : x)}
         />

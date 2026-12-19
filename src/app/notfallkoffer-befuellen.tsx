@@ -10,7 +10,7 @@ import { SCHLUESSEL, useGespeichert } from '@/storage';
 import { Card, Chips, Screen, Text, TextFeld } from '@/ui';
 
 /** Bereiche der Ressourcen, in denen Menschen stehen. */
-const MENSCHEN_BEREICHE = ['partnerschaft', 'freundschaften', 'familie', 'beruf', 'kinder'];
+const MENSCHEN_BEREICHE = ['familie', 'freundschaften'];
 
 /** Notfallkoffer in ruhigen Zeiten packen; alles wird sofort gespeichert. */
 export default function NotfallkofferBefuellen() {

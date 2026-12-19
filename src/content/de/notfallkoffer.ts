@@ -11,6 +11,7 @@ export const notfallkoffer: NotfallkofferInhalt = {
   ansichtEinleitung: 'Atme einmal langsam aus. Du hast vorgesorgt. Hier ist, was dir hilft.',
   leer: 'Dein Notfallkoffer ist noch leer. Pack ihn in einer ruhigen Zeit, dann ist er da, wenn du ihn brauchst.',
   zumBefuellen: 'Notfallkoffer befüllen',
+  alleHilfe: 'Alle Hilfsangebote ansehen',
   fruehwarn: {
     titel: 'Mein Frühwarnzeichenplan',
     hinweis:
