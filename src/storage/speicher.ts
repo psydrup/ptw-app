@@ -10,6 +10,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { entschluesseln, verschluesseln } from './tresor';
+import { verlaufMerken } from './verlauf';
 
 const PRAEFIX = 'fd:';
 export const SPEICHER_VERSION = 1;
@@ -28,6 +29,12 @@ export async function lesen<T>(schluessel: string): Promise<T | null> {
 }
 
 export async function schreiben<T>(schluessel: string, daten: T): Promise<void> {
+  await schreibenRoh(schluessel, daten);
+  // Merkt nur den Tag und den Bereich für „Meine Woche“, nie den Inhalt.
+  await verlaufMerken(schluessel).catch(() => undefined);
+}
+
+export async function schreibenRoh<T>(schluessel: string, daten: T): Promise<void> {
   const umschlag: Umschlag<T> = {
     v: SPEICHER_VERSION,
     daten,

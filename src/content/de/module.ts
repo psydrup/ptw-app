@@ -230,6 +230,16 @@ export const module: Modul[] = [
     pfad: '/ziele',
   },
   {
+    id: 'woche',
+    modus: 'therapiefokus',
+    zielgruppen: ['patienten'],
+    titel: 'Meine Woche',
+    kurz: 'Was du an welchem Tag gemacht hast, als Symbole.',
+    grafik: 'modul-woche',
+    status: 'verfuegbar',
+    pfad: '/woche',
+  },
+  {
     id: 'erinnerungen',
     modus: 'therapiefokus',
     zielgruppen: ['patienten'],

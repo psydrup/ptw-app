@@ -119,17 +119,32 @@ export default function ZieleSeite() {
 
       {aktuelle(liste).length === 0 ? <Text leise>{inhalt.leer}</Text> : null}
       {aktuelle(liste).map((z) => (
-        <Pressable key={z.id} accessibilityRole="button" onPress={() => (setLoeschenGefragt(false), setBearbeitet(z))}>
-          <Card>
-            <Text art="untertitel">{z.titel}</Text>
-            {z.zieldatum ? (
-              <Text art="klein" leise>
-                {inhalt.bis} {z.zieldatum}
-              </Text>
-            ) : null}
-            <Balken beschriftung={z.woran || inhalt.felder.prozent} prozent={z.prozent} />
-          </Card>
-        </Pressable>
+        <View key={z.id} style={styles.ziel}>
+          <Pressable accessibilityRole="button" onPress={() => (setLoeschenGefragt(false), setBearbeitet(z))}>
+            <Card>
+              <Text art="untertitel">{z.titel}</Text>
+              {z.zieldatum ? (
+                <Text art="klein" leise>
+                  {inhalt.bis} {z.zieldatum}
+                </Text>
+              ) : null}
+              <Balken beschriftung={z.woran || inhalt.felder.prozent} prozent={z.prozent} />
+            </Card>
+          </Pressable>
+          {z.prozent >= inhalt.fastErreichtAb ? (
+            <Card gedaempft>
+              <Text>{inhalt.fastErreicht.replace('{prozent}', String(z.prozent))}</Text>
+              <Button
+                titel={inhalt.fastErreichtJa}
+                onPress={() =>
+                  setzen(zielSpeichern(liste, { ...z, erreicht: true, prozent: 100 })).then(
+                    () => (setLoeschenGefragt(false), setBearbeitet(neuesZiel())),
+                  )
+                }
+              />
+            </Card>
+          ) : null}
+        </View>
       ))}
       {aktuelle(liste).length < MAX_ZIELE ? (
         <Button titel={inhalt.neu} onPress={() => (setLoeschenGefragt(false), setBearbeitet(neuesZiel()))} />
@@ -158,4 +173,5 @@ export default function ZieleSeite() {
 const styles = StyleSheet.create({
   knoepfe: { flexDirection: 'row', gap: abstand.m, justifyContent: 'space-between' },
   bereich: { gap: 2 },
+  ziel: { gap: abstand.s },
 });

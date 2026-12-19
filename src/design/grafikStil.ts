@@ -40,6 +40,7 @@ export const grafikStil: Record<GrafikId, { symbol: string; ton: Ton }> = {
   'modul-koffer': { symbol: 'briefcase-outline', ton: 'salbei' },
   'modul-skills': { symbol: 'construct-outline', ton: 'sand' },
   'modul-sprechblasen': { symbol: 'chatbubbles-outline', ton: 'sand' },
+  'modul-woche': { symbol: 'calendar-outline', ton: 'himmel' },
   'stil-anker': { symbol: 'boat-outline', ton: 'himmel' },
   'stil-insel': { symbol: 'sunny-outline', ton: 'sand' },
   'stil-welle': { symbol: 'water-outline', ton: 'salbei' },

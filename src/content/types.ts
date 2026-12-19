@@ -55,6 +55,7 @@ export type GrafikId =
   | 'modul-koffer'
   | 'modul-skills'
   | 'modul-sprechblasen'
+  | 'modul-woche'
   | 'stil-anker'
   | 'stil-insel'
   | 'stil-welle'
@@ -680,6 +681,10 @@ export type SprachenTestInhalt = {
 export type ZieleInhalt = {
   titel: string;
   einleitung: string;
+  /** Ab dieser Prozentzahl wird gefragt, ob ein neues Ziel dran ist. */
+  fastErreichtAb: number;
+  fastErreicht: string;
+  fastErreichtJa: string;
   triggerTitel: string;
   triggerHinweis: string;
   triggerLeer: string;
@@ -810,4 +815,19 @@ export type DankbarkeitInhalt = {
   benachrichtigungText: string;
   listeTitel: string;
   leer: string;
+};
+
+/** „Meine Woche“: welche Bereiche an welchem Tag genutzt wurden (ohne Inhalte). */
+export type WocheInhalt = {
+  titel: string;
+  einleitung: string;
+  dieseWoche: string;
+  vorherige: string;
+  naechste: string;
+  wochentage: string[];
+  leerTag: string;
+  leerWoche: string;
+  oeffnen: string;
+  /** Speicher-Schlüssel bzw. „uebung“ → Anzeige. */
+  arten: Record<string, { titel: string; grafik: GrafikId; pfad: string }>;
 };

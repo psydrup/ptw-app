@@ -30,3 +30,4 @@ export { dreiEbenen } from './dreiEbenen';
 export { dankbarkeit } from './dankbarkeit';
 export { erinnerungen } from './erinnerungen';
 export { koerperkarte } from './koerperkarte';
+export { woche } from './woche';

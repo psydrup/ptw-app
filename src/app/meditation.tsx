@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { meditationen as inhalt, type Meditation, type UebungsBereich } from '@/content';
 import { abstand } from '@/design';
 import { mmss } from '@/logik/useCountdown';
+import { verlaufMerken } from '@/storage';
 import { Balken, Button, Card, Screen, StilMarke, Text } from '@/ui';
 
 const BEREICHE: UebungsBereich[] = ['wahrnehmen', 'selbstregulation', 'koregulation'];
@@ -77,7 +78,7 @@ function Player({ meditation }: { meditation: Meditation }) {
         <Button art="neben" titel={inhalt.zurueck15} onPress={() => player.seekTo(Math.max(0, status.currentTime - 15))} />
         <Button
           titel={status.playing ? inhalt.pause : inhalt.abspielen}
-          onPress={() => (status.playing ? player.pause() : player.play())}
+          onPress={() => (status.playing ? player.pause() : (player.play(), verlaufMerken('uebung')))}
         />
       </View>
     </Card>

@@ -15,4 +15,5 @@ export const SCHLUESSEL = {
   koerperkarte: 'koerperkarte',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',
+  verlauf: 'verlauf',
 } as const;

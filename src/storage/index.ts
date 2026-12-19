@@ -6,3 +6,4 @@ export * from './datei';
 export * from './pin';
 export * from './aufnahmen';
 export * from './biometrie';
+export * from './verlauf';
