@@ -6,7 +6,7 @@ import { gebrauchsanweisung as allgemein, listen, texte, type ListeId, type List
 import { abstand, farben } from '@/design';
 import { eintragEntfernen, eintragSetzen, listenSchluessel, neuerEintrag, type ListenEintrag } from '@/logik/liste';
 import { useGespeichert } from '@/storage';
-import { Button, Card, Regler, Screen, Text, TextFeld } from '@/ui';
+import { Button, Card, Chips, Regler, Screen, Text, TextFeld } from '@/ui';
 
 /** Einen Eintrag einer Liste anlegen oder bearbeiten. */
 export default function EintragSeite() {
@@ -56,8 +56,7 @@ function Formular({ inhalt, start, istNeu, speichern, entfernen, abbrechen }: Fo
   const [eintrag, setEintrag] = useState(start);
   const [loeschenGefragt, setLoeschenGefragt] = useState(false);
   const namensFeld = inhalt.felder[0].id;
-  const setzeWert = (feld: string, text: string) =>
-    setEintrag((e) => ({ ...e, werte: { ...e.werte, [feld]: text } }));
+  const setzeWert = (feld: string, text: string) => setEintrag((e) => ({ ...e, werte: { ...e.werte, [feld]: text } }));
 
   return (
     <Screen>
@@ -87,13 +86,22 @@ function Formular({ inhalt, start, istNeu, speichern, entfernen, abbrechen }: Fo
             ) : null}
             {f.regler ? (
               <ReglerFeld feld={f} wert={eintrag.werte[f.id]} onAendern={(w) => setzeWert(f.id, w)} />
+            ) : f.auswahl ? (
+              <>
+                <Text art="textFett">{f.titel}</Text>
+                {f.hinweis ? (
+                  <Text art="klein" leise>
+                    {f.hinweis}
+                  </Text>
+                ) : null}
+                <Chips
+                  optionen={f.auswahl}
+                  gewaehlt={eintrag.werte[f.id] ? [eintrag.werte[f.id]] : []}
+                  onUmschalten={(x) => setzeWert(f.id, eintrag.werte[f.id] === x ? '' : x)}
+                />
+              </>
             ) : (
-              <TextFeld
-                {...f}
-                mehrzeilig={i > 0}
-                wert={eintrag.werte[f.id] ?? ''}
-                onAendern={(text) => setzeWert(f.id, text)}
-              />
+              <TextFeld {...f} mehrzeilig={i > 0} wert={eintrag.werte[f.id] ?? ''} onAendern={(text) => setzeWert(f.id, text)} />
             )}
           </View>
         ))}

@@ -20,3 +20,5 @@ export { Regler } from './Regler';
 export { BereichsListe } from './BereichsListe';
 export { AufnahmenListe, GegengiftAufnahme, SchleifenPlayer } from './Aufnahme';
 export { BereichsKopf } from './BereichsKopf';
+export { AnteileLandkarte } from './AnteileLandkarte';
+export { Koerperfigur } from './Koerperfigur';

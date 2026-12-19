@@ -21,6 +21,9 @@ import {
   sprachenDerLiebe,
   ziele,
   woche,
+  selfCheck,
+  pendeln,
+  emdr,
   sitzung,
   erinnerungen,
   koerperkarte,
@@ -125,6 +128,9 @@ function Inhalt() {
       <Stack.Screen name="erinnerungen" options={{ title: erinnerungen.titel }} />
       <Stack.Screen name="ziele" options={{ title: ziele.titel }} />
       <Stack.Screen name="woche" options={{ title: woche.titel }} />
+      <Stack.Screen name="self-check" options={{ title: selfCheck.titel }} />
+      <Stack.Screen name="pendeln" options={{ title: pendeln.titel }} />
+      <Stack.Screen name="emdr" options={{ title: emdr.titel }} />
       <Stack.Screen name="koregulation" options={{ title: koregulation.titel }} />
       <Stack.Screen name="notfallkoffer" options={{ title: notfallkoffer.titel }} />
       <Stack.Screen name="notfallkoffer-befuellen" options={{ title: notfallkoffer.befuellenTitel }} />

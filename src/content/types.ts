@@ -56,6 +56,9 @@ export type GrafikId =
   | 'modul-skills'
   | 'modul-sprechblasen'
   | 'modul-woche'
+  | 'modul-self'
+  | 'modul-pendeln'
+  | 'modul-emdr'
   | 'stil-anker'
   | 'stil-insel'
   | 'stil-welle'
@@ -238,6 +241,8 @@ export type ListenFeld = Feldtext & {
   abschnitt?: string;
   /** Statt Text ein Regler mit ganzen Zahlen, z. B. -10 bis 10. */
   regler?: { min: number; max: number; start: number; links: string; mitte?: string; rechts: string };
+  /** Statt Text eine Auswahl aus festen Möglichkeiten (gespeichert wird die id). */
+  auswahl?: { id: string; name: string; beschreibung?: string }[];
 };
 
 /**
@@ -261,6 +266,8 @@ export type ListenInhalt = {
   schaubilder?: Schaubilder;
   /** Neue Einträge oben statt unten (z. B. Konfliktanalysen). */
   neuesteZuerst?: boolean;
+  /** Landkarte über der Liste: Einträge als Kreise um „Ich“, gruppiert nach einem Auswahl-Feld, Abstand nach einem Regler-Feld. */
+  landkarte?: { titel: string; erklaerung: string; ich: string; artFeld: string; naeheFeld: string; offen: string };
 };
 
 export type Schaubilder = {
@@ -830,4 +837,57 @@ export type WocheInhalt = {
   oeffnen: string;
   /** Speicher-Schlüssel bzw. „uebung“ → Anzeige. */
   arten: Record<string, { titel: string; grafik: GrafikId; pfad: string }>;
+};
+
+/** Self-Check: die 8 Cs nach IFS, ohne Speichern. */
+export type SelfCheckInhalt = {
+  titel: string;
+  einleitung: string;
+  frage: string;
+  qualitaeten: { id: string; name: string; beschreibung: string }[];
+  ausklang: string;
+};
+
+/** Pendeln (Somatic Experiencing): zwischen Anspannung und angenehmer Stelle wechseln. */
+export type PendelnInhalt = {
+  titel: string;
+  einleitung: string;
+  schritt1: string;
+  schritt2: string;
+  gewaehltAnspannung: string;
+  gewaehltAngenehm: string;
+  dauerTitel: string;
+  dauerHinweis: string;
+  sekunden: string;
+  starten: string;
+  neuWaehlen: string;
+  zurAnspannung: string;
+  zurAnspannungText: string;
+  zumAngenehmen: string;
+  zumAngenehmenText: string;
+  stopp: string;
+  ende: string;
+  endeText: string;
+  nochmal: string;
+};
+
+export type EmdrRichtung = 'waagerecht' | 'senkrecht' | 'diagonal-ab' | 'diagonal-auf';
+
+/** Bilaterale Stimulation (EMDR) mit Punkt und/oder Ton. */
+export type EmdrInhalt = {
+  titel: string;
+  hinweis: string;
+  einleitung: string;
+  punkt: string;
+  ton: string;
+  tonHinweis: string;
+  tempo: string;
+  langsam: string;
+  schnell: string;
+  richtungTitel: string;
+  richtungen: { id: EmdrRichtung; name: string }[];
+  starten: string;
+  stopp: string;
+  ende: string;
+  nochmal: string;
 };

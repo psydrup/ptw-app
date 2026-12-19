@@ -3,4 +3,5 @@
  */
 export * from './de';
 export { grafiken } from './grafiken';
+export { klaenge } from './klaenge';
 export type * from './types';

@@ -31,3 +31,6 @@ export { dankbarkeit } from './dankbarkeit';
 export { erinnerungen } from './erinnerungen';
 export { koerperkarte } from './koerperkarte';
 export { woche } from './woche';
+export { selfCheck } from './selfCheck';
+export { pendeln } from './pendeln';
+export { emdr } from './emdr';
