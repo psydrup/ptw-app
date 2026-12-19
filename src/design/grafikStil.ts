@@ -13,7 +13,7 @@ export const grafikStil: Record<GrafikId, { symbol: string; ton: Ton }> = {
   'modul-dreieck': { symbol: 'triangle-outline', ton: 'sand' },
   'modul-trigger': { symbol: 'flash-outline', ton: 'rose' },
   'modul-gebrauchsanweisung': { symbol: 'key-outline', ton: 'sand' },
-  'modul-notfall': { symbol: 'leaf-outline', ton: 'salbei' },
+  'modul-notfall': { symbol: 'medkit-outline', ton: 'rose' },
   'modul-uebungen': { symbol: 'people-outline', ton: 'himmel' },
   'modul-analyse': { symbol: 'sync-outline', ton: 'lavendel' },
   'modul-rituale': { symbol: 'calendar-outline', ton: 'salbei' },

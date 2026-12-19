@@ -15,7 +15,7 @@ export const grafiken: Record<GrafikId, { beschreibung: string; bild: ImageSourc
   'modul-dreieck': { beschreibung: 'Dreieck auf der Spitze', bild: null },
   'modul-trigger': { beschreibung: 'Blitz', bild: null },
   'modul-gebrauchsanweisung': { beschreibung: 'Notizbuch', bild: null },
-  'modul-notfall': { beschreibung: 'Atem / Pause', bild: null },
+  'modul-notfall': { beschreibung: 'Notfallkoffer', bild: null },
   'modul-uebungen': { beschreibung: 'Zwei Hände', bild: null },
   'modul-analyse': { beschreibung: 'Kreislauf aus zwei Pfeilen', bild: null },
   'modul-rituale': { beschreibung: 'Kalender mit Herz', bild: null },

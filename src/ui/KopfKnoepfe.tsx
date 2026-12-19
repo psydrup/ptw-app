@@ -19,7 +19,7 @@ export function KopfKnoepfe() {
       )}
       <Link href="/notfallkoffer" asChild>
         <Pressable accessibilityRole="link" accessibilityLabel={texte.notfallkofferKnopf} style={styles.kreis}>
-          <Ionicons name="briefcase-outline" size={19} color={farben.akzent} />
+          <Ionicons name="medkit-outline" size={19} color={farben.akzent} />
         </Pressable>
       </Link>
     </View>

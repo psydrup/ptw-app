@@ -14,9 +14,9 @@ export const modusSymbol: Record<ModusId, { aktiv: string; inaktiv: string }> = 
 /** Tab „Infos“ unten und die Symbole seiner Zeilen. */
 export const infosTabSymbol = { aktiv: 'information-circle', inaktiv: 'information-circle-outline' };
 export const infosSymbol: Record<string, string> = {
-  hilfe: 'medkit-outline',
+  hilfe: 'call-outline',
   profi: 'people-outline',
-  einfuehrung: 'play-circle-outline',
+  einfuehrung: 'map-outline',
   sicherung: 'save-outline',
   pin: 'lock-closed-outline',
   auswahl: 'swap-horizontal-outline',
