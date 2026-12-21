@@ -8,7 +8,12 @@
     "scheme": "ptwapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "de.psychotherapiewaldmann.ptwapp",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "de",
+        "CFBundleLocalizations": ["de"]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -47,7 +52,8 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Die PTW App nimmt auf Wunsch deine Gegengiftsätze mit deiner eigenen Stimme auf. Die Aufnahmen bleiben auf deinem Gerät."
+          "microphonePermission": "Die PTW App nimmt auf Wunsch deine Gegengiftsätze mit deiner eigenen Stimme auf. Die Aufnahmen bleiben auf deinem Gerät.",
+          "enableBackgroundPlayback": false
         }
       ]
     ],

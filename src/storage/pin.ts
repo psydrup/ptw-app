@@ -5,6 +5,7 @@
  * Hinweis: Die Sperre ist ein Sichtschutz, keine Verschlüsselung der Einträge.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { CryptoDigestAlgorithm, digestStringAsync } from 'expo-crypto';
 
 const SCHLUESSEL = 'fdpin';
 
@@ -17,10 +18,8 @@ async function hashen(salz: string, pin: string): Promise<string> {
     const puffer = await subtle.digest('SHA-256', new TextEncoder().encode(text));
     return Array.from(new Uint8Array(puffer), (b) => b.toString(16).padStart(2, '0')).join('');
   }
-  // Ersatz ohne WebCrypto (z. B. ältere native Umgebung): einfacher FNV-1a-Hash.
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
-  return 'fnv' + h.toString(16);
+  // Handy-App: dort gibt es kein WebCrypto, daher derselbe Hash über das Betriebssystem.
+  return digestStringAsync(CryptoDigestAlgorithm.SHA256, text);
 }
 
 export const pinGueltig = (pin: string) => /^\d{4,6}$/.test(pin);

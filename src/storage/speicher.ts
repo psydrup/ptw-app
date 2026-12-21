@@ -9,6 +9,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { alleAufnahmeDateienLoeschen } from './aufnahmeDatei';
 import { entschluesseln, verschluesseln } from './tresor';
 import { verlaufMerken } from './verlauf';
 
@@ -82,6 +83,7 @@ export async function sicherungEinspielen(sicherung: Sicherung): Promise<number>
 export async function allesLoeschen(): Promise<void> {
   const alle = await AsyncStorage.getAllKeys();
   await AsyncStorage.multiRemove(alle.filter((k) => k.startsWith(PRAEFIX)));
+  alleAufnahmeDateienLoeschen();
 }
 
 /** Prüft, ob ein eingelesenes Objekt eine Sicherung dieser App ist. */

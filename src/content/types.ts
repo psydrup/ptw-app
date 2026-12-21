@@ -650,6 +650,7 @@ export type AufnahmeInhalt = {
   loeschenBestaetigen: string;
   keineErlaubnis: string;
   fehler: string;
+  nichtLesbar: string;
   erstNachSpeichern: string;
   /** Pause zwischen den Wiederholungen in Sekunden. */
   pauseSekunden: number;

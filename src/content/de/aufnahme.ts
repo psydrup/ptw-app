@@ -15,6 +15,7 @@ export const aufnahme: AufnahmeInhalt = {
   loeschenBestaetigen: 'Wirklich löschen? Noch einmal tippen',
   keineErlaubnis: 'Die App darf nicht auf das Mikrofon zugreifen. Du kannst das in den Einstellungen deines Handys erlauben.',
   fehler: 'Die Aufnahme hat leider nicht geklappt. Bitte versuch es noch einmal.',
+  nichtLesbar: 'Diese Aufnahme lässt sich nicht öffnen. Bitte sprich den Satz noch einmal auf.',
   erstNachSpeichern: 'Speichere das Kernthema zuerst, dann kannst du den Gegengiftsatz aufsprechen.',
   pauseSekunden: 3,
 };

@@ -30,16 +30,20 @@ function holeSchluessel(): Promise<Uint8Array> {
   return schluessel;
 }
 
-export async function verschluesseln(text: string): Promise<string> {
-  const k = await holeSchluessel();
+export async function bytesVerschluesseln(daten: Uint8Array): Promise<Uint8Array> {
   const nonce = getRandomBytes(24);
-  const daten = xchacha20poly1305(k, nonce).encrypt(utf8ToBytes(text));
-  return KENNUNG + bytesToHex(concatBytes(nonce, daten));
+  return concatBytes(nonce, xchacha20poly1305(await holeSchluessel(), nonce).encrypt(daten));
+}
+
+export async function bytesEntschluesseln(bytes: Uint8Array): Promise<Uint8Array> {
+  return xchacha20poly1305(await holeSchluessel(), bytes.slice(0, 24)).decrypt(bytes.slice(24));
+}
+
+export async function verschluesseln(text: string): Promise<string> {
+  return KENNUNG + bytesToHex(await bytesVerschluesseln(utf8ToBytes(text)));
 }
 
 export async function entschluesseln(roh: string): Promise<string> {
   if (!roh.startsWith(KENNUNG)) return roh; // alter, unverschlüsselter Eintrag
-  const k = await holeSchluessel();
-  const bytes = hexToBytes(roh.slice(KENNUNG.length));
-  return bytesToUtf8(xchacha20poly1305(k, bytes.slice(0, 24)).decrypt(bytes.slice(24)));
+  return bytesToUtf8(await bytesEntschluesseln(hexToBytes(roh.slice(KENNUNG.length))));
 }

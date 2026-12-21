@@ -42,6 +42,11 @@ npm run build:web         # Web-Version nach dist/ inkl. PWA (Manifest, Service 
 `wrangler.jsonc` baut mit `npm run build:web` und liefert `dist` als statische Dateien mit SPA-Fallback aus.
 Node-Version aus `.node-version`, Cache-Regeln aus `public/_headers`. Push auf `main` = veröffentlichen.
 
+## iPhone (TestFlight)
+
+Einstellungen in `app.json` (`ios`) und `eas.json`, Anleitung und Store-Texte in `docs/testflight.md`.
+Die Build-Nummer zählt EAS selbst hoch. Die Webversion ist davon unabhängig.
+
 ## Neue Liste anlegen
 
 Eine Liste wie „Meine inneren Anteile“ besteht nur aus Inhalt: neue Datei nach dem Muster

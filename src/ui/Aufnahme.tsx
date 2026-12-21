@@ -13,7 +13,7 @@ import { StyleSheet, View } from 'react-native';
 import { aufnahme as inhalt } from '@/content';
 import { abstand, farben } from '@/design';
 import { leereGebrauchsanweisung, type Gebrauchsanweisung } from '@/logik/gebrauchsanweisung';
-import { aufnahmeLoeschen, aufnahmeSpeichern, SCHLUESSEL, useGespeichert, type Aufnahmen } from '@/storage';
+import { aufnahmeAbspielbar, aufnahmeLoeschen, aufnahmeSpeichern, SCHLUESSEL, useGespeichert, type Aufnahmen } from '@/storage';
 
 import { Button } from './Button';
 import { Card } from './Card';
@@ -85,7 +85,32 @@ export function GegengiftAufnahme({ id }: { id: string }) {
 
 /** Spielt eine Aufnahme in Dauerschleife mit kurzer Pause zwischen den Wiederholungen, bis man anhält. */
 export function SchleifenPlayer({ uri, titel }: { uri: string; titel?: string }) {
-  const player = useAudioPlayer(uri);
+  const [quelle, setQuelle] = useState<{ uri: string; abspielbar: string } | null>(null);
+  const [fehler, setFehler] = useState(false);
+
+  useEffect(() => {
+    let aktuell = true;
+    aufnahmeAbspielbar(uri).then(
+      (abspielbar) => {
+        if (!aktuell) return;
+        setQuelle({ uri, abspielbar });
+        setFehler(false);
+      },
+      () => aktuell && setFehler(true),
+    );
+    return () => {
+      aktuell = false;
+    };
+  }, [uri]);
+
+  if (fehler) return <Text farbe={farben.hilfe}>{inhalt.nichtLesbar}</Text>;
+  // Erst nach dem Entschlüsseln zeigen; nach einer neuen Aufnahme nie kurz die alte.
+  if (quelle?.uri !== uri) return null;
+  return <Schleife key={uri} quelle={quelle.abspielbar} titel={titel} />;
+}
+
+function Schleife({ quelle, titel }: { quelle: string; titel?: string }) {
+  const player = useAudioPlayer(quelle);
   const status = useAudioPlayerStatus(player);
   const [aktiv, setAktiv] = useState(false);
   const zeitgeber = useRef<ReturnType<typeof setTimeout> | null>(null);
