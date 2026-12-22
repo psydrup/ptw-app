@@ -1,7 +1,7 @@
 {
   "name": "PTW App",
   "short_name": "PTW App",
-  "description": "Begleitung zum Buch „Füreinander da“: vorbereiten, im Alltag üben, im Konflikt wieder zueinanderfinden.",
+  "description": "Digitales Arbeitsheft zur Selbstreflexion.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",

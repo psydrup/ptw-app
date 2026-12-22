@@ -1,4 +1,4 @@
-/** Klangdateien für Übungen (Pendeln, bilaterale Stimulation). */
+/** Klangdateien für Übungen (Pendeln). */
 export const klaenge = {
   glocke: require('../../assets/klaenge/glocke.wav'),
   links: require('../../assets/klaenge/links.wav'),

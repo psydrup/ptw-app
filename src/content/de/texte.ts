@@ -6,7 +6,7 @@ export const texte: AppTexte = {
   gruss: { morgen: 'Guten Morgen', tag: 'Guten Tag', abend: 'Guten Abend' },
   mitnahmeKarte: 'Aus der letzten Sitzung',
   datenHinweis: 'Alles, was du hier einträgst, bleibt auf diesem Gerät. Es gibt kein Konto, keinen Server und kein Tracking.',
-  keinErsatzHinweis: 'Die App ist eine Begleitung. Sie ersetzt keine Beratung, Therapie oder ärztliche Hilfe.',
+  keinErsatzHinweis: 'Die App ist ein Arbeitsheft zur Selbstreflexion. Sie ersetzt keine Beratung, Therapie oder ärztliche Hilfe.',
   hilfeKnopf: 'Hilfe in Krisen',
   hilfeKnopfKurz: 'Hilfe',
   notfallkofferKnopf: 'Mein Notfallkoffer',
@@ -71,7 +71,7 @@ export const texte: AppTexte = {
   hilfeBeratung: 'Wenn es dir zwischen den Sitzungen schlechter geht, sprich es in der nächsten Sitzung an oder melde dich in der Praxis.',
   willkommenTitel: 'Willkommen',
   willkommenText:
-    'Diese App begleitet dich während deiner Psychotherapie in der Praxis Psychotherapie Waldmann. Hier findest du Übungen und Arbeitsblätter für die Zeit zwischen den Sitzungen. Alles, was du einträgst, bleibt auf diesem Gerät.',
+    'Diese App ist dein digitales Arbeitsheft zur Selbstreflexion, zur Verfügung gestellt von der Praxis Psychotherapie Waldmann. Hier findest du Übungen und Arbeitsblätter. Alles, was du einträgst, bleibt auf diesem Gerät.',
   autoGespeichert: 'Alles wird automatisch auf diesem Gerät gespeichert.',
   ueberDieApp: 'Über die App',
 };
