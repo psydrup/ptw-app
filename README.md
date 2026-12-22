@@ -4,7 +4,7 @@ Begleit-App für Patientinnen und Patienten der Psychotherapie Waldmann, aufgeba
 
 ## Grundsätze
 
-- **Kein Medizinprodukt.** Die App begleitet, sie diagnostiziert und behandelt nicht.
+- **Kein Medizinprodukt.** Digitales Arbeitsheft zur Selbstreflexion (Zweckbestimmung in `src/content/de/ueber.ts`). Keine Diagnosen, keine Behandlung, keine automatischen Empfehlungen.
 - **Keine Registrierung, kein Server, kein Tracking.** Alle Einträge bleiben auf dem Gerät.
 - **Wenig Pflegeaufwand.** Keine Backend-Dienste, Inhalte werden mit der App ausgeliefert.
 - **Struktur, Inhalt und Design sind getrennt** (siehe unten).

@@ -59,7 +59,6 @@ export type GrafikId =
   | 'modul-self'
   | 'modul-symptome'
   | 'modul-pendeln'
-  | 'modul-emdr'
   | 'stil-anker'
   | 'stil-insel'
   | 'stil-welle'
@@ -378,14 +377,10 @@ export type Meditation = {
   datei: number | null;
   /** Quellenangabe mit Lizenz bei fremden Aufnahmen. */
   quelle?: string;
-  /** Für wen besonders hilfreich. Leer = für alle. */
-  fuer: FuerStil[];
 };
 
 export type MeditationenInhalt = {
   titel: string;
-  /** Namen der Bindungsanteile für die Marken an den Übungen. */
-  stilName: { insel: string; welle: string };
   einleitung: string;
   folgt: string;
   abspielen: string;
@@ -397,11 +392,6 @@ export type MeditationenInhalt = {
 };
 
 /* ---------- Teilen ---------- */
-
-/* ---------- Übungen ---------- */
-
-/** Für wen eine Übung oder Meditation besonders hilfreich ist. Leer = für alle. */
-export type FuerStil = 'insel' | 'welle';
 
 /* ---------- PIN-Sperre ---------- */
 
@@ -457,8 +447,6 @@ export type SkillListeInhalt = {
   zuruecksetzen: string;
   hilfreichMarke: string;
   nichtHilfreichMarke: string;
-  mehrZeigen: string;
-  wenigerZeigen: string;
   alleSkills: string;
   liste: Skill[];
 };
@@ -468,26 +456,18 @@ export type ToleranzfensterInhalt = {
   fensterTitel: string;
   aufnahmenTitel: string;
   einleitung: string;
-  reglerFrage: string;
-  /** Beschriftung der Skala an den Werten min, 0 und max. */
-  skala: { min: string; null: string; max: string };
-  /** Skala von `min` bis `max`. Bis `ab` abgeschaltet, bis `niedrig` niedrige, bis `mittel` mittlere Spannung, darüber Hochspannung. */
-  grenzen: { min: number; max: number; ab: number; niedrig: number; mittel: number };
   zonen: Record<ToleranzBereich, string>;
+  links: { text: string; pfad: string }[];
   bereiche: Record<
     ToleranzBereich,
     {
       titel: string;
       text: string;
-      links: { text: string; pfad: string }[];
-      /** Reihenfolge der Skill-Arten bei den Vorschlägen, z. B. erst Notbremse, dann Selbstregulation. */
-      reihenfolge: SkillArt[];
     }
   >;
   ressourcenTitel: string;
   hilfreichTitel: string;
   hilfreichLeer: string;
-  vorschlaegeTitel: Record<SkillArt, string>;
   anteilTitel: string;
   anteilHinweis: string;
   gefuehlTitel: string;
@@ -907,26 +887,5 @@ export type PendelnInhalt = {
   stopp: string;
   ende: string;
   endeText: string;
-  nochmal: string;
-};
-
-export type EmdrRichtung = 'waagerecht' | 'senkrecht' | 'diagonal-ab' | 'diagonal-auf';
-
-/** Bilaterale Stimulation (EMDR) mit Punkt und/oder Ton. */
-export type EmdrInhalt = {
-  titel: string;
-  hinweis: string;
-  einleitung: string;
-  punkt: string;
-  ton: string;
-  tonHinweis: string;
-  tempo: string;
-  langsam: string;
-  schnell: string;
-  richtungTitel: string;
-  richtungen: { id: EmdrRichtung; name: string }[];
-  starten: string;
-  stopp: string;
-  ende: string;
   nochmal: string;
 };

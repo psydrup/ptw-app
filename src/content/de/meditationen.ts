@@ -12,7 +12,6 @@ import type { MeditationenInhalt } from '../types';
  *      titel: 'Der sichere Ort',
  *      beschreibung: 'Ein Ort in dir, an dem du zur Ruhe kommst.',
  *      dauer: '12 Min.',
- *      fuer: ['welle'],            // ['insel'], ['welle'] oder beide
  *      datei: require('../../../assets/audio/uwe-sicherer-ort.mp3'),
  *      quelle: 'Gesprochen von Uwe Waldmann',
  *    },
@@ -22,9 +21,8 @@ import type { MeditationenInhalt } from '../types';
  */
 export const meditationen: MeditationenInhalt = {
   titel: 'Übungen und Meditationen',
-  stilName: { insel: 'Insel', welle: 'Welle' },
   einleitung:
-    'Nimm dir ein paar Minuten. Setz oder leg dich bequem hin und lass dich von der Stimme begleiten. Palme und Welle zeigen, ob eine Übung besonders Inseln oder Wellen hilft.',
+    'Nimm dir ein paar Minuten. Setz oder leg dich bequem hin und lass dich von der Stimme begleiten.',
   folgt: 'Aufnahme folgt',
   abspielen: 'Abspielen',
   pause: 'Pause',
@@ -57,7 +55,6 @@ export const meditationen: MeditationenInhalt = {
       titel: 'Drei Minuten Atem',
       beschreibung: 'Eine kurze Atemmeditation mit Klangschale (englisch gesprochen).',
       dauer: '4 Min.',
-      fuer: ['insel', 'welle'],
       datei: require('../../../assets/audio/freemindfulness-3-minute-breathing.mp3'),
       quelle:
         '„3 Minute Breathing Exercise with bells“ von Peter Morgan, Free Mindfulness Project (freemindfulness.org), Lizenz CC BY-NC-SA',

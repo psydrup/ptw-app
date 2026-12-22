@@ -46,7 +46,7 @@ export const gebrauchsanweisung: GebrauchsanweisungInhalt = {
     },
     beduerfnisse: {
       titel: '5. Welches Bedürfnis kommt zu kurz?',
-      hinweis: 'Das Gegengift wirkt, wenn es dieses Bedürfnis beantwortet.',
+      hinweis: 'Das Gegengift passt, wenn es dieses Bedürfnis beantwortet.',
     },
     gegengift: {
       titel: '6. Mein Gegengift: Was hilft mir?',

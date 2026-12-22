@@ -17,7 +17,7 @@ export const selbsteinschaetzung: SelbsteinschaetzungInhalt = {
   einleitung: [
     'Es gibt drei Bilder dafür, wie wir Nähe erleben und wie wir uns schützen, wenn es schwierig wird: den Anker, die Insel und die Welle.',
     'Die folgenden 18 Aussagen helfen dir, dich selbst einzuschätzen. Denk dabei an nahe Beziehungen, an deine Partnerschaft oder, wenn du gerade keine hast, an frühere Beziehungen und Menschen, die dir nahestehen. Es gibt kein Richtig und kein Falsch. Antworte so, wie es meistens ist, nicht so, wie du gern wärst.',
-    'Das dauert etwa fünf Minuten. Dein Ergebnis wird nur auf diesem Gerät gespeichert. Du kannst die Einschätzung jederzeit wiederholen und sehen, wie sich dein Bild verändert.',
+    'Das dauert etwa fünf Minuten. Dein Ergebnis wird nur auf diesem Gerät gespeichert. Du kannst die Einschätzung jederzeit wiederholen.',
   ],
   hinweis:
     'Dies ist kein wissenschaftlicher Test und keine Diagnose. Kein Stil ist besser als ein anderer, und fast alle Menschen tragen Anteile von allen drei in sich. Bitte benutze die Bilder nicht als Etikett für andere Menschen.',

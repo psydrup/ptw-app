@@ -44,7 +44,6 @@ export const grafikStil: Record<GrafikId, { symbol: string; ton: Ton }> = {
   'modul-self': { symbol: 'sunny-outline', ton: 'sand' },
   'modul-symptome': { symbol: 'journal-outline', ton: 'himmel' },
   'modul-pendeln': { symbol: 'swap-horizontal-outline', ton: 'salbei' },
-  'modul-emdr': { symbol: 'eye-outline', ton: 'himmel' },
   'stil-anker': { symbol: 'boat-outline', ton: 'himmel' },
   'stil-insel': { symbol: 'sunny-outline', ton: 'sand' },
   'stil-welle': { symbol: 'water-outline', ton: 'salbei' },

@@ -1,10 +1,10 @@
 import type { PendelnInhalt } from '../types';
 
-/** Pendeln nach Somatic Experiencing. Nichts wird gespeichert. ENTWURF. */
+/** Pendeln: Wahrnehmungsübung. Nichts wird gespeichert. ENTWURF. */
 export const pendeln: PendelnInhalt = {
   titel: 'Pendeln',
   einleitung:
-    'Beim Pendeln wechselt deine Aufmerksamkeit sanft zwischen einer Stelle, an der du Anspannung spürst, und einer Stelle, die sich angenehm oder neutral anfühlt. So lernt dein Nervensystem, dass es aus der Anspannung wieder herausfindet. Ein leiser Ton zeigt dir jeden Wechsel an.',
+    'Beim Pendeln wechselt deine Aufmerksamkeit sanft zwischen einer Stelle, an der du Anspannung spürst, und einer Stelle, die sich angenehm oder neutral anfühlt. Du übst, deine Aufmerksamkeit bewusst hin und her zu lenken. Ein leiser Ton zeigt dir jeden Wechsel an.',
   schritt1: '1. Tippe auf eine Stelle, an der du Anspannung spürst.',
   schritt2: '2. Tippe auf eine Stelle, die sich angenehm oder neutral anfühlt.',
   gewaehltAnspannung: 'Anspannung',

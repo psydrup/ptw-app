@@ -128,5 +128,5 @@ export const stufenFarben = dunkel
   : { gruen: '#E2EBE3', gelb: '#F3E9D6', rot: '#F4E1DE' };
 
 export const zonenFarben = dunkel
-  ? { hoch: '#3D2826', mittel: '#3A3122', niedrig: '#243328', ab: '#22303D', rand: '#7CC1B8', punkt: '#7CC1B8' }
-  : { hoch: '#F4E1DE', mittel: '#F3E9D6', niedrig: '#E2EBE3', ab: '#E1E9F0', rand: '#164E4E', punkt: '#164E4E' };
+  ? { hoch: '#3D2826', mittel: '#3A3122', niedrig: '#243328', ab: '#22303D', rand: '#7CC1B8' }
+  : { hoch: '#F4E1DE', mittel: '#F3E9D6', niedrig: '#E2EBE3', ab: '#E1E9F0', rand: '#164E4E' };
