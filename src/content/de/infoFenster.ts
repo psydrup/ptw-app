@@ -14,7 +14,7 @@ export const infoFenster: InfoFensterInhalt = {
       text: 'In uns gibt es Beschützer und verletzte Anteile. Mit dieser Übung lernst du sie kennen und kannst nach und nach eine bessere Beziehung zu ihnen entwickeln.',
     },
     '/selbsteinschaetzung': {
-      text: 'Hier findest du heraus, wie du in Beziehungen auf Nähe und Stress antwortest: eher wie ein Anker, eine Insel oder eine Welle. Das ist keine Diagnose, sondern ein Hinweis, welche Übungen und Meditationen gut zu dir passen. Du kannst die Einschätzung jederzeit wiederholen.',
+      text: 'Hier findest du heraus, wie du in Beziehungen auf Nähe und Stress antwortest: eher wie ein Anker, eine Insel oder eine Welle. Das ist keine Diagnose, sondern eine Anregung, über dich nachzudenken. Du kannst die Einschätzung jederzeit wiederholen.',
     },
     '/gebrauchsanweisung': {
       text: 'Hier sammelst du deine Kernverletzungen: was dich triggert, welcher Satz über dich dann berührt wird, welche Gefühle darunter liegen, welches Grundbedürfnis unerfüllt ist und was dir dann hilft (Gegengift).',
@@ -32,17 +32,17 @@ export const infoFenster: InfoFensterInhalt = {
 
     /* ---------- Regulation ---------- */
     '/meditation': {
-      text: 'Die Übungen zum Anhören helfen dir, wahrzunehmen, was in dir los ist, dich zu beruhigen und Halt in Verbindung zu finden. Die Marken Insel und Welle zeigen, welche besonders gut zu deinem Stil passt.',
+      text: 'Die Übungen zum Anhören helfen dir, wahrzunehmen, was in dir los ist, dich zu beruhigen und Halt in Verbindung zu finden.',
     },
     '/gegengift': {
       text: 'Hier siehst du die Gegengifte zu deinen Kernverletzungen auf einen Blick. Tippe eine Karte an, um sie groß zu zeigen.',
       vorher: { text: 'Kernverletzungen und Gegengifte eintragen', pfad: '/gebrauchsanweisung' },
     },
     '/toleranzfenster': {
-      text: 'Wie angespannt bist du gerade? Im Toleranzfenster kannst du fühlen und klar denken. Wenn du deinen Zustand kennst, findest du leichter, was dir jetzt hilft. Skills, die dir geholfen haben, erscheinen hier zuerst.',
+      text: 'Das Toleranzfenster ist ein Bild dafür, wie angespannt oder ruhig Menschen sein können. Hier kannst du die vier Bereiche nachlesen. Darunter stehen die Skills und Ressourcen, die du dir selbst zusammengestellt hast.',
     },
     '/skills': {
-      text: 'Hier findest du alle Skills. Probiere sie aus und markiere, ob sie dir geholfen haben. Hilfreiche Skills schlägt dir das Toleranzfenster dann zuerst vor.',
+      text: 'Hier findest du alle Skills. Probiere sie aus und markiere, was dir guttut. So findest du es in deiner Liste wieder.',
     },
     '/satzbaukasten': {
       text: 'Wenn es schwierig wird, kommen oft Vorwürfe heraus, hinter denen Beschützer stehen. Der Satzbauer hilft dir, stattdessen über das zu sprechen, was darunter liegt: was passiert ist, was du eigentlich fühlst, was du brauchst und worum du bittest.',

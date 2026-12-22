@@ -10,7 +10,6 @@ export { TextFeld } from './TextFeld';
 export { KopfKnoepfe } from './KopfKnoepfe';
 export { hatModule, ModulListe } from './ModulListe';
 export { Atemkreis } from './Atemkreis';
-export { StilMarke } from './StilMarke';
 export { Ebenen, Kreislauf } from './Schaubilder';
 export { PinFeld } from './PinFeld';
 export { PinSperre } from './PinSperre';
