@@ -57,7 +57,7 @@ export type GrafikId =
   | 'modul-sprechblasen'
   | 'modul-woche'
   | 'modul-self'
-  | 'modul-symptome'
+  | 'modul-beobachtungen'
   | 'modul-pendeln'
   | 'stil-anker'
   | 'stil-insel'
@@ -805,20 +805,20 @@ export type DankbarkeitInhalt = {
   leer: string;
 };
 
-/* ---------- Symptomtagebuch ---------- */
+/* ---------- Beobachtungen ---------- */
 
-export type SymptomtagebuchInhalt = {
+export type BeobachtungenInhalt = {
   titel: string;
   einleitung: string;
-  symptomeTitel: string;
-  keineSymptome: string;
+  beobachtungenTitel: string;
+  keineBeobachtungen: string;
   /** `mehrere` mit Platzhalter {anzahl}. */
   anzahl: { keine: string; einer: string; mehrere: string };
-  neuesSymptom: Feldtext;
+  neueBeobachtung: Feldtext;
   anlegen: string;
   umbenennen: Feldtext;
-  symptomBearbeiten: string;
-  symptomLoeschen: string;
+  beobachtungBearbeiten: string;
+  beobachtungLoeschen: string;
   neu: string;
   grafik: { titel: string; hinweis: string };
   bearbeiten: string;
@@ -837,7 +837,6 @@ export type SymptomtagebuchInhalt = {
   abbrechen: string;
   loeschen: string;
   loeschenBestaetigen: string;
-  listeTitel: string;
   leer: string;
   kurz: { getan: string; gedacht: string; gefuehlt: string; beduerfnis: string };
   export: {

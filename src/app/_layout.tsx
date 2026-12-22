@@ -26,7 +26,7 @@ import {
   sitzung,
   erinnerungen,
   koerperkarte,
-  symptomtagebuch,
+  beobachtungen,
   satzbaukasten,
   einfuehrung,
   dreiEbenen,
@@ -121,8 +121,8 @@ function Inhalt() {
       <Stack.Screen name="skills" options={{ title: skills.titel }} />
       <Stack.Screen name="sprachen-der-liebe" options={{ title: sprachenDerLiebe.titel }} />
       <Stack.Screen name="koerperkarte" options={{ title: koerperkarte.titel }} />
-      <Stack.Screen name="symptomtagebuch/index" options={{ title: symptomtagebuch.titel }} />
-      <Stack.Screen name="symptomtagebuch/symptom" options={{ title: symptomtagebuch.titel }} />
+      <Stack.Screen name="beobachtungen/index" options={{ title: beobachtungen.titel }} />
+      <Stack.Screen name="beobachtungen/beobachtung" options={{ title: beobachtungen.titel }} />
       <Stack.Screen name="sitzung" options={{ title: sitzung.titel }} />
       <Stack.Screen name="drei-ebenen" options={{ title: dreiEbenen.titel }} />
       <Stack.Screen name="dankbarkeit" options={{ title: dankbarkeit.titel }} />

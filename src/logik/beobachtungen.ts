@@ -1,14 +1,14 @@
-/** LOGIK: Symptomtagebuch. Datenform und Aufbau der Exportdatei. Bewusst ohne Deutung der Angaben. */
-import { symptomtagebuch as inhalt } from '@/content';
+/** LOGIK: Beobachtungen. Datenform und Aufbau der Exportdatei. Bewusst ohne Deutung der Angaben. */
+import { beobachtungen as inhalt } from '@/content';
 
 import { neueId } from './gebrauchsanweisung';
 
-/** Ein Symptom in eigenen Worten, einmal angelegt. */
-export type Symptom = { id: string; name: string };
+/** Was beobachtet wird, in eigenen Worten, einmal angelegt. */
+export type Beobachtung = { id: string; name: string };
 
-export type SymptomEintrag = {
+export type BeobachtungsEintrag = {
   id: string;
-  symptomId: string;
+  beobachtungId: string;
   /** Zeitpunkt in Ortszeit mit Abstand zu UTC, z. B. 2026-12-22T14:05:00+01:00. */
   zeitpunkt: string;
   /** 1 bis 10; null nur, solange der Eintrag noch nicht gespeichert ist. */
@@ -19,9 +19,9 @@ export type SymptomEintrag = {
   beduerfnisse: string[];
 };
 
-export type SymptomDaten = { symptome: Symptom[]; eintraege: SymptomEintrag[] };
+export type BeobachtungsDaten = { beobachtungen: Beobachtung[]; eintraege: BeobachtungsEintrag[] };
 
-export const SYMPTOME_LEER: SymptomDaten = { symptome: [], eintraege: [] };
+export const BEOBACHTUNGEN_LEER: BeobachtungsDaten = { beobachtungen: [], eintraege: [] };
 
 /** Ortszeit mit UTC-Abstand, damit die Uhrzeit auch nach Reisen oder Zeitumstellung stimmt. */
 export function ortszeit(d: Date): string {
@@ -49,9 +49,9 @@ export function zeitText(zeitpunkt: string): string {
   return `${tag}, ${zeitpunkt.slice(11, 16)} Uhr`;
 }
 
-export const neuerSymptomEintrag = (symptomId: string): SymptomEintrag => ({
+export const neuerBeobachtungsEintrag = (beobachtungId: string): BeobachtungsEintrag => ({
   id: neueId(),
-  symptomId,
+  beobachtungId,
   zeitpunkt: ortszeit(new Date()),
   staerke: null,
   getan: '',
@@ -60,7 +60,7 @@ export const neuerSymptomEintrag = (symptomId: string): SymptomEintrag => ({
   beduerfnisse: [],
 });
 
-const nachZeit = (a: SymptomEintrag, b: SymptomEintrag) => Date.parse(a.zeitpunkt) - Date.parse(b.zeitpunkt);
+const nachZeit = (a: BeobachtungsEintrag, b: BeobachtungsEintrag) => Date.parse(a.zeitpunkt) - Date.parse(b.zeitpunkt);
 
 /** Kurz für die Grafik: Datum und Uhrzeit am Ort des Eintrags, z. B. „22.12.“ und „14:05“. */
 export const kurzZeit = (zeitpunkt: string): [string, string] => [
@@ -68,47 +68,47 @@ export const kurzZeit = (zeitpunkt: string): [string, string] => [
   zeitpunkt.slice(11, 16),
 ];
 
-/** Einträge eines Symptoms, älteste zuerst. */
-export const eintraegeVon = (daten: SymptomDaten, symptomId: string) =>
-  daten.eintraege.filter((e) => e.symptomId === symptomId).sort(nachZeit);
+/** Einträge einer Beobachtung, älteste zuerst. */
+export const eintraegeVon = (daten: BeobachtungsDaten, beobachtungId: string) =>
+  daten.eintraege.filter((e) => e.beobachtungId === beobachtungId).sort(nachZeit);
 
-/** Legt ein Symptom an. Gibt es den Namen schon, wird das vorhandene verwendet. */
-export function symptomAnlegen(daten: SymptomDaten, eingabe: string): { daten: SymptomDaten; symptom: Symptom } {
+/** Legt eine Beobachtung an. Gibt es den Namen schon, wird die vorhandene verwendet. */
+export function beobachtungAnlegen(daten: BeobachtungsDaten, eingabe: string): { daten: BeobachtungsDaten; beobachtung: Beobachtung } {
   const name = eingabe.trim();
-  const vorhanden = daten.symptome.find((s) => s.name.toLowerCase() === name.toLowerCase());
-  if (vorhanden) return { daten, symptom: vorhanden };
-  const symptom = { id: neueId(), name };
-  return { daten: { ...daten, symptome: [...daten.symptome, symptom] }, symptom };
+  const vorhanden = daten.beobachtungen.find((s) => s.name.toLowerCase() === name.toLowerCase());
+  if (vorhanden) return { daten, beobachtung: vorhanden };
+  const beobachtung = { id: neueId(), name };
+  return { daten: { ...daten, beobachtungen: [...daten.beobachtungen, beobachtung] }, beobachtung };
 }
 
-export const symptomUmbenennen = (daten: SymptomDaten, id: string, name: string): SymptomDaten => ({
+export const beobachtungUmbenennen = (daten: BeobachtungsDaten, id: string, name: string): BeobachtungsDaten => ({
   ...daten,
-  symptome: daten.symptome.map((s) => (s.id === id ? { ...s, name: name.trim() } : s)),
+  beobachtungen: daten.beobachtungen.map((s) => (s.id === id ? { ...s, name: name.trim() } : s)),
 });
 
-/** Löscht das Symptom und alle seine Einträge. */
-export const symptomLoeschen = (daten: SymptomDaten, id: string): SymptomDaten => ({
-  symptome: daten.symptome.filter((s) => s.id !== id),
-  eintraege: daten.eintraege.filter((e) => e.symptomId !== id),
+/** Löscht die Beobachtung und alle ihre Einträge. */
+export const beobachtungLoeschen = (daten: BeobachtungsDaten, id: string): BeobachtungsDaten => ({
+  beobachtungen: daten.beobachtungen.filter((s) => s.id !== id),
+  eintraege: daten.eintraege.filter((e) => e.beobachtungId !== id),
 });
 
 /** Speichert einen Eintrag (neu oder bearbeitet). */
-export function eintragSpeichern(daten: SymptomDaten, e: SymptomEintrag): SymptomDaten {
+export function eintragSpeichern(daten: BeobachtungsDaten, e: BeobachtungsEintrag): BeobachtungsDaten {
   const sauber = { ...e, getan: e.getan.trim(), gedacht: e.gedacht.trim() };
   return { ...daten, eintraege: [...daten.eintraege.filter((x) => x.id !== e.id), sauber] };
 }
 
-export const eintragLoeschen = (daten: SymptomDaten, id: string): SymptomDaten => ({
+export const eintragLoeschen = (daten: BeobachtungsDaten, id: string): BeobachtungsDaten => ({
   ...daten,
   eintraege: daten.eintraege.filter((x) => x.id !== id),
 });
 
 /** Exportdatei: JSON, das sich selbst erklärt, damit Mensch oder Programm es ohne die App versteht. */
-export function symptomExport({ symptome, eintraege }: SymptomDaten): string {
+export function beobachtungExport({ beobachtungen, eintraege }: BeobachtungsDaten): string {
   const { beschreibung, felder } = inhalt.export;
   return JSON.stringify(
     {
-      format: 'ptw-symptomtagebuch',
+      format: 'ptw-beobachtungen',
       version: 1,
       erstellt: ortszeit(new Date()),
       beschreibung,
@@ -117,7 +117,7 @@ export function symptomExport({ symptome, eintraege }: SymptomDaten): string {
       eintraege: [...eintraege].sort(nachZeit).map((e) => ({
         zeitpunkt: e.zeitpunkt,
         wochentag: wochentag(e.zeitpunkt),
-        symptom: symptome.find((s) => s.id === e.symptomId)?.name ?? null,
+        beobachtung: beobachtungen.find((s) => s.id === e.beobachtungId)?.name ?? null,
         staerke: e.staerke,
         vorher_gemacht: e.getan || null,
         vorher_gedacht: e.gedacht || null,

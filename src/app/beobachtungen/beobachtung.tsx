@@ -2,21 +2,21 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { gebrauchsanweisung, symptomtagebuch as inhalt } from '@/content';
+import { gebrauchsanweisung, beobachtungen as inhalt } from '@/content';
 import { abstand } from '@/design';
 import {
   eintraegeVon,
   eintragLoeschen,
   eintragSpeichern,
   kurzZeit,
-  neuerSymptomEintrag,
-  symptomLoeschen,
-  SYMPTOME_LEER,
-  symptomUmbenennen,
+  neuerBeobachtungsEintrag,
+  beobachtungLoeschen,
+  BEOBACHTUNGEN_LEER,
+  beobachtungUmbenennen,
   zeitText,
-  type SymptomDaten,
-  type SymptomEintrag,
-} from '@/logik/symptomtagebuch';
+  type BeobachtungsDaten,
+  type BeobachtungsEintrag,
+} from '@/logik/beobachtungen';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
 import { Button, Card, Chips, PunktGrafik, Screen, Text, TextFeld } from '@/ui';
 
@@ -28,21 +28,21 @@ const GEFUEHLE = gebrauchsanweisung.gefuehlVorschlaege;
 const BEDUERFNISSE = gebrauchsanweisung.grundbeduerfnisse.map((b) => b.name);
 const STAERKEN = Array.from({ length: 10 }, (_, i) => String(i + 1));
 
-const staerkeText = (e: SymptomEintrag) => inhalt.staerke.kurz.replace('{wert}', String(e.staerke));
+const staerkeText = (e: BeobachtungsEintrag) => inhalt.staerke.kurz.replace('{wert}', String(e.staerke));
 
-/** Ein Symptom: Stärke als Grafik, Eintrag zum angetippten Punkt, neue Einträge. Ohne Deutung der Angaben. */
-export default function SymptomSeite() {
+/** Eine Beobachtung: Stärke als Grafik, Eintrag zum angetippten Punkt, neue Einträge. Ohne Deutung der Angaben. */
+export default function BeobachtungSeite() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { wert: daten, setzen, geladen } = useGespeichert<SymptomDaten>(SCHLUESSEL.symptomtagebuch, SYMPTOME_LEER);
-  const [bearbeitet, setBearbeitet] = useState<SymptomEintrag | null>(null);
+  const { wert: daten, setzen, geladen } = useGespeichert<BeobachtungsDaten>(SCHLUESSEL.beobachtungen, BEOBACHTUNGEN_LEER);
+  const [bearbeitet, setBearbeitet] = useState<BeobachtungsEintrag | null>(null);
   const [gewaehlt, setGewaehlt] = useState<string | null>(null);
   const [verwalten, setVerwalten] = useState(false);
 
   if (!geladen) return <Screen>{null}</Screen>;
-  const zurueck = () => (router.canGoBack() ? router.back() : router.replace('/symptomtagebuch'));
-  const symptom = daten.symptome.find((s) => s.id === id);
-  if (!symptom) {
+  const zurueck = () => (router.canGoBack() ? router.back() : router.replace('/beobachtungen'));
+  const beobachtung = daten.beobachtungen.find((s) => s.id === id);
+  if (!beobachtung) {
     return (
       <Screen>
         <Button titel={inhalt.zurueck} onPress={zurueck} />
@@ -50,7 +50,7 @@ export default function SymptomSeite() {
     );
   }
 
-  const eintraege = eintraegeVon(daten, symptom.id);
+  const eintraege = eintraegeVon(daten, beobachtung.id);
   // Ohne eigene Wahl ist der neueste Eintrag ausgewählt.
   const e = eintraege.find((x) => x.id === gewaehlt) ?? eintraege.at(-1);
 
@@ -58,7 +58,7 @@ export default function SymptomSeite() {
     const vorhanden = eintraege.some((x) => x.id === bearbeitet.id);
     return (
       <Formular
-        name={symptom.name}
+        name={beobachtung.name}
         start={bearbeitet}
         onAbbrechen={() => setBearbeitet(null)}
         onSpeichern={(neu) => setzen(eintragSpeichern(daten, neu)).then(() => (setGewaehlt(neu.id), setBearbeitet(null)))}
@@ -69,9 +69,9 @@ export default function SymptomSeite() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: symptom.name }} />
-      <Text art="untertitel">{symptom.name}</Text>
-      <Button titel={inhalt.neu} onPress={() => setBearbeitet(neuerSymptomEintrag(symptom.id))} />
+      <Stack.Screen options={{ title: beobachtung.name }} />
+      <Text art="untertitel">{beobachtung.name}</Text>
+      <Button titel={inhalt.neu} onPress={() => setBearbeitet(neuerBeobachtungsEintrag(beobachtung.id))} />
 
       {e ? (
         <>
@@ -110,16 +110,16 @@ export default function SymptomSeite() {
       )}
 
       {verwalten ? (
-        <SymptomVerwalten
-          name={symptom.name}
+        <BeobachtungVerwalten
+          name={beobachtung.name}
           onAbbrechen={() => setVerwalten(false)}
-          onSpeichern={(name) => setzen(symptomUmbenennen(daten, symptom.id, name)).then(() => setVerwalten(false))}
-          onLoeschen={() => setzen(symptomLoeschen(daten, symptom.id)).then(zurueck)}
+          onSpeichern={(name) => setzen(beobachtungUmbenennen(daten, beobachtung.id, name)).then(() => setVerwalten(false))}
+          onLoeschen={() => setzen(beobachtungLoeschen(daten, beobachtung.id)).then(zurueck)}
         />
       ) : (
         <Pressable accessibilityRole="button" onPress={() => setVerwalten(true)} style={styles.verweis}>
           <Text art="klein" leise>
-            {inhalt.symptomBearbeiten}
+            {inhalt.beobachtungBearbeiten}
           </Text>
         </Pressable>
       )}
@@ -141,7 +141,7 @@ function LoeschKnopf({ titel, onLoeschen }: { titel: string; onLoeschen: () => v
 
 type VerwaltenProps = { name: string; onAbbrechen: () => void; onSpeichern: (name: string) => void; onLoeschen: () => void };
 
-function SymptomVerwalten({ name: start, onAbbrechen, onSpeichern, onLoeschen }: VerwaltenProps) {
+function BeobachtungVerwalten({ name: start, onAbbrechen, onSpeichern, onLoeschen }: VerwaltenProps) {
   const [name, setName] = useState(start);
   return (
     <Card>
@@ -150,7 +150,7 @@ function SymptomVerwalten({ name: start, onAbbrechen, onSpeichern, onLoeschen }:
         <Button art="neben" titel={inhalt.abbrechen} onPress={onAbbrechen} />
         {name.trim() ? <Button titel={inhalt.speichern} onPress={() => onSpeichern(name)} /> : null}
       </View>
-      <LoeschKnopf titel={inhalt.symptomLoeschen} onLoeschen={onLoeschen} />
+      <LoeschKnopf titel={inhalt.beobachtungLoeschen} onLoeschen={onLoeschen} />
     </Card>
   );
 }
@@ -166,9 +166,9 @@ function Zeile({ titel, text }: { titel: string; text: string }) {
 
 type FormularProps = {
   name: string;
-  start: SymptomEintrag;
+  start: BeobachtungsEintrag;
   onAbbrechen: () => void;
-  onSpeichern: (e: SymptomEintrag) => void;
+  onSpeichern: (e: BeobachtungsEintrag) => void;
   onLoeschen?: () => void;
 };
 

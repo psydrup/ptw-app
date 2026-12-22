@@ -12,8 +12,8 @@ export const SCHLUESSEL = {
   sitzung: 'sitzung',
   mitnahmen: 'mitnahmen',
   dankbarkeit: 'dankbarkeit',
-  // Zählt bewusst nicht für „Meine Woche“ (siehe verlauf.ts): kein Symptomverlauf in der Zeitleiste.
-  symptomtagebuch: 'symptomtagebuch',
+  // Zählt bewusst nicht für „Meine Woche“ (siehe verlauf.ts): Beobachtungen bleiben aus der Zeitleiste heraus.
+  beobachtungen: 'beobachtungen',
   koerperkarte: 'koerperkarte',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',
