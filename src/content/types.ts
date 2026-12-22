@@ -810,8 +810,19 @@ export type DankbarkeitInhalt = {
 export type SymptomtagebuchInhalt = {
   titel: string;
   einleitung: string;
+  symptomeTitel: string;
+  keineSymptome: string;
+  /** `mehrere` mit Platzhalter {anzahl}. */
+  anzahl: { keine: string; einer: string; mehrere: string };
+  neuesSymptom: Feldtext;
+  anlegen: string;
+  umbenennen: Feldtext;
+  symptomBearbeiten: string;
+  symptomLoeschen: string;
   neu: string;
-  symptom: { titel: string; hinweis: string; vorschlaege: string[]; eigenes: Feldtext };
+  grafik: { titel: string; hinweis: string };
+  bearbeiten: string;
+  zurueck: string;
   /** `kurz` mit Platzhalter {wert}. */
   staerke: { titel: string; hinweis: string; kurz: string };
   getan: Feldtext;

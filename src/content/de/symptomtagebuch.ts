@@ -1,37 +1,31 @@
 import type { SymptomtagebuchInhalt } from '../types';
 
-/** Symptomtagebuch: festhalten, was war. Keine Kurven, keine Auswertung, keine Warnungen. ENTWURF zur Durchsicht durch Uwe. */
+/**
+ * Symptomtagebuch: eigene Symptome anlegen, Einträge festhalten, Stärke als Grafik ansehen (Wunsch von Uwe).
+ * Keine Deutung, keine Warnungen. ENTWURF zur Durchsicht durch Uwe.
+ */
 export const symptomtagebuch: SymptomtagebuchInhalt = {
   titel: 'Symptomtagebuch',
   einleitung:
-    'Hier kannst du festhalten, wenn sich ein Symptom zeigt, und was vorher war. Nur das Symptom ist nötig, alles andere kannst du ergänzen, wenn du magst. Die App wertet nichts aus, und niemand liest mit. Wenn du Hilfe brauchst, tippe oben auf den Notfallkoffer.',
+    'Hier hältst du fest, wann sich ein Symptom zeigt, wie stark es ist und was vorher war. Leg jedes Symptom einmal an. Danach wählst du es aus deiner Liste und fügst neue Einträge hinzu. Die App zeigt dir deine Angaben, bewertet sie aber nicht, und niemand liest mit. Wenn du Hilfe brauchst, tippe oben auf den Notfallkoffer.',
+  symptomeTitel: 'Meine Symptome',
+  keineSymptome: 'Noch kein Symptom angelegt.',
+  anzahl: { keine: 'Noch kein Eintrag', einer: '1 Eintrag', mehrere: '{anzahl} Einträge' },
+  neuesSymptom: { titel: 'Neues Symptom', hinweis: 'Benenne es mit deinen eigenen Worten.' },
+  anlegen: 'Symptom anlegen',
+  umbenennen: { titel: 'Name des Symptoms', hinweis: 'Eine Änderung gilt für alle bisherigen Einträge.' },
+  symptomBearbeiten: 'Symptom umbenennen oder löschen',
+  symptomLoeschen: 'Symptom mit allen Einträgen löschen',
   neu: 'Neuer Eintrag',
-  symptom: {
-    titel: 'Welches Symptom zeigt sich?',
-    hinweis: 'Wähle eines aus oder schreib ein eigenes. Eigene Symptome erscheinen beim nächsten Mal in der Auswahl.',
-    vorschlaege: [
-      'Innere Unruhe',
-      'Anspannung',
-      'Angst',
-      'Herzklopfen',
-      'Engegefühl',
-      'Zittern',
-      'Schwindel',
-      'Übelkeit',
-      'Kopfschmerzen',
-      'Bauchschmerzen',
-      'Erschöpfung',
-      'Schlafprobleme',
-      'Grübeln',
-      'Gedrückte Stimmung',
-      'Innere Leere',
-      'Reizbarkeit',
-    ],
-    eigenes: { titel: 'Eigenes Symptom', hinweis: '', beispiel: 'Zum Beispiel: Kloß im Hals' },
+  grafik: {
+    titel: 'Wie stark war es?',
+    hinweis: 'Tippe auf einen Punkt, um den Eintrag zu sehen. Die Punkte stehen der Reihe nach, der Abstand zeigt nicht, wie viel Zeit dazwischen lag.',
   },
+  bearbeiten: 'Eintrag bearbeiten',
+  zurueck: 'Zurück zum Symptomtagebuch',
   staerke: {
     titel: 'Wie stark ist es ausgeprägt?',
-    hinweis: '1 = kaum spürbar, 10 = so stark wie nur möglich',
+    hinweis: '1 = kaum spürbar, 10 = so stark wie nur möglich. Diese Angabe ist nötig, alles andere kannst du ergänzen, wenn du magst.',
     kurz: 'Stärke {wert} von 10',
   },
   getan: {
@@ -55,7 +49,7 @@ export const symptomtagebuch: SymptomtagebuchInhalt = {
   loeschen: 'Löschen',
   loeschenBestaetigen: 'Wirklich löschen? Noch einmal tippen',
   listeTitel: 'Meine Einträge',
-  leer: 'Noch keine Einträge.',
+  leer: 'Noch keine Einträge. Füge den ersten hinzu, dann erscheint hier die Grafik.',
   kurz: { getan: 'Gemacht', gedacht: 'Gedacht', gefuehlt: 'Gefühlt', beduerfnis: 'Bedürfnis' },
   export: {
     titel: 'Einträge als Datei',
@@ -70,7 +64,7 @@ export const symptomtagebuch: SymptomtagebuchInhalt = {
     felder: {
       zeitpunkt: 'Automatisch erfasster Zeitpunkt, zu dem der Eintrag begonnen wurde (ISO 8601, Ortszeit mit Abstand zu UTC)',
       wochentag: 'Wochentag des Zeitpunkts',
-      symptom: 'Ausgewähltes oder selbst benanntes Symptom',
+      symptom: 'Symptom in den eigenen Worten der Person',
       staerke: 'Selbst eingeschätzte Ausprägung, ganze Zahl von 1 (kaum spürbar) bis 10 (so stark wie nur möglich)',
       vorher_gemacht: 'Was die Person vorher gemacht hat (Freitext)',
       vorher_gedacht: 'Was die Person vorher gedacht hat (Freitext)',

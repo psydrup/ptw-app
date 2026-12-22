@@ -115,7 +115,7 @@ export const module: Modul[] = [
     abschnitt: 'wahrnehmen',
     zielgruppen: ['patienten'],
     titel: 'Symptomtagebuch',
-    kurz: 'Ein Symptom festhalten: wie stark es ist, was vorher war und was du brauchen könntest.',
+    kurz: 'Eigene Symptome festhalten: wie stark sie waren, was vorher war und was du brauchen könntest.',
     grafik: 'modul-symptome',
     status: 'verfuegbar',
     pfad: '/symptomtagebuch',
