@@ -478,7 +478,8 @@ export type ToleranzfensterInhalt = {
 
 /* ---------- Einführung ---------- */
 
-export type EinfuehrungSchritt = { titel: string; absaetze: string[]; punkte?: string[] };
+/** `zeigtBereiche`: Auf diesem Schritt steht die Übersicht der drei Bereiche. */
+export type EinfuehrungSchritt = { titel: string; absaetze: string[]; punkte?: string[]; zeigtBereiche?: boolean };
 
 export type EinfuehrungInhalt = {
   titel: string;

@@ -27,7 +27,7 @@ export default function Einfuehrung() {
         ))}
       </View>
       <Text art="titel">{schritt.titel}</Text>
-      {nr === 0 ? (
+      {schritt.zeigtBereiche ? (
         <>
           <Text>{inhalt.bereicheText}</Text>
           <Card>
