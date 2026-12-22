@@ -110,6 +110,17 @@ export const module: Modul[] = [
     pfad: '/koerperkarte',
   },
   {
+    id: 'symptomtagebuch',
+    modus: 'regulation',
+    abschnitt: 'wahrnehmen',
+    zielgruppen: ['patienten'],
+    titel: 'Symptomtagebuch',
+    kurz: 'Ein Symptom festhalten: wie stark es ist, was vorher war und was du brauchen könntest.',
+    grafik: 'modul-symptome',
+    status: 'verfuegbar',
+    pfad: '/symptomtagebuch',
+  },
+  {
     id: 'self-check',
     modus: 'regulation',
     abschnitt: 'wahrnehmen',

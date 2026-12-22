@@ -57,6 +57,7 @@ export type GrafikId =
   | 'modul-sprechblasen'
   | 'modul-woche'
   | 'modul-self'
+  | 'modul-symptome'
   | 'modul-pendeln'
   | 'modul-emdr'
   | 'stil-anker'
@@ -822,6 +823,44 @@ export type DankbarkeitInhalt = {
   benachrichtigungText: string;
   listeTitel: string;
   leer: string;
+};
+
+/* ---------- Symptomtagebuch ---------- */
+
+export type SymptomtagebuchInhalt = {
+  titel: string;
+  einleitung: string;
+  neu: string;
+  symptom: { titel: string; hinweis: string; vorschlaege: string[]; eigenes: Feldtext };
+  /** `kurz` mit Platzhalter {wert}. */
+  staerke: { titel: string; hinweis: string; kurz: string };
+  getan: Feldtext;
+  gedacht: Feldtext;
+  gefuehltTitel: string;
+  gefuehltHinweis: string;
+  eigenesGefuehl: Feldtext;
+  beduerfnisTitel: string;
+  beduerfnisHinweis: string;
+  eigenesBeduerfnis: Feldtext;
+  speichern: string;
+  abbrechen: string;
+  loeschen: string;
+  loeschenBestaetigen: string;
+  listeTitel: string;
+  leer: string;
+  kurz: { getan: string; gedacht: string; gefuehlt: string; beduerfnis: string };
+  export: {
+    titel: string;
+    text: string;
+    hinweis: string;
+    knopf: string;
+    fehler: string;
+    dateiname: string;
+    /** Steht in der Datei selbst und erklärt sie. */
+    beschreibung: string;
+    /** Feldname in der Datei → Erklärung. */
+    felder: Record<string, string>;
+  };
 };
 
 /** „Meine Woche“: welche Bereiche an welchem Tag genutzt wurden (ohne Inhalte). */

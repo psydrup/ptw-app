@@ -1,0 +1,81 @@
+import type { SymptomtagebuchInhalt } from '../types';
+
+/** Symptomtagebuch: festhalten, was war. Keine Kurven, keine Auswertung, keine Warnungen. ENTWURF zur Durchsicht durch Uwe. */
+export const symptomtagebuch: SymptomtagebuchInhalt = {
+  titel: 'Symptomtagebuch',
+  einleitung:
+    'Hier kannst du festhalten, wenn sich ein Symptom zeigt, und was vorher war. Nur das Symptom ist nötig, alles andere kannst du ergänzen, wenn du magst. Die App wertet nichts aus, und niemand liest mit. Wenn du Hilfe brauchst, tippe oben auf den Notfallkoffer.',
+  neu: 'Neuer Eintrag',
+  symptom: {
+    titel: 'Welches Symptom zeigt sich?',
+    hinweis: 'Wähle eines aus oder schreib ein eigenes. Eigene Symptome erscheinen beim nächsten Mal in der Auswahl.',
+    vorschlaege: [
+      'Innere Unruhe',
+      'Anspannung',
+      'Angst',
+      'Herzklopfen',
+      'Engegefühl',
+      'Zittern',
+      'Schwindel',
+      'Übelkeit',
+      'Kopfschmerzen',
+      'Bauchschmerzen',
+      'Erschöpfung',
+      'Schlafprobleme',
+      'Grübeln',
+      'Gedrückte Stimmung',
+      'Innere Leere',
+      'Reizbarkeit',
+    ],
+    eigenes: { titel: 'Eigenes Symptom', hinweis: '', beispiel: 'Zum Beispiel: Kloß im Hals' },
+  },
+  staerke: {
+    titel: 'Wie stark ist es ausgeprägt?',
+    hinweis: '1 = kaum spürbar, 10 = so stark wie nur möglich',
+    kurz: 'Stärke {wert} von 10',
+  },
+  getan: {
+    titel: 'Was habe ich vorher gemacht?',
+    hinweis: '',
+    beispiel: 'Zum Beispiel: Mit meiner Schwester telefoniert',
+  },
+  gedacht: {
+    titel: 'Was habe ich vorher gedacht?',
+    hinweis: '',
+    beispiel: 'Zum Beispiel: „Ich mache es nie richtig.“',
+  },
+  gefuehltTitel: 'Was habe ich vorher gefühlt?',
+  gefuehltHinweis: 'Tippe an, was passt. Mehreres ist möglich.',
+  eigenesGefuehl: { titel: 'Eigenes Gefühl', hinweis: '', beispiel: 'Zum Beispiel: enttäuscht' },
+  beduerfnisTitel: 'Auf welches Bedürfnis könnte es mich hinweisen?',
+  beduerfnisHinweis: 'Eine Vermutung reicht. Mehreres ist möglich.',
+  eigenesBeduerfnis: { titel: 'Eigenes Bedürfnis', hinweis: '', beispiel: 'Zum Beispiel: Ruhe' },
+  speichern: 'Speichern',
+  abbrechen: 'Abbrechen',
+  loeschen: 'Löschen',
+  loeschenBestaetigen: 'Wirklich löschen? Noch einmal tippen',
+  listeTitel: 'Meine Einträge',
+  leer: 'Noch keine Einträge.',
+  kurz: { getan: 'Gemacht', gedacht: 'Gedacht', gefuehlt: 'Gefühlt', beduerfnis: 'Bedürfnis' },
+  export: {
+    titel: 'Einträge als Datei',
+    text: 'Speichert alle Einträge dieses Tagebuchs in einer Datei, die auch andere Programme lesen können, zum Beispiel eine KI. Die App selbst verschickt nichts.',
+    hinweis:
+      'Die Datei ist nicht verschlüsselt und enthält sehr persönliche Angaben. Überlege gut, wem oder welchem Dienst du sie gibst. Sprich gern vorher in der Therapie darüber.',
+    knopf: 'Datei erstellen',
+    fehler: 'Die Datei konnte nicht erstellt werden. Bitte versuche es noch einmal.',
+    dateiname: 'symptomtagebuch',
+    beschreibung:
+      'Selbst geführtes Symptomtagebuch. Alle Angaben sind subjektive Selbstbeobachtungen der schreibenden Person, keine Diagnosen und keine Messwerte. Einträge sind zeitlich aufsteigend sortiert. null oder eine leere Liste bedeutet: nicht angegeben.',
+    felder: {
+      zeitpunkt: 'Automatisch erfasster Zeitpunkt, zu dem der Eintrag begonnen wurde (ISO 8601, Ortszeit mit Abstand zu UTC)',
+      wochentag: 'Wochentag des Zeitpunkts',
+      symptom: 'Ausgewähltes oder selbst benanntes Symptom',
+      staerke: 'Selbst eingeschätzte Ausprägung, ganze Zahl von 1 (kaum spürbar) bis 10 (so stark wie nur möglich)',
+      vorher_gemacht: 'Was die Person vorher gemacht hat (Freitext)',
+      vorher_gedacht: 'Was die Person vorher gedacht hat (Freitext)',
+      vorher_gefuehlt: 'Was die Person vorher gefühlt hat (Liste)',
+      moegliche_beduerfnisse: 'Auf welche Bedürfnisse das Symptom nach Vermutung der Person hinweisen könnte (Liste)',
+    },
+  },
+};

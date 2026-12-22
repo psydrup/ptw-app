@@ -53,6 +53,7 @@ export const texte: AppTexte = {
       titel: 'Sicherung und Löschen',
       absaetze: [
         'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du eine Sicherung als Datei speichern. Diese Datei ist nicht verschlüsselt, bewahre sie gut auf. Dort kannst du auch alle Einträge löschen.',
+        'Das Symptomtagebuch kannst du zusätzlich als eigene Datei speichern. Auch sie ist nicht verschlüsselt. Was damit geschieht, entscheidest nur du. Gibst du sie an andere oder an einen Dienst weiter, zum Beispiel an eine KI, gelten deren Datenschutzregeln.',
       ],
     },
     {

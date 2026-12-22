@@ -3,6 +3,7 @@ export * from './speicher';
 export * from './useGespeichert';
 export * from './profil';
 export * from './datei';
+export * from './dateiTeilen';
 export * from './pin';
 export * from './aufnahmen';
 export * from './biometrie';
