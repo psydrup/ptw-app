@@ -7,7 +7,16 @@ export const einfuehrung: EinfuehrungInhalt = {
   bereicheText: 'Unten findest du drei Bereiche: „Entdecken“ hilft dir, dich selbst besser kennenzulernen. „Regulation“ ist für Momente da, in denen es dir zu viel oder zu wenig wird. „Therapie“ hilft dir, deine Sitzungen vorzubereiten und deine Ziele im Blick zu behalten. Unter „Infos“ findest du Hilfe, PIN-Sperre, deine Daten und das Impressum.',
   schritte: [
     {
+      titel: 'Was diese App ist',
+      absaetze: [
+        'Die PTW App ist ein digitales Arbeitsheft, das eine Richtlinienpsychotherapie begleitet. Du kannst darin nachdenken, festhalten und üben.',
+        'Sie ist keine Digitale Gesundheitsanwendung (DiGA) und kein Medizinprodukt. Sie stellt keine Diagnosen und behandelt keine Krankheiten.',
+        'Die App ersetzt deine Therapie nicht. Wenn es dir schlecht geht, sprich in der Therapie darüber oder melde dich in der Praxis. In akuter Gefahr wähle 112.',
+      ],
+    },
+    {
       titel: 'Drei Bereiche',
+      zeigtBereiche: true,
       absaetze: [],
     },
     {

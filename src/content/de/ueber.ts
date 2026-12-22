@@ -3,9 +3,9 @@ import type { UeberInhalt } from '../types';
 export const ueber: UeberInhalt = {
   titel: 'Über die App',
   absaetze: [
-    'Die PTW App ist ein digitales Arbeitsheft zur Selbstreflexion und für das persönliche Wohlbefinden. Sie richtet sich an Erwachsene, die sich mit ihren Gefühlen, Beziehungen und Stärken beschäftigen möchten. Die Praxis Psychotherapie Waldmann stellt sie ihren Patientinnen und Patienten zur Verfügung.',
+    'Die PTW App ist ein digitales Arbeitsheft zur Selbstreflexion und für das persönliche Wohlbefinden, das eine Richtlinienpsychotherapie begleitet. Sie richtet sich an Erwachsene, die sich mit ihren Gefühlen, Beziehungen und Stärken beschäftigen möchten. Die Praxis Psychotherapie Waldmann stellt sie ihren Patientinnen und Patienten zur Verfügung.',
     'Die App bietet Platz für eigene Notizen, allgemeine Informationen sowie Achtsamkeits- und Entspannungsübungen. Welche Inhalte du nutzt, entscheidest du selbst. Die App stellt keine Diagnosen, bewertet deine Einträge nicht medizinisch und gibt keine persönlichen Behandlungsempfehlungen.',
-    'Die App ist nicht dazu bestimmt, Krankheiten zu erkennen, zu überwachen, zu behandeln, zu lindern oder ihnen vorzubeugen. Sie ist kein Ersatz für Psychotherapie oder ärztliche Hilfe und nicht für Notfälle gedacht. In akuter Gefahr wähle 112.',
+    'Die App ist keine Digitale Gesundheitsanwendung (DiGA) und kein Medizinprodukt. Sie ist nicht dazu bestimmt, Krankheiten zu erkennen, zu überwachen, zu behandeln, zu lindern oder ihnen vorzubeugen. Sie ist kein Ersatz für Psychotherapie oder ärztliche Hilfe und nicht für Notfälle gedacht. In akuter Gefahr wähle 112.',
     'Es gibt keine Werbung, kein Konto und kein Tracking. Alles, was du einträgst, bleibt auf deinem Gerät.',
   ],
   quellenTitel: 'Quellen und Lizenzen',
