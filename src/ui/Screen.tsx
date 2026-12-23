@@ -1,14 +1,20 @@
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { abstand, farben, maxInhaltsbreite } from '@/design';
 
-/** Grundrahmen jeder Seite: scrollbar, zentriert, begrenzte Breite. */
+/** Grundrahmen jeder Seite: scrollbar, zentriert, begrenzte Breite. Weicht auf dem Handy der Tastatur aus. */
 export function Screen({ children }: { children: ReactNode }) {
+  const { bottom } = useSafeAreaInsets();
+  const kopfHoehe = useHeaderHeight();
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.inhalt}>
-      <View style={styles.spalte}>{children}</View>
-    </ScrollView>
+    <KeyboardAvoidingView style={styles.scroll} behavior="padding" keyboardVerticalOffset={kopfHoehe}>
+      <ScrollView style={styles.scroll} contentContainerStyle={[styles.inhalt, { paddingBottom: abstand.l + bottom }]}>
+        <View style={styles.spalte}>{children}</View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 

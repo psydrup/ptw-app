@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 
-import { glocke } from '@/content';
+import { erinnerungen, glocke } from '@/content';
 import { tagSchluessel } from '@/storage';
 
 import { glockenSignale, type GlockenEinstellung } from './achtsamkeitsglocke';
@@ -9,6 +9,7 @@ import type { ErinnerungsEinstellung } from './mitnahmen';
 
 const GLOCKE_PRAEFIX = 'glocke-';
 const GLOCKE_KANAL = 'achtsamkeitsglocke';
+const ERINNERUNG_KANAL = 'erinnerungen';
 /** Muss so heißen wie die Datei, die in app.json unter expo-notifications steht. */
 const GLOCKE_KLANG = 'klangschale.wav';
 
@@ -34,12 +35,17 @@ export async function erinnerungPlanen(
 ): Promise<boolean> {
   await Notifications.cancelScheduledNotificationAsync(kennung).catch(() => {});
   if (e.takt === 'keine' || !text) return true;
+  // Android fragt erst nach der Erlaubnis, wenn es einen Kanal gibt; auf dem iPhone hat der Aufruf keine Wirkung.
+  await Notifications.setNotificationChannelAsync(ERINNERUNG_KANAL, {
+    name: erinnerungen.titel,
+    importance: AndroidImportance.DEFAULT,
+  });
   const erlaubnis = await Notifications.requestPermissionsAsync();
   if (!erlaubnis.granted) return false;
   const trigger: Notifications.NotificationTriggerInput =
     e.takt === 'taeglich'
-      ? { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: e.stunde, minute: e.minute }
-      : { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday: e.wochentag, hour: e.stunde, minute: e.minute };
+      ? { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: e.stunde, minute: e.minute, channelId: ERINNERUNG_KANAL }
+      : { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday: e.wochentag, hour: e.stunde, minute: e.minute, channelId: ERINNERUNG_KANAL };
   await Notifications.scheduleNotificationAsync({ identifier: kennung, content: { title: titel, body: text }, trigger });
   return true;
 }
@@ -77,14 +83,14 @@ async function glockeNeuPlanen(
   for (const n of geplant) await Notifications.cancelScheduledNotificationAsync(n.identifier);
   if (!signale.length) return true;
 
-  const erlaubnis = await (anlass === 'geaendert' ? Notifications.requestPermissionsAsync() : Notifications.getPermissionsAsync());
-  if (!erlaubnis.granted) return false;
-  // Android spielt den Klang des Kanals; auf dem iPhone hat der Aufruf keine Wirkung.
+  // Android spielt den Klang des Kanals und fragt erst nach der Erlaubnis, wenn es einen Kanal gibt; auf dem iPhone hat der Aufruf keine Wirkung.
   await Notifications.setNotificationChannelAsync(GLOCKE_KANAL, {
     name: glocke.titel,
     importance: AndroidImportance.DEFAULT,
     sound: GLOCKE_KLANG,
   });
+  const erlaubnis = await (anlass === 'geaendert' ? Notifications.requestPermissionsAsync() : Notifications.getPermissionsAsync());
+  if (!erlaubnis.granted) return false;
   for (const [i, { wochentag, stunde: hour, minute }] of signale.entries()) {
     if (ueberholt()) return null;
     await Notifications.scheduleNotificationAsync({

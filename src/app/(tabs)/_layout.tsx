@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Image, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { infos, modi, texte } from '@/content';
 import { farben, infosTabSymbol, modusSymbol, schatten, schrift, therapieTabLogo } from '@/design';
@@ -16,6 +17,8 @@ export default function BereicheLayout() {
   const { wert: profil, geladen } = useGespeichert<Profil | null>(SCHLUESSEL.profil, null);
   // Auf sehr schmalen Bildschirmen rückt die Leiste an den Rand, damit die Namen ganz zu lesen sind.
   const rand = useWindowDimensions().width < 360 ? 4 : 14;
+  // Auf dem Handy bleibt die Leiste über den Systemtasten; im Browser gibt es keinen solchen Rand.
+  const unten = Math.max(14, useSafeAreaInsets().bottom + 4);
   if (!geladen) return <Screen>{null}</Screen>;
   if (!profil) return <Redirect href="/willkommen" />;
 
@@ -26,12 +29,13 @@ export default function BereicheLayout() {
         headerTitleStyle: { color: farben.text },
         headerShadowVisible: false,
         headerRight: () => <KopfKnoepfe />,
-        sceneStyle: { backgroundColor: farben.hintergrund, paddingBottom: 92 },
+        sceneStyle: { backgroundColor: farben.hintergrund, paddingBottom: unten + 78 },
         tabBarStyle: {
           position: 'absolute',
           left: rand,
           right: rand,
-          bottom: 14,
+          bottom: unten,
+          paddingBottom: 0,
           marginHorizontal: rand,
           backgroundColor: farben.flaeche,
           borderTopWidth: 0,
