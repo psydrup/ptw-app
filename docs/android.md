@@ -15,6 +15,7 @@ Google führt ab 2027 schrittweise ein, dass Apps auch außerhalb des Play Store
 - Erlaubnis für Mitteilungen: Die Frage muss beim Einschalten einer Erinnerung erscheinen.
 - Tastatur: Verdeckt sie Textfelder weiter unten auf der Seite?
 - Leiste unten: Liegt sie frei über den Systemtasten, auch bei der Bedienung mit drei Tasten?
+- Sicherung: speichern (zum Beispiel in Google Drive und per E-Mail), die Datei danach wieder einspielen.
 - Sprachaufnahme, PIN und Fingerabdruck, Zurück-Taste.
 
 ## 2. Google-Play-Konto
