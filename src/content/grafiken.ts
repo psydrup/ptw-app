@@ -45,7 +45,6 @@ export const grafiken: Record<GrafikId, { beschreibung: string; bild: ImageSourc
   'modul-woche': { beschreibung: 'Kalender', bild: null },
   'modul-self': { beschreibung: 'Sonne / Selbst', bild: null },
   'modul-beobachtungen': { beschreibung: 'Tagebuch', bild: null },
-  'modul-pendeln': { beschreibung: 'Pendel', bild: null },
   'stil-anker': { beschreibung: 'Anker', bild: null },
   'stil-insel': { beschreibung: 'Insel', bild: null },
   'stil-welle': { beschreibung: 'Welle', bild: null },

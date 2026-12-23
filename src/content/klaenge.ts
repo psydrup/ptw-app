@@ -1,4 +1,4 @@
-/** Klangdateien für Übungen (Pendeln). */
+/** Klangdateien, derzeit von keiner Seite genutzt. */
 export const klaenge = {
   glocke: require('../../assets/klaenge/glocke.wav'),
   links: require('../../assets/klaenge/links.wav'),
