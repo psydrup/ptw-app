@@ -7,7 +7,7 @@ import { meditationen as inhalt, type Meditation, type UebungsBereich } from '@/
 import { abstand } from '@/design';
 import { mmss } from '@/logik/useCountdown';
 import { verlaufMerken } from '@/storage';
-import { Balken, Button, Card, Screen, StilMarke, Text } from '@/ui';
+import { Balken, Button, Card, Screen, Text } from '@/ui';
 
 const BEREICHE: UebungsBereich[] = ['wahrnehmen', 'selbstregulation', 'koregulation'];
 
@@ -34,13 +34,6 @@ export default function MeditationSeite() {
             {liste.map((m) => (
               <Card key={m.id}>
                 <Text art="textFett">{m.titel}</Text>
-                {m.fuer.length > 0 ? (
-                  <View style={styles.reihe}>
-                    {m.fuer.map((s) => (
-                      <StilMarke key={s} stil={s} name={inhalt.stilName[s]} />
-                    ))}
-                  </View>
-                ) : null}
                 <Text leise>
                   {m.dauer} · {m.beschreibung}
                 </Text>

@@ -1,9 +1,24 @@
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 
+import { glocke } from '@/content';
+import { tagSchluessel } from '@/storage';
+
+import { glockenSignale, type GlockenEinstellung } from './achtsamkeitsglocke';
 import type { ErinnerungsEinstellung } from './mitnahmen';
 
+const GLOCKE_PRAEFIX = 'glocke-';
+const GLOCKE_KANAL = 'achtsamkeitsglocke';
+/** Muss so heißen wie die Datei, die in app.json unter expo-notifications steht. */
+const GLOCKE_KLANG = 'klangschale.wav';
+
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
+  handleNotification: async (n) => ({
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: n.request.identifier.startsWith(GLOCKE_PRAEFIX),
+    shouldSetBadge: false,
+  }),
 });
 
 export const benachrichtigungMoeglich = true;
@@ -26,5 +41,60 @@ export async function erinnerungPlanen(
       ? { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: e.stunde, minute: e.minute }
       : { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday: e.wochentag, hour: e.stunde, minute: e.minute };
   await Notifications.scheduleNotificationAsync({ identifier: kennung, content: { title: titel, body: text }, trigger });
+  return true;
+}
+
+let glockenAuftrag = 0;
+let glockenLauf: Promise<unknown> = Promise.resolve();
+
+/**
+ * Plant alle Signale der Achtsamkeitsglocke neu. Aufträge laufen nacheinander, und nur der
+ * neueste zählt, damit schnelles Schieben am Regler nicht jedes Mal alles neu plant.
+ * Gibt false zurück, wenn die Erlaubnis fehlt, und null, wenn ein neuerer Auftrag übernommen hat.
+ * `auffrischen`: beim Öffnen der App; fragt nicht nach der Erlaubnis und tut nichts,
+ * wenn heute schon mit derselben Einstellung geplant wurde.
+ */
+export function glockePlanen(e: GlockenEinstellung, anlass: 'geaendert' | 'auffrischen'): Promise<boolean | null> {
+  const auftrag = ++glockenAuftrag;
+  const ergebnis = glockenLauf.then(async () => {
+    if (anlass === 'geaendert') await new Promise((fertig) => setTimeout(fertig, 400));
+    return auftrag === glockenAuftrag ? glockeNeuPlanen(e, anlass, () => auftrag !== glockenAuftrag) : null;
+  });
+  glockenLauf = ergebnis.catch(() => undefined);
+  return ergebnis;
+}
+
+async function glockeNeuPlanen(
+  e: GlockenEinstellung,
+  anlass: 'geaendert' | 'auffrischen',
+  ueberholt: () => boolean,
+): Promise<boolean | null> {
+  const signale = glockenSignale(e);
+  const plan = `${tagSchluessel(new Date())} ${JSON.stringify(e)}`;
+  const geplant = (await Notifications.getAllScheduledNotificationsAsync()).filter((n) => n.identifier.startsWith(GLOCKE_PRAEFIX));
+  if (anlass === 'auffrischen' && geplant.length === signale.length && geplant.every((n) => n.content.data?.plan === plan)) return true;
+
+  for (const n of geplant) await Notifications.cancelScheduledNotificationAsync(n.identifier);
+  if (!signale.length) return true;
+
+  const erlaubnis = await (anlass === 'geaendert' ? Notifications.requestPermissionsAsync() : Notifications.getPermissionsAsync());
+  if (!erlaubnis.granted) return false;
+  // Android spielt den Klang des Kanals; auf dem iPhone hat der Aufruf keine Wirkung.
+  await Notifications.setNotificationChannelAsync(GLOCKE_KANAL, {
+    name: glocke.titel,
+    importance: AndroidImportance.DEFAULT,
+    sound: GLOCKE_KLANG,
+  });
+  for (const [i, { wochentag, stunde: hour, minute }] of signale.entries()) {
+    if (ueberholt()) return null;
+    await Notifications.scheduleNotificationAsync({
+      identifier: GLOCKE_PRAEFIX + i,
+      content: { title: glocke.titel, body: glocke.signalText, sound: GLOCKE_KLANG, data: { plan } },
+      trigger:
+        wochentag === undefined
+          ? { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute, channelId: GLOCKE_KANAL }
+          : { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday: wochentag, hour, minute, channelId: GLOCKE_KANAL },
+    });
+  }
   return true;
 }

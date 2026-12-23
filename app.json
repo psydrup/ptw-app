@@ -35,7 +35,7 @@
     },
     "plugins": [
       "expo-router",
-      "expo-notifications",
+      ["expo-notifications", { "sounds": ["./assets/klaenge/klangschale.wav"] }],
       "expo-secure-store",
       [
         "expo-local-authentication",

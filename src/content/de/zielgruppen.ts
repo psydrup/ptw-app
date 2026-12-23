@@ -4,11 +4,11 @@ import type { Zielgruppe } from '../types';
 export const zielgruppen: Zielgruppe[] = [
   {
     id: 'patienten',
-    titel: 'Begleitung zur Therapie',
+    titel: 'Dein Arbeitsheft',
     auswahl: 'Los geht’s',
-    beschreibung: 'Übungen und Arbeitsblätter zwischen den Sitzungen.',
+    beschreibung: 'Übungen und Arbeitsblätter zur Selbstreflexion.',
     begruessung:
-      'Schön, dass du da bist. Diese App begleitet dich zwischen den Therapiesitzungen. Alles, was du einträgst, bleibt auf diesem Gerät.',
+      'Schön, dass du da bist. Diese App ist dein digitales Arbeitsheft zur Selbstreflexion. Alles, was du einträgst, bleibt auf diesem Gerät.',
     aktiv: true,
   },
 ];
