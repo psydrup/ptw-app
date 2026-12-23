@@ -70,13 +70,18 @@ export default function Layout() {
     return () => abo.remove();
   }, []);
 
+  const verdeckt = !!gesperrt && pfad !== '/hilfe';
+
   if (!schriftGeladen) return <View style={{ flex: 1, backgroundColor: farben.hintergrund }} />;
 
   return (
     <View style={{ flex: 1 }}>
-      <InfoFensterRahmen pfad={pfad} gesperrt={!!gesperrt && pfad !== '/hilfe'}>
-        <Inhalt />
-      </InfoFensterRahmen>
+      {/* Gesperrt ist der Inhalt auch für Tastatur und Vorlesefunktion nicht erreichbar. */}
+      <View style={{ flex: 1, display: verdeckt ? 'none' : 'flex' }}>
+        <InfoFensterRahmen pfad={pfad} gesperrt={verdeckt}>
+          <Inhalt />
+        </InfoFensterRahmen>
+      </View>
       {gesperrt === null ? (
         <View
           style={{
@@ -86,7 +91,7 @@ export default function Layout() {
           }}
         />
       ) : null}
-      {gesperrt && pfad !== '/hilfe' ? <PinSperre onEntsperrt={() => setGesperrt(false)} /> : null}
+      {verdeckt ? <PinSperre onEntsperrt={() => setGesperrt(false)} /> : null}
     </View>
   );
 }

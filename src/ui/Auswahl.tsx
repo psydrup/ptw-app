@@ -17,7 +17,7 @@ export function Auswahl({ optionen, gewaehlt, onWahl }: Props) {
           <Pressable
             key={o.wert}
             accessibilityRole="radio"
-            accessibilityState={{ checked: aktiv }}
+            aria-checked={aktiv}
             onPress={() => onWahl(o.wert)}
             style={({ pressed }) => [styles.option, aktiv && styles.aktiv, pressed && styles.gedrueckt]}>
             <View style={[styles.punkt, aktiv && styles.punktAktiv]} />

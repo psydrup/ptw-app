@@ -23,7 +23,7 @@ export function Chips<T extends string>({ optionen, gewaehlt, onUmschalten, nebe
           <Pressable
             key={o.id}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: aktiv }}
+            aria-checked={aktiv}
             onPress={() => onUmschalten(o.id)}
             style={({ pressed }) => [
               styles.chip,

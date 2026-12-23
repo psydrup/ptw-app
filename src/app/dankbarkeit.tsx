@@ -26,6 +26,7 @@ export default function DankbarkeitSeite() {
   const [keineErlaubnis, setKeineErlaubnis] = useState(false);
   if (!geladen) return <Screen>{null}</Screen>;
 
+  const oeffnen = (m: DankbarkeitsEintrag) => (setLoeschenGefragt(false), setBearbeitet(m));
   const e = daten.erinnerung;
   const erinnerungAendern = async (teil: Partial<ErinnerungsEinstellung>) => {
     const neu = { ...e, ...teil };
@@ -85,7 +86,7 @@ export default function DankbarkeitSeite() {
   return (
     <Screen>
       <Text>{inhalt.einleitung}</Text>
-      <Button titel={inhalt.neu} onPress={() => setBearbeitet(neuerDankbarkeitsEintrag())} />
+      <Button titel={inhalt.neu} onPress={() => oeffnen(neuerDankbarkeitsEintrag())} />
 
       <Card>
         <Text art="textFett">{inhalt.erinnerungTitel}</Text>
@@ -130,7 +131,7 @@ export default function DankbarkeitSeite() {
       <Text art="untertitel">{inhalt.listeTitel}</Text>
       {daten.liste.length === 0 ? <Text leise>{inhalt.leer}</Text> : null}
       {daten.liste.map((m) => (
-        <Pressable key={m.id} accessibilityRole="button" onPress={() => setBearbeitet(m)}>
+        <Pressable key={m.id} accessibilityRole="button" onPress={() => oeffnen(m)}>
           <Card gedaempft>
             <Text art="klein" leise>
               {datum(m.datum)}

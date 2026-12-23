@@ -24,5 +24,6 @@ export const ressourcen: BereichsListeInhalt = {
   speichern: 'Speichern',
   abbrechen: 'Abbrechen',
   loeschen: 'Löschen',
+  loeschenBestaetigen: 'Wirklich löschen? Noch einmal tippen',
   leer: 'Noch nichts eingetragen.',
 };

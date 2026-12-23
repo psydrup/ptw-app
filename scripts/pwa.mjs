@@ -30,7 +30,9 @@ const CACHE = 'fd-${version}';
 const DATEIEN = ${JSON.stringify(['/', ...dateien.filter((p) => p !== '/index.html' && !/\.(mp3|m4a|aac|wav)$/i.test(p))])};
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+  // Bewusst ohne skipWaiting: Solange die App noch offen ist, bleiben die Dateien ihrer Version gespeichert.
+  // Sonst fehlen beim Öffnen einer weiteren Seite die alten Dateien, und der Bildschirm bleibt leer.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)));
 });
 
 self.addEventListener('activate', (e) => {
@@ -60,7 +62,7 @@ const kopf = `
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Füreinander">
+<meta name="apple-mobile-web-app-title" content="PTW App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));</script>
 `;
