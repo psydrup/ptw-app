@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { pin as inhalt } from '@/content';
 import { abstand, farben } from '@/design';
+import { glockeAuffrischen } from '@/logik/glockeAuffrischen';
 import { allesLoeschen, biometrieAn, biometrieEntsperren, pinEntfernen, pinPruefen } from '@/storage';
 
 import { Button } from './Button';
@@ -40,6 +41,7 @@ export function PinSperre({ onEntsperrt }: { onEntsperrt: () => void }) {
   async function zuruecksetzen() {
     await allesLoeschen();
     await pinEntfernen();
+    glockeAuffrischen().catch(() => undefined);
     onEntsperrt();
     router.replace('/willkommen');
   }

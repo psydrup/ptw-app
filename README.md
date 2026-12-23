@@ -54,6 +54,7 @@ Listen können Abschnitte haben (`abschnitt` am Feld), neueste Einträge zuerst 
 ## Weitere Inhalte
 
 - **Meditationen:** MP3 nach `assets/audio/`, Eintrag nach der Vorlage oben in `src/content/de/meditationen.ts`. Audios werden nicht vorab offline gespeichert (zu groß).
+- **Achtsamkeitsglocke:** Zeiten in `src/logik/achtsamkeitsglocke.ts`, Planung in `src/logik/benachrichtigung.ts` (nur Handy-App). Klang: `assets/klaenge/klangschale.wav`, am Computer selbst erzeugt, ohne fremde Rechte. Eigene Aufnahme: Datei unter demselben Namen ersetzen (WAV, unter 30 Sekunden), danach neue App-Version bauen.
 - **PIN-Sperre:** `src/storage/pin.ts` (nur Hash mit Salz, Schlüssel `fdpin` außerhalb der Sicherung), Sperre in `src/app/_layout.tsx` (Hilfe bleibt erreichbar, Neu-Sperre nach 3 Min. Abwesenheit). Sichtschutz, keine Verschlüsselung.
 - **App-Symbol:** aus dem Praxis-Logo erzeugt (Dateien unter `assets/images/` und `public/`).
 

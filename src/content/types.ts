@@ -766,6 +766,34 @@ export type ErinnerungenInhalt = {
   loeschenBestaetigen: string;
 };
 
+/* ---------- Achtsamkeitsglocke ---------- */
+
+export type GlockeInhalt = {
+  titel: string;
+  einleitung: string;
+  nurHandyApp: string;
+  anhoeren: string;
+  schalter: Wahl<'aus' | 'an'>[];
+  /** {anzahl} wird ersetzt. */
+  anzahlTitel: string;
+  anzahlEinmal: string;
+  anzahlRegler: string;
+  artTitel: string;
+  arten: Wahl<'zufaellig' | 'gleichmaessig'>[];
+  tageTitel: string;
+  zeitTitel: string;
+  zeiten: Wahl<'ganztags' | 'fenster'>[];
+  ganztagsHinweis: string;
+  /** {von} und {bis} werden ersetzt. */
+  fenster: string;
+  vonRegler: string;
+  bisRegler: string;
+  stummHinweis: string;
+  keineErlaubnis: string;
+  /** Text der Mitteilung; steht auch auf dem Sperrbildschirm, deshalb neutral. */
+  signalText: string;
+};
+
 /* ---------- 3-Ebenen-Modell ---------- */
 
 export type DreiEbenenInhalt = {

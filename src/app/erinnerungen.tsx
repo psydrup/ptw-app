@@ -14,7 +14,7 @@ import {
   type MitnahmeTakt,
 } from '@/logik/mitnahmen';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
-import { Button, Card, Chips, Regler, Screen, Text, TextFeld } from '@/ui';
+import { Button, Card, Chips, GlockenKarte, Regler, Screen, Text, TextFeld } from '@/ui';
 
 const zweistellig = (n: number) => n.toString().padStart(2, '0');
 
@@ -144,6 +144,8 @@ export default function ErinnerungenSeite() {
           </>
         ) : null}
       </Card>
+
+      <GlockenKarte />
 
       <Text art="untertitel">{inhalt.protokollTitel}</Text>
       {frueher.length === 0 ? (

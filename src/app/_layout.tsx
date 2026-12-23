@@ -32,6 +32,7 @@ import {
   dankbarkeit,
 } from '@/content';
 import { farben } from '@/design';
+import { glockeAuffrischen } from '@/logik/glockeAuffrischen';
 import { pinVorhanden } from '@/storage';
 import { InfoFensterRahmen, KopfKnoepfe, PinSperre } from '@/ui';
 
@@ -56,11 +57,13 @@ export default function Layout() {
       setGesperrt(da);
       SplashScreen.hideAsync();
     });
+    glockeAuffrischen().catch(() => undefined);
     const abo = AppState.addEventListener('change', (zustand) => {
       if (zustand !== 'active') {
         wegSeit.current ??= Date.now();
         return;
       }
+      glockeAuffrischen().catch(() => undefined);
       const weg = wegSeit.current;
       wegSeit.current = null;
       if (weg !== null && Date.now() - weg > SPERRE_NACH_MS) pinVorhanden().then((da) => da && setGesperrt(true));
