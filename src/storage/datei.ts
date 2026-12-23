@@ -1,33 +1,23 @@
 /**
- * Datei speichern und öffnen. Im Browser über Download und Dateiauswahl.
- * Auf dem Handy folgt das mit der Store-Version (expo-sharing / document-picker).
+ * Datei speichern und öffnen auf dem Handy: über das Teilen-Menü (dort auch „In Dateien sichern“)
+ * und die Dateiauswahl des Geräts. Web-Variante: datei.web.ts.
  */
-import { Platform } from 'react-native';
+import { File, Paths } from 'expo-file-system';
+import { shareAsync } from 'expo-sharing';
 
-export const dateiFunktionenVerfuegbar = Platform.OS === 'web';
-
-export function textAlsDateiSpeichern(dateiname: string, text: string, typ = 'application/json') {
-  const blob = new Blob([text], { type: typ });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = dateiname;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+export async function textAlsDateiSpeichern(dateiname: string, text: string, typ = 'application/json'): Promise<void> {
+  const datei = new File(Paths.cache, dateiname);
+  try {
+    datei.create({ overwrite: true });
+    datei.write(text);
+    await shareAsync(datei.uri, { mimeType: typ, UTI: 'public.json' });
+  } finally {
+    if (datei.exists) datei.delete();
+  }
 }
 
-export function textDateiOeffnen(): Promise<string | null> {
-  return new Promise((aufloesen) => {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'application/json,.json';
-    input.onchange = () => {
-      const datei = input.files?.[0];
-      if (!datei) return aufloesen(null);
-      datei.text().then(aufloesen, () => aufloesen(null));
-    };
-    input.click();
-  });
+/** Gibt null zurück, wenn die Auswahl abgebrochen wurde. */
+export async function textDateiOeffnen(): Promise<string | null> {
+  const auswahl = await File.pickFileAsync();
+  return auswahl.canceled ? null : auswahl.result.text();
 }

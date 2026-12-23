@@ -48,35 +48,20 @@ export async function loeschen(schluessel: string): Promise<void> {
   await AsyncStorage.removeItem(PRAEFIX + schluessel);
 }
 
-/** Sicherung: alle Einträge der App als ein Objekt (Grundlage für Export als Datei). */
-export type Sicherung = {
-  app: 'fuereinander-da';
-  v: number;
-  erstellt: string;
-  eintraege: Record<string, string>;
-};
-
-export async function sicherungErstellen(): Promise<Sicherung> {
+/** Alle Einträge entschlüsselt, Schlüssel ohne Präfix (Grundlage der Sicherung, siehe sicherung.ts). */
+export async function alleRohLesen(): Promise<Record<string, string>> {
   const alle = await AsyncStorage.getAllKeys();
-  const eigene = alle.filter((k) => k.startsWith(PRAEFIX));
-  const paare = await AsyncStorage.multiGet(eigene);
+  const paare = await AsyncStorage.multiGet(alle.filter((k) => k.startsWith(PRAEFIX)));
   const eintraege: Record<string, string> = {};
   for (const [k, wert] of paare) if (wert !== null) eintraege[k.slice(PRAEFIX.length)] = await entschluesseln(wert);
-  return {
-    app: 'fuereinander-da',
-    v: SPEICHER_VERSION,
-    erstellt: new Date().toISOString(),
-    eintraege,
-  };
+  return eintraege;
 }
 
-export async function sicherungEinspielen(sicherung: Sicherung): Promise<number> {
-  if (sicherung.app !== 'fuereinander-da') throw new Error('Keine Sicherung dieser App.');
+export async function alleRohSchreiben(eintraege: Record<string, string>): Promise<void> {
   const paare = await Promise.all(
-    Object.entries(sicherung.eintraege).map(async ([k, wert]) => [PRAEFIX + k, await verschluesseln(wert)] as [string, string]),
+    Object.entries(eintraege).map(async ([k, wert]) => [PRAEFIX + k, await verschluesseln(wert)] as [string, string]),
   );
   await AsyncStorage.multiSet(paare);
-  return paare.length;
 }
 
 /** Löscht alle Einträge dieser App auf dem Gerät. */
@@ -87,7 +72,7 @@ export async function allesLoeschen(): Promise<void> {
 }
 
 /** Ein Eintrag der Sicherung muss lesbar sein, sonst überschreibt eine beschädigte Datei gute Einträge. */
-function istUmschlag(wert: unknown): boolean {
+export function istUmschlag(wert: unknown): boolean {
   if (typeof wert !== 'string') return false;
   try {
     const u = JSON.parse(wert) as Umschlag<unknown> | null;
@@ -95,11 +80,4 @@ function istUmschlag(wert: unknown): boolean {
   } catch {
     return false;
   }
-}
-
-/** Prüft, ob ein eingelesenes Objekt eine Sicherung dieser App ist. */
-export function istSicherung(x: unknown): x is Sicherung {
-  const s = x as Sicherung;
-  if (!s || s.app !== 'fuereinander-da' || typeof s.eintraege !== 'object' || s.eintraege === null || Array.isArray(s.eintraege)) return false;
-  return Object.values(s.eintraege).every(istUmschlag);
 }

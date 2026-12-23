@@ -52,7 +52,7 @@ export const texte: AppTexte = {
     {
       titel: 'Sicherung und Löschen',
       absaetze: [
-        'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du eine Sicherung als Datei speichern. Diese Datei ist nicht verschlüsselt, bewahre sie gut auf. Dort kannst du auch alle Einträge löschen.',
+        'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du eine Sicherung als Datei speichern. Diese Datei ist mit einem Passwort verschlüsselt, das nur du kennst. Dort kannst du auch alle Einträge löschen.',
       ],
     },
     {
