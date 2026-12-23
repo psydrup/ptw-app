@@ -15,6 +15,10 @@ export default function EintragSeite() {
   const inhalt = listen[listeId as ListeId];
   const { wert: eintraege, setzen, geladen } = useGespeichert<ListenEintrag[]>(listenSchluessel(listeId), []);
 
+  // Nach dem Neuladen gibt es keine vorige Seite, dann geht es zur Übersicht.
+  const zurueck = () =>
+    router.canGoBack() ? router.back() : router.replace({ pathname: '/liste/[liste]', params: { liste: listeId } });
+
   if (!inhalt) {
     return (
       <Screen>
@@ -32,13 +36,13 @@ export default function EintragSeite() {
       istNeu={!vorhanden}
       speichern={async (e) => {
         await setzen(eintragSetzen(eintraege, e));
-        router.back();
+        zurueck();
       }}
       entfernen={async (eid) => {
         await setzen(eintragEntfernen(eintraege, eid));
-        router.back();
+        zurueck();
       }}
-      abbrechen={() => router.back()}
+      abbrechen={zurueck}
     />
   );
 }

@@ -18,4 +18,9 @@ export const selfCheck: SelfCheckInhalt = {
   ],
   ausklang:
     'Wenn gerade wenig davon spürbar ist, steht vielleicht ein Anteil im Vordergrund. Das ist in Ordnung. Du kannst ihn freundlich bemerken und fragen, ob er dir ein wenig Raum gibt.',
+  anteile: {
+    text: 'Wenn du magst, kannst du hier deine inneren Anteile näher kennenlernen und eintragen.',
+    knopf: 'Meine inneren Anteile',
+    pfad: '/liste/anteile',
+  },
 };

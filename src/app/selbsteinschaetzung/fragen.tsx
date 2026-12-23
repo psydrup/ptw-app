@@ -35,8 +35,8 @@ export default function SelbsteinschaetzungFragen() {
   function waehlen(wert: number) {
     const neu = { ...antworten, [aussage.id]: wert };
     setAntworten(neu);
-    // Nach kurzer Pause automatisch weiter, damit man sieht, was gewählt wurde.
-    if (!letzte) setTimeout(() => setNr((n) => Math.min(n + 1, gesamt - 1)), 250);
+    // Nach kurzer Pause automatisch weiter, damit man sieht, was gewählt wurde. Doppeltes Tippen überspringt nichts.
+    if (!letzte) setTimeout(() => setNr((n) => (n === nr ? n + 1 : n)), 250);
   }
 
   const fortschritt = Math.round((Object.keys(antworten).length / gesamt) * 100);

@@ -62,5 +62,5 @@ export default function KoregulationSeite() {
 
 const styles = StyleSheet.create({
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s, paddingVertical: abstand.xs },
-  name: { flex: 1 },
+  name: { flex: 1, minWidth: 0 },
 });

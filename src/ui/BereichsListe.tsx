@@ -26,6 +26,8 @@ type Bearbeitung = { bereich: string; eintrag: BereichsEintrag };
 export function BereichsListe({ inhalt, schluessel }: Props) {
   const { wert: daten, setzen } = useGespeichert<BereichsDaten>(schluessel, {});
   const [bearbeitung, setBearbeitung] = useState<Bearbeitung | null>(null);
+  const [loeschenGefragt, setLoeschenGefragt] = useState(false);
+  const oeffnen = (b: Bearbeitung) => (setLoeschenGefragt(false), setBearbeitung(b));
   const negativ = inhalt.skala.min < 0;
   const startWert = negativ ? inhalt.skala.min / 2 : inhalt.skala.max / 2;
 
@@ -53,7 +55,7 @@ export function BereichsListe({ inhalt, schluessel }: Props) {
                 <Pressable
                   key={e.id}
                   accessibilityRole="button"
-                  onPress={() => setBearbeitung({ bereich: b.id, eintrag: e })}
+                  onPress={() => oeffnen({ bereich: b.id, eintrag: e })}
                   style={styles.zeile}>
                   <Text style={styles.text}>{e.text}</Text>
                   <Text art="textFett" farbe={farben.akzent}>
@@ -89,15 +91,19 @@ export function BereichsListe({ inhalt, schluessel }: Props) {
                 {(daten[b.id] ?? []).some((x) => x.id === offen.eintrag.id) ? (
                   <Button
                     art="neben"
-                    titel={inhalt.loeschen}
-                    onPress={() => (setzen(eintragLoeschen(daten, b.id, offen.eintrag.id)), setBearbeitung(null))}
+                    titel={loeschenGefragt ? inhalt.loeschenBestaetigen : inhalt.loeschen}
+                    onPress={() =>
+                      loeschenGefragt
+                        ? (setzen(eintragLoeschen(daten, b.id, offen.eintrag.id)), setBearbeitung(null))
+                        : setLoeschenGefragt(true)
+                    }
                   />
                 ) : null}
               </View>
             ) : (
               <Pressable
                 accessibilityRole="button"
-                onPress={() => setBearbeitung({ bereich: b.id, eintrag: neuerBereichsEintrag(startWert) })}>
+                onPress={() => oeffnen({ bereich: b.id, eintrag: neuerBereichsEintrag(startWert) })}>
                 <Text farbe={farben.akzent}>{inhalt.neu}</Text>
               </Pressable>
             )}
@@ -117,7 +123,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: farben.trenner,
   },
-  text: { flex: 1 },
+  text: { flex: 1, minWidth: 0 },
   formular: { gap: abstand.s, padding: abstand.s, borderRadius: radius.m, backgroundColor: farben.flaecheGedaempft },
   knoepfe: { flexDirection: 'row', gap: abstand.m, justifyContent: 'space-between' },
 });

@@ -36,6 +36,7 @@ export const koerperkarte: KoerperkarteInhalt = {
   speichern: 'Speichern',
   abbrechen: 'Abbrechen',
   loeschen: 'Löschen',
+  loeschenBestaetigen: 'Wirklich löschen? Noch einmal tippen',
   eintraegeTitel: 'Meine Einträge',
   leer: 'Noch nichts markiert.',
 };

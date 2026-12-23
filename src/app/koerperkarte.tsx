@@ -23,24 +23,34 @@ const name = (bereich: string, seite: KoerperSeite) => {
   return b.alle ?? b[seite] ?? bereich;
 };
 
-/** Körperlandkarte: Stelle antippen, Empfindung beschreiben, optional Situation, Gefühl und Bedürfnis. */
-/** Kommagetrennte Angaben als Liste (für die Bedürfnis-Kacheln). */
+/** Kommagetrennte Angaben als Liste (für Kacheln und eigene Worte). */
 const teile = (text: string) =>
   text
     .split(',')
     .map((x) => x.trim())
     .filter(Boolean);
 
+/** Körperlandkarte: Stelle antippen, Empfindung beschreiben, optional Situation, Gefühl und Bedürfnis. */
 export default function KoerperkarteSeite() {
   const { wert: eintraege, setzen } = useGespeichert<Eintrag[]>(SCHLUESSEL.koerperkarte, []);
   const [seite, setSeite] = useState<KoerperSeite>('vorne');
   const [e, setE] = useState<Eintrag | null>(null);
   const [eigene, setEigene] = useState('');
+  const [loeschenGefragt, setLoeschenGefragt] = useState(false);
 
   const markiert = new Set(eintraege.filter((x) => x.seite === seite).map((x) => x.bereich));
   const neu = (bereich: string) => {
     setEigene('');
     setE({ id: neueId(), datum: new Date().toISOString(), seite, bereich, empfindung: '', wann: '', gefuehl: '', beduerfnis: '' });
+  };
+  /** Eigene Worte kommen zurück ins Textfeld, damit man sie ändern oder entfernen kann. */
+  const oeffnen = (x: Eintrag) => {
+    const worte = teile(x.empfindung);
+    const vorschlaege = inhalt.empfindung.vorschlaege;
+    setSeite(x.seite);
+    setEigene(worte.filter((w) => !vorschlaege.includes(w)).join(', '));
+    setE({ ...x, empfindung: worte.filter((w) => vorschlaege.includes(w)).join(', ') });
+    setLoeschenGefragt(false);
   };
   const vorhanden = e ? eintraege.some((x) => x.id === e.id) : false;
   const empfindung = e ? [e.empfindung, eigene.trim()].filter(Boolean).join(', ') : '';
@@ -107,8 +117,10 @@ export default function KoerperkarteSeite() {
           {vorhanden ? (
             <Button
               art="neben"
-              titel={inhalt.loeschen}
-              onPress={() => setzen(eintraege.filter((x) => x.id !== e.id)).then(() => setE(null))}
+              titel={loeschenGefragt ? inhalt.loeschenBestaetigen : inhalt.loeschen}
+              onPress={() =>
+                loeschenGefragt ? setzen(eintraege.filter((x) => x.id !== e.id)).then(() => setE(null)) : setLoeschenGefragt(true)
+              }
             />
           ) : null}
         </Card>
@@ -119,7 +131,7 @@ export default function KoerperkarteSeite() {
       <Text art="untertitel">{inhalt.eintraegeTitel}</Text>
       {eintraege.length === 0 ? <Text leise>{inhalt.leer}</Text> : null}
       {eintraege.map((x) => (
-        <Pressable key={x.id} accessibilityRole="button" onPress={() => (setSeite(x.seite), setEigene(''), setE(x))}>
+        <Pressable key={x.id} accessibilityRole="button" onPress={() => oeffnen(x)}>
           <Card>
             <Text art="klein" leise>
               {new Date(x.datum).toLocaleDateString('de-DE')} · {name(x.bereich, x.seite)}

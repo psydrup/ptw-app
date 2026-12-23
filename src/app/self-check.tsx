@@ -1,10 +1,12 @@
+import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 
 import { selfCheck as inhalt } from '@/content';
-import { Card, Chips, Grafik, Screen, Text } from '@/ui';
+import { Button, Card, Chips, Grafik, Screen, Text } from '@/ui';
 
 /** Self-Check: die 8 Qualitäten des Selbst antippen. Nichts wird gespeichert. */
 export default function SelfCheckSeite() {
+  const router = useRouter();
   const [gespuert, setGespuert] = useState<string[]>([]);
   return (
     <Screen>
@@ -19,6 +21,9 @@ export default function SelfCheckSeite() {
       <Card gedaempft>
         <Text>{inhalt.ausklang}</Text>
       </Card>
+      {/* Immer gleich sichtbar, hängt bewusst nicht von der Auswahl ab. */}
+      <Text>{inhalt.anteile.text}</Text>
+      <Button titel={inhalt.anteile.knopf} onPress={() => router.push(inhalt.anteile.pfad as Href)} />
     </Screen>
   );
 }

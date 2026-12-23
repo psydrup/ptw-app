@@ -8,6 +8,9 @@ import { Button, Card, Chips, Screen, Text, TextFeld } from '@/ui';
 
 const umschalten = (liste: string[], x: string) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
 
+/** Satzzeichen am Ende weglassen, der Satz setzt seine eigenen. */
+const ohneSatzzeichen = (text: string) => text.trim().replace(/[\s.,;:!?]+$/, '');
+
 /** Satzbaukasten: vom Vorwurf zum Satz über das eigene Gefühl, Bedürfnis und eine Bitte. Nichts wird gespeichert. */
 export default function SatzbaukastenSeite() {
   // Vorbelegung aus dem 3-Ebenen-Modell
@@ -26,15 +29,15 @@ export default function SatzbaukastenSeite() {
   const [gross, setGross] = useState(false);
 
   const b = gebrauchsanweisung.grundbeduerfnisse.find((x) => x.id === beduerfnis);
-  const g = [...gefuehle, eigenesGefuehl.trim()].filter(Boolean).join(', ');
+  const g = [...gefuehle, ohneSatzzeichen(eigenesGefuehl)].filter(Boolean).join(', ');
   const s = inhalt.satz;
-  const n = [b?.name, eigenesBeduerfnis.trim()].filter(Boolean).join(s.und);
-  const sit = situation.trim() ? s.situation.replace('{text}', situation.trim()) : '';
+  const n = [b?.name, ohneSatzzeichen(eigenesBeduerfnis)].filter(Boolean).join(s.und);
+  const sit = ohneSatzzeichen(situation) ? s.situation.replace('{text}', () => ohneSatzzeichen(situation)) : '';
   let erster = '';
-  if (g) erster = (sit ? sit + s.gefuehl : s.gefuehlOhneSituation).replace('{gefuehle}', g) + (n ? s.weil.replace('{beduerfnis}', n) : '');
-  else if (n) erster = (sit ? sit + s.beduerfnis : s.beduerfnisOhneSituation).replace('{beduerfnis}', n);
+  if (g) erster = (sit ? sit + s.gefuehl : s.gefuehlOhneSituation).replace('{gefuehle}', () => g) + (n ? s.weil.replace('{beduerfnis}', () => n) : '');
+  else if (n) erster = (sit ? sit + s.beduerfnis : s.beduerfnisOhneSituation).replace('{beduerfnis}', () => n);
   else erster = sit.trim().replace(/,$/, '');
-  const satz = [erster && `${erster}.`, bitte.trim() && s.bitte.replace('{text}', bitte.trim())].filter(Boolean).join(' ');
+  const satz = [erster && `${erster}.`, ohneSatzzeichen(bitte) && s.bitte.replace('{text}', () => ohneSatzzeichen(bitte))].filter(Boolean).join(' ');
 
   if (gross) {
     return (

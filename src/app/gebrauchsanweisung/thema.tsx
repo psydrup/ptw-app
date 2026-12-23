@@ -36,7 +36,8 @@ export default function ThemaSeite() {
       istNeu={!vorhanden}
       g={{ ...leereGebrauchsanweisung, ...g }}
       setzen={setzen}
-      zurueck={() => router.back()}
+      // Nach dem Neuladen gibt es keine vorige Seite, dann geht es zur Übersicht.
+      zurueck={() => (router.canGoBack() ? router.back() : router.replace('/gebrauchsanweisung'))}
     />
   );
 }
