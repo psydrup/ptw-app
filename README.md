@@ -39,6 +39,7 @@ npm run build:web         # Web-Version nach dist/ inkl. PWA (Manifest, Service 
 ## Hosting
 
 **Cloudflare Workers:** https://ptw-app.u-waldmann.workers.dev (sobald in Cloudflare mit dem GitHub-Repo verbunden).
+`worker/index.js` liefert nur Audiodateien in Teilstücken aus, sonst spielt Safari auf dem iPhone keinen Ton.
 `wrangler.jsonc` baut mit `npm run build:web` und liefert `dist` als statische Dateien mit SPA-Fallback aus.
 Node-Version aus `.node-version`, Cache-Regeln aus `public/_headers`. Push auf `main` = veröffentlichen.
 
