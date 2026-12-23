@@ -266,7 +266,7 @@ export const module: Modul[] = [
     modus: 'therapiefokus',
     zielgruppen: ['patienten'],
     titel: 'Sanfte Erinnerungen',
-    kurz: 'Erinnerungen an das, was du aus der Sitzung mitgenommen hast. Du legst fest, wann und wie oft.',
+    kurz: 'Erinnerungen an das, was du aus der Sitzung mitgenommen hast. Du legst fest, wann und wie oft. Dazu eine Achtsamkeitsglocke für kurze Momente am Tag.',
     grafik: 'modul-erinnerung',
     status: 'verfuegbar',
     pfad: '/erinnerungen',

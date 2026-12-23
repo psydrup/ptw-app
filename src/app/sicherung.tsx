@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { sicherung as inhalt } from '@/content';
 import { farben } from '@/design';
+import { glockeAuffrischen } from '@/logik/glockeAuffrischen';
 import {
   allesLoeschen,
   dateiFunktionenVerfuegbar,
@@ -33,6 +34,7 @@ export default function SicherungSeite() {
       const daten: unknown = JSON.parse(text);
       if (!istSicherung(daten)) throw new Error();
       const anzahl = await sicherungEinspielen(daten);
+      glockeAuffrischen().catch(() => undefined);
       setMeldung({ text: inhalt.einspielenErfolg.replace('{anzahl}', String(anzahl)) });
     } catch {
       setMeldung({ text: inhalt.einspielenFehler, fehler: true });
@@ -42,6 +44,7 @@ export default function SicherungSeite() {
   async function loeschen() {
     if (!loeschenGefragt) return setLoeschenGefragt(true);
     await allesLoeschen();
+    glockeAuffrischen().catch(() => undefined);
     setLoeschenGefragt(false);
     router.replace('/willkommen');
   }

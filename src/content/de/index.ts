@@ -29,6 +29,7 @@ export { sitzung } from './sitzung';
 export { dreiEbenen } from './dreiEbenen';
 export { dankbarkeit } from './dankbarkeit';
 export { erinnerungen } from './erinnerungen';
+export { glocke } from './glocke';
 export { koerperkarte } from './koerperkarte';
 export { woche } from './woche';
 export { selfCheck } from './selfCheck';
