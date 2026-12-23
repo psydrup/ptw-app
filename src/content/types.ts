@@ -57,7 +57,6 @@ export type GrafikId =
   | 'modul-sprechblasen'
   | 'modul-woche'
   | 'modul-self'
-  | 'modul-pendeln'
   | 'stil-anker'
   | 'stil-insel'
   | 'stil-welle'
@@ -855,27 +854,6 @@ export type SelfCheckInhalt = {
   frage: string;
   qualitaeten: { id: string; name: string; beschreibung: string }[];
   ausklang: string;
-};
-
-/** Pendeln (Somatic Experiencing): zwischen Anspannung und angenehmer Stelle wechseln. */
-export type PendelnInhalt = {
-  titel: string;
-  einleitung: string;
-  schritt1: string;
-  schritt2: string;
-  gewaehltAnspannung: string;
-  gewaehltAngenehm: string;
-  dauerTitel: string;
-  dauerHinweis: string;
-  sekunden: string;
-  starten: string;
-  neuWaehlen: string;
-  zurAnspannung: string;
-  zurAnspannungText: string;
-  zumAngenehmen: string;
-  zumAngenehmenText: string;
-  stopp: string;
-  ende: string;
-  endeText: string;
-  nochmal: string;
+  /** Fester Hinweis für alle, unabhängig von der Auswahl. */
+  anteile: { text: string; knopf: string; pfad: string };
 };

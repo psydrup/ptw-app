@@ -27,7 +27,7 @@ type Props = {
   onTippen?: (bereich: string) => void;
 };
 
-/** Antippbare Körperfigur (Körperlandkarte, Pendeln). */
+/** Antippbare Körperfigur (Körperlandkarte). */
 export function Koerperfigur({ farbeVon, beschriftung, onTippen }: Props) {
   return (
     <View style={styles.rahmen}>
