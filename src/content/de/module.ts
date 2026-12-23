@@ -110,6 +110,17 @@ export const module: Modul[] = [
     pfad: '/koerperkarte',
   },
   {
+    id: 'beobachtungen',
+    modus: 'regulation',
+    abschnitt: 'wahrnehmen',
+    zielgruppen: ['patienten'],
+    titel: 'Beobachtungen',
+    kurz: 'Was möchtest du gerne beobachten? Halte fest, wie stark es war und was vorher war.',
+    grafik: 'modul-beobachtungen',
+    status: 'verfuegbar',
+    pfad: '/beobachtungen',
+  },
+  {
     id: 'self-check',
     modus: 'regulation',
     abschnitt: 'wahrnehmen',

@@ -13,6 +13,8 @@ export const SCHLUESSEL = {
   mitnahmen: 'mitnahmen',
   glocke: 'achtsamkeitsglocke',
   dankbarkeit: 'dankbarkeit',
+  // Zählt bewusst nicht für „Meine Woche“ (siehe verlauf.ts): Beobachtungen bleiben aus der Zeitleiste heraus.
+  beobachtungen: 'beobachtungen',
   koerperkarte: 'koerperkarte',
   infoGesehen: 'info-gesehen',
   skillBewertungen: 'skill-bewertungen',

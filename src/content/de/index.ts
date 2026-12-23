@@ -31,5 +31,6 @@ export { dankbarkeit } from './dankbarkeit';
 export { erinnerungen } from './erinnerungen';
 export { glocke } from './glocke';
 export { koerperkarte } from './koerperkarte';
+export { beobachtungen } from './beobachtungen';
 export { woche } from './woche';
 export { selfCheck } from './selfCheck';
