@@ -19,22 +19,22 @@ Google führt ab 2027 schrittweise ein, dass Apps auch außerhalb des Play Store
 
 ## 2. Google-Play-Konto
 
-**Empfehlung: Organisationskonto.** Google verlangt es für „Health apps, such as medical apps“. Ob ein Arbeitsheft zur Selbstreflexion darunterfällt, sagt Google nicht eindeutig: „Stress Management, Relaxation, Mental Acuity“ zählt als Gesundheit und Fitness, „Mental and Behavioral Health“ als Medizin. Weil die App von einer Psychotherapiepraxis kommt, ist das persönliche Konto ein Risiko.
+**Entschieden (Uwe, 23.12.2026): persönliches Konto.** Die App ist ein Arbeitsheft zur Selbstreflexion und keine medizinische App. Eine D-U-N-S-Nummer ist nicht nötig.
 
-| | Persönliches Konto | Organisationskonto |
-|---|---|---|
-| Voraussetzung | Ausweis und Adresse | zusätzlich D-U-N-S-Nummer der Praxis (kostenlos bei Dun & Bradstreet) |
-| Testpflicht vor der Veröffentlichung | 12 Testpersonen, 14 Tage ohne Unterbrechung | Google nennt die Pflicht nur für persönliche Konten |
-| Öffentlich sichtbar | Name, Land, E-Mail | Name, D-U-N-S-Nummer, Adresse, E-Mail, Telefon |
-| Gebühr | einmalig (laut Fachseiten 25 US-Dollar) | gleich |
+**Das brauchst du:**
 
-- Beantrage die D-U-N-S-Nummer nur direkt bei Dun & Bradstreet. Frag dort nach, wie der Eintrag für eine Einzelpraxis lauten muss. Name und Adresse müssen zum Google-Konto passen.
-- **Patientinnen und Patienten nicht als Testpersonen mit E-Mail-Adresse eintragen.** Damit gäbst du Google ihre Adressen. Das berührt deine Schweigepflicht.
+- Google-Konto, Ausweis, Adresse und Zahlungsmittel für die einmalige Gebühr (laut Fachseiten 25 US-Dollar). Öffentlich sichtbar sind später Name, Land und E-Mail-Adresse.
+- **Einmal ein echtes Android-Handy** ab Android 10. Google verlangt diese Prüfung bei neuen persönlichen Konten, bevor die App in den Store darf. Du meldest dich dort in der App „Play Console“ an und bestätigst. Laut Google dauert das weniger als eine Minute.
+- **12 Testpersonen mit Android-Handy**, die 14 Tage ohne Unterbrechung im geschlossenen Test angemeldet bleiben. Lade lieber ein paar mehr ein. Google fragt danach, wie getestet wurde und was du geändert hast, und prüft meist bis zu sieben Tage.
+
+**Patientinnen und Patienten nicht als Testpersonen eintragen.** Damit gäbst du Google ihre Adressen. Das berührt deine Schweigepflicht. Geeignet sind Familie, Freundeskreis, Kolleginnen und Kollegen.
+
+**Restrisiko:** Google verlangt für „Health apps, such as medical apps“ ein Organisationskonto. Stuft Google die App bei der Prüfung so ein, wäre doch eines nötig. Deshalb müssen alle Angaben und Texte durchgehend zu Selbstreflexion und Entspannung passen.
 
 ## 3. In den Play Store
 
 1. App bauen: `npx eas-cli@latest build --platform android --profile production`.
-2. Die Datei beim ersten Mal von Hand in der Play Console hochladen, zuerst als internen Test.
+2. Die Datei beim ersten Mal von Hand in der Play Console hochladen, zuerst als internen Test, danach als geschlossenen Test mit den 12 Testpersonen.
 3. Angaben ausfüllen:
 
 | Frage | Vorschlag |
@@ -63,6 +63,7 @@ Google führt ab 2027 schrittweise ein, dass Apps auch außerhalb des Play Store
 
 - Kontoart: https://support.google.com/googleplay/android-developer/answer/13634885
 - Angaben für das Konto: https://support.google.com/googleplay/android-developer/answer/13628312
+- Prüfung mit echtem Handy: https://support.google.com/googleplay/android-developer/answer/14316361
 - Testpflicht: https://support.google.com/googleplay/android-developer/answer/14151465
 - Erklärung zu Gesundheits-Apps: https://support.google.com/googleplay/android-developer/answer/14738291
 - Hinweis in der Beschreibung: https://support.google.com/googleplay/android-developer/answer/16679511
