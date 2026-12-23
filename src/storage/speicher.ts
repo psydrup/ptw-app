@@ -10,6 +10,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { alleAufnahmeDateienLoeschen } from './aufnahmeDatei';
+import { geteilteDateienLoeschen } from './datei';
 import { entschluesseln, verschluesseln } from './tresor';
 import { verlaufMerken } from './verlauf';
 
@@ -69,6 +70,7 @@ export async function allesLoeschen(): Promise<void> {
   const alle = await AsyncStorage.getAllKeys();
   await AsyncStorage.multiRemove(alle.filter((k) => k.startsWith(PRAEFIX)));
   alleAufnahmeDateienLoeschen();
+  geteilteDateienLoeschen();
 }
 
 /** Ein Eintrag der Sicherung muss lesbar sein, sonst überschreibt eine beschädigte Datei gute Einträge. */

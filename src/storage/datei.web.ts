@@ -26,3 +26,7 @@ export function textDateiOeffnen(): Promise<string | null> {
     input.click();
   });
 }
+
+export function geteilteDateienLoeschen() {
+  // Im Browser liegt nichts im Zwischenspeicher.
+}

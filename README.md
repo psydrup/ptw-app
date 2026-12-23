@@ -48,6 +48,11 @@ Node-Version aus `.node-version`, Cache-Regeln aus `public/_headers`. Push auf `
 Einstellungen in `app.json` (`ios`) und `eas.json`, Anleitung und Store-Texte in `docs/testflight.md`.
 Die Build-Nummer zählt EAS selbst hoch. Die Webversion ist davon unabhängig.
 
+## Android
+
+Einstellungen in `app.json` (`android`) und `eas.json` (`preview` = Testdatei fürs Handy, `production` = Play Store),
+Anleitung und Google-Regeln in `docs/android.md`.
+
 ## Neue Liste anlegen
 
 Eine Liste wie „Meine inneren Anteile“ besteht nur aus Inhalt: neue Datei nach dem Muster
