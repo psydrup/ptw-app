@@ -1,7 +1,7 @@
 import { useAudioPlayer } from 'expo-audio';
 import { useState } from 'react';
 
-import { erinnerungen, glocke as inhalt, klaenge } from '@/content';
+import { erinnerungen, glocke as inhalt, glockenKlang } from '@/content';
 import { farben } from '@/design';
 import {
   GLOCKE_LEER,
@@ -23,7 +23,7 @@ import { Text } from './Text';
 export function GlockenKarte() {
   const { wert: e, setzen, geladen } = useGespeichert<GlockenEinstellung>(SCHLUESSEL.glocke, GLOCKE_LEER);
   const [keineErlaubnis, setKeineErlaubnis] = useState(false);
-  const klang = useAudioPlayer(klaenge.klangschale);
+  const klang = useAudioPlayer(glockenKlang);
   if (!geladen) return null;
 
   const aendern = async (neu: GlockenEinstellung) => {
