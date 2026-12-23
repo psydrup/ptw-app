@@ -1,5 +1,5 @@
 import Slider from '@react-native-community/slider';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { farben } from '@/design';
 
@@ -17,10 +17,27 @@ type Props = {
 
 /** Regler mit ganzen Zahlen. Läuft intern ab 0, weil die Web-Version einen Startwert 0 sonst auf das Minimum setzt. */
 export function Regler({ min, max, wert, onAendern, beschriftung, skala }: Props) {
+  // Der Regler ist im Browser sonst nur mit Finger oder Maus zu bedienen.
+  const tastatur =
+    Platform.OS === 'web'
+      ? {
+          tabIndex: 0 as const,
+          onKeyDown: (e: { nativeEvent: { key: string }; preventDefault: () => void }) => {
+            const schritt = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.nativeEvent.key];
+            if (!schritt) return;
+            e.preventDefault();
+            onAendern(Math.min(max, Math.max(min, wert + schritt)));
+          },
+        }
+      : {};
   return (
     <View>
       <Slider
         accessibilityLabel={beschriftung}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={wert}
+        {...tastatur}
         minimumValue={0}
         maximumValue={max - min}
         step={1}
