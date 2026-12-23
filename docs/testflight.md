@@ -1,8 +1,8 @@
 # PTW App: Weg zu TestFlight
 
-Stand: 21. Dezember 2026. Entwurf für Uwe.
+Stand: 23. Dezember 2026. Entwurf für Uwe.
 
-Vorher zu klären: ob die App ein Medizinprodukt ist. Das steht in der eigenen Einschätzung „PTW-App-Medizinprodukt-Einschaetzung.pdf“. Die Frage gilt auch für die Online-Version.
+Zur Medizinprodukt-Frage gibt es eine eigene Einschätzung („PTW-App-Medizinprodukt-Einschaetzung.pdf“). Die empfohlenen Änderungen sind umgesetzt, die Fachprüfung steht noch aus. Neue Funktionen und alle Store-Texte müssen zur Zweckbestimmung unter „Über die App“ passen.
 
 ## 1. Schritt für Schritt zu TestFlight
 
@@ -27,15 +27,16 @@ Vorher zu klären: ob die App ein Medizinprodukt ist. Das steht in der eigenen E
 - **Apple kann die Anmeldung als Einzelperson beanstanden.** Die Regel 5.1.1 (ix) sagt, dass Apps für Gesundheitsleistungen von einer Organisation kommen sollen. Als Einzelpraxis geht das nicht ohne eigene Rechtsform. Unser Argument steht in Teil 2 bei den Prüfhinweisen. Sicher ist das Ergebnis nicht.
 - **Ein Test-Build läuft nach 90 Tagen ab.** Vorher muss ein neuer kommen, sonst öffnet sich die App nicht mehr.
 - **Die Sicherung als Datei geht bisher nur im Browser.** Bis sie auch auf dem iPhone geht, sind die Einträge bei einem Handywechsel weg.
+- **Die Achtsamkeitsglocke** klingt von selbst nur in der Handy-App. Teste sie auf dem iPhone zuerst, auch mit gesperrtem Bildschirm.
 - **Die Atemmeditation** steht unter einer Lizenz nur für nicht kommerzielle Nutzung. Ersetze sie am besten durch deine eigene Aufnahme.
 
 ## 2. Texte für App Store Connect (Entwürfe)
 
-Die Texte gehen davon aus, dass die Medizinprodukt-Frage geklärt ist und die empfohlenen Änderungen umgesetzt sind.
+Die Formulierungen folgen der Zweckbestimmung in der App.
 
 **Name:** PTW App (Apple vergibt jeden Namen nur einmal. Ersatz: „PTW App – Praxis Waldmann“)
 
-**Untertitel:** Begleiter zwischen Sitzungen
+**Untertitel:** Dein Heft zur Selbstreflexion
 
 **Bundle-ID (Vorschlag):** `de.psychotherapiewaldmann.ptwapp`. Nach dem ersten Hochladen nicht mehr änderbar.
 
@@ -43,19 +44,19 @@ Die Texte gehen davon aus, dass die Medizinprodukt-Frage geklärt ist und die em
 
 **Beschreibung:**
 
-> Die PTW App begleitet dich in der Zeit zwischen deinen Sitzungen in der Praxis Psychotherapie Waldmann.
+> Die PTW App ist ein digitales Arbeitsheft zur Selbstreflexion und für dein persönliches Wohlbefinden. Die Praxis Psychotherapie Waldmann stellt sie ihren Patientinnen und Patienten begleitend zur Verfügung.
 >
-> Du findest hier Arbeitsblätter zum Nachdenken über dich selbst, Übungen zum Anhören, ein Dankbarkeitstagebuch, deine eigenen Ziele und einen Notfallkoffer, den du in ruhigen Zeiten selbst packst.
+> Du findest hier Arbeitsblätter, um über dich, deine Beziehungen und deine Stärken nachzudenken, Achtsamkeits- und Entspannungsübungen zum Anhören, ein Dankbarkeitstagebuch, deine eigenen Ziele und eine Achtsamkeitsglocke, die dich am Tag zum Innehalten einlädt.
 >
 > Alles, was du einträgst, bleibt auf deinem Gerät. Es gibt kein Konto, keine Werbung und kein Tracking. Auch die Praxis kann deine Einträge nicht sehen.
 >
-> Die App stellt keine Diagnosen und ersetzt keine Therapie und keine ärztliche Hilfe. Sprich über gesundheitliche Entscheidungen immer mit deiner Therapeutin, deinem Therapeuten oder ärztlichem Personal. In akuter Gefahr wähle 112.
+> Die App stellt keine Diagnosen und gibt keine Behandlungsempfehlungen. Sie ist kein Medizinprodukt und ersetzt weder Psychotherapie noch ärztliche Hilfe. Sprich über gesundheitliche Entscheidungen immer mit deiner Therapeutin, deinem Therapeuten oder ärztlichem Personal. In akuter Gefahr wähle 112.
 
-**Schlüsselwörter:** Selbstfürsorge,Achtsamkeit,Dankbarkeit,Tagebuch,Ressourcen,Übungen,Ziele,Atem,Notfallkoffer
+**Schlüsselwörter:** Selbstfürsorge,Achtsamkeit,Dankbarkeit,Tagebuch,Ressourcen,Übungen,Ziele,Atem,Klangschale
 
 **Beta-Beschreibung (TestFlight, Pflichtfeld):**
 
-> Testversion der Begleit-App der Praxis Psychotherapie Waldmann. Bitte probiere die Bereiche in Ruhe aus und schreib, was unklar ist oder nicht funktioniert. Bitte schick keine persönlichen Inhalte und keine Bildschirmfotos mit deinen Einträgen mit: Rückmeldungen laufen über Apple.
+> Testversion des digitalen Arbeitshefts der Praxis Psychotherapie Waldmann. Bitte probiere die Bereiche in Ruhe aus und schreib, was unklar ist oder nicht funktioniert. Bitte schick keine persönlichen Inhalte und keine Bildschirmfotos mit deinen Einträgen mit: Rückmeldungen laufen über Apple.
 
 **Datenschutz-Adresse:** https://ptw-app.u-waldmann.workers.dev/datenschutz
 
@@ -65,7 +66,7 @@ Die Texte gehen davon aus, dass die Medizinprodukt-Frage geklärt ist und die em
 
 **Hinweise für die Prüfung (Englisch):**
 
-> This app accompanies patients of one psychotherapy practice between their sessions. The developer is the licensed psychotherapist who runs the practice as a sole proprietor, so there is no separate legal entity. The app itself provides no treatment, no diagnosis and no remote care. It contains worksheets, audio exercises and a personal journal. All entries are encrypted and stored only on the device. There is no account, no server and no tracking. No login is needed. Emergency numbers are available in the app under Infos > Hilfe in Krisen.
+> This app is a digital workbook for self-reflection and personal well-being, offered by one psychotherapy practice to its patients. The developer is the licensed psychotherapist who runs the practice as a sole proprietor, so there is no separate legal entity. The app is not a medical device. It does not diagnose, treat or monitor any condition and gives no treatment recommendations. It contains worksheets, audio exercises, a personal journal and an optional mindfulness bell (local notifications). All entries are encrypted and stored only on the device. There is no account, no server for user data and no tracking. No login is needed. Emergency numbers are available in the app under Infos > Hilfe in Krisen.
 
 ### Datenschutz-Angaben und Fragen von Apple
 
@@ -75,7 +76,7 @@ Die Texte gehen davon aus, dass die Medizinprodukt-Frage geklärt ist und die em
 | Tracking? | Nein |
 | Verschlüsselung? | Ja, Standardverfahren zusätzlich zu dem von Apple. |
 | Vertrieb in Frankreich? | Nein. Nur Deutschland auswählen, dann braucht es keinen Nachweis. |
-| Reguliertes Medizinprodukt? | Nein, aber erst ankreuzen, wenn die Einschätzung geklärt ist. |
+| Reguliertes Medizinprodukt? | Nein, wie in der Zweckbestimmung. Am besten nach der Fachprüfung ankreuzen. |
 | Altersfreigabe, medizinische Inhalte? | Ja, ehrlich angeben. |
 | Mikrofon, Mitteilungen, Face ID? | Nur auf Wunsch, deutsche Texte sind hinterlegt. |
 
