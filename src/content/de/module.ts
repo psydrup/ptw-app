@@ -154,17 +154,6 @@ export const module: Modul[] = [
     pfad: '/meditation?bereich=selbstregulation',
   },
   {
-    id: 'pendeln',
-    modus: 'regulation',
-    abschnitt: 'selbstregulation',
-    zielgruppen: ['patienten'],
-    titel: 'Pendeln',
-    kurz: 'Zwischen Anspannung und einer angenehmen Stelle im Körper hin und her wechseln.',
-    grafik: 'modul-pendeln',
-    status: 'verfuegbar',
-    pfad: '/pendeln',
-  },
-  {
     id: 'dankbarkeit',
     modus: 'regulation',
     abschnitt: 'selbstregulation',
