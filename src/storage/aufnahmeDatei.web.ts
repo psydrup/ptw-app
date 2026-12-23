@@ -9,6 +9,14 @@ export async function aufnahmeDauerhaftSichern(tempUri: string, _id: string): Pr
   });
 }
 
+export const aufnahmeAbspielbar = async (uri: string) => uri;
+export const aufnahmeFuerSicherung = async (uri: string) => uri;
+export const aufnahmeAusSicherung = async (uri: string, _id: string) => uri;
+
 export function aufnahmeDateiLoeschen(_uri: string) {
   // Im Browser steckt die Aufnahme im Speicher-Eintrag selbst.
+}
+
+export function alleAufnahmeDateienLoeschen() {
+  // Im Browser verschwinden die Aufnahmen mit den Einträgen.
 }

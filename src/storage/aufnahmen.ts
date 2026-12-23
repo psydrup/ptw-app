@@ -3,6 +3,7 @@ import { aufnahmeDateiLoeschen, aufnahmeDauerhaftSichern } from './aufnahmeDatei
 import { SCHLUESSEL } from './schluessel';
 import { lesen, schreiben } from './speicher';
 
+/** `uri`: auf dem Handy der Dateiname, im Browser eine Daten-URL. Zum Abspielen durch aufnahmeAbspielbar() schicken. */
 export type Aufnahme = { id: string; uri: string; erstellt: string };
 export type Aufnahmen = Record<string, Aufnahme>;
 

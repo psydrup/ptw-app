@@ -43,6 +43,11 @@ npm run build:web         # Web-Version nach dist/ inkl. PWA (Manifest, Service 
 `wrangler.jsonc` baut mit `npm run build:web` und liefert `dist` als statische Dateien mit SPA-Fallback aus.
 Node-Version aus `.node-version`, Cache-Regeln aus `public/_headers`. Push auf `main` = veröffentlichen.
 
+## iPhone (TestFlight)
+
+Einstellungen in `app.json` (`ios`) und `eas.json`, Anleitung und Store-Texte in `docs/testflight.md`.
+Die Build-Nummer zählt EAS selbst hoch. Die Webversion ist davon unabhängig.
+
 ## Neue Liste anlegen
 
 Eine Liste wie „Meine inneren Anteile“ besteht nur aus Inhalt: neue Datei nach dem Muster
@@ -56,6 +61,7 @@ Listen können Abschnitte haben (`abschnitt` am Feld), neueste Einträge zuerst 
 
 - **Meditationen:** MP3 nach `assets/audio/`, Eintrag nach der Vorlage oben in `src/content/de/meditationen.ts`. Audios werden nicht vorab offline gespeichert (zu groß).
 - **Achtsamkeitsglocke:** Zeiten in `src/logik/achtsamkeitsglocke.ts`, Planung in `src/logik/benachrichtigung.ts` (nur Handy-App). Klang: `assets/klaenge/klangschale.wav`, am Computer selbst erzeugt, ohne fremde Rechte. Eigene Aufnahme: Datei unter demselben Namen ersetzen (WAV, unter 30 Sekunden), danach neue App-Version bauen.
+- **Sicherung:** `src/storage/sicherung.ts` (Datei mit Passwort, scrypt + XChaCha20, samt Sprachaufnahmen). Alte Dateien ohne Passwort lassen sich weiter einspielen.
 - **PIN-Sperre:** `src/storage/pin.ts` (nur Hash mit Salz, Schlüssel `fdpin` außerhalb der Sicherung), Sperre in `src/app/_layout.tsx` (Hilfe bleibt erreichbar, Neu-Sperre nach 3 Min. Abwesenheit). Sichtschutz, keine Verschlüsselung.
 - **App-Symbol:** aus dem Praxis-Logo erzeugt (Dateien unter `assets/images/` und `public/`).
 

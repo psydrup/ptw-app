@@ -321,7 +321,19 @@ export type SicherungInhalt = {
   einspielenKnopf: string;
   einspielenErfolg: string;
   einspielenFehler: string;
-  nichtVerfuegbar: string;
+  passwortNeu: string;
+  passwortWiederholen: string;
+  passwortHinweis: string;
+  passwortZuKurz: string;
+  passwortUngleich: string;
+  passwortEingeben: string;
+  passwortFalsch: string;
+  passwortWeiter: string;
+  abbrechen: string;
+  arbeitet: string;
+  speichernFehler: string;
+  biometrieGrund: string;
+  biometrieFehler: string;
   loeschenTitel: string;
   loeschenText: string;
   loeschenKnopf: string;
@@ -631,6 +643,7 @@ export type AufnahmeInhalt = {
   loeschenBestaetigen: string;
   keineErlaubnis: string;
   fehler: string;
+  nichtLesbar: string;
   erstNachSpeichern: string;
   /** Pause zwischen den Wiederholungen in Sekunden. */
   pauseSekunden: number;
