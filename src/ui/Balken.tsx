@@ -15,7 +15,9 @@ export function Balken({ beschriftung, prozent }: Props) {
       accessible
       accessibilityLabel={`${beschriftung}: ${wert} Prozent`}>
       <View style={styles.kopf}>
-        <Text art="textFett">{beschriftung}</Text>
+        <Text art="textFett" style={styles.text}>
+          {beschriftung}
+        </Text>
         <Text leise>{wert} %</Text>
       </View>
       <View style={styles.spur}>
@@ -27,7 +29,8 @@ export function Balken({ beschriftung, prozent }: Props) {
 
 const styles = StyleSheet.create({
   zeile: { gap: abstand.xs },
-  kopf: { flexDirection: 'row', justifyContent: 'space-between' },
+  kopf: { flexDirection: 'row', justifyContent: 'space-between', gap: abstand.s },
+  text: { flexShrink: 1, minWidth: 0 },
   spur: { height: 14, borderRadius: radius.s, backgroundColor: farben.flaecheGedaempft, overflow: 'hidden' },
   fuellung: { height: '100%', backgroundColor: farben.akzent, borderRadius: radius.s },
 });

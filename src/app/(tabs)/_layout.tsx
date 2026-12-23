@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
-import { Image } from 'react-native';
+import { Image, useWindowDimensions } from 'react-native';
 
 import { infos, modi, texte } from '@/content';
 import { farben, infosTabSymbol, modusSymbol, schatten, schrift, therapieTabLogo } from '@/design';
@@ -14,6 +14,8 @@ const route = { selbstexploration: 'index', regulation: 'regulation', therapiefo
 /** Die drei Bereiche und „Infos“ mit der Leiste unten. Beim ersten Start geht es zur Auswahl. */
 export default function BereicheLayout() {
   const { wert: profil, geladen } = useGespeichert<Profil | null>(SCHLUESSEL.profil, null);
+  // Auf sehr schmalen Bildschirmen rückt die Leiste an den Rand, damit die Namen ganz zu lesen sind.
+  const rand = useWindowDimensions().width < 360 ? 4 : 14;
   if (!geladen) return <Screen>{null}</Screen>;
   if (!profil) return <Redirect href="/willkommen" />;
 
@@ -27,10 +29,10 @@ export default function BereicheLayout() {
         sceneStyle: { backgroundColor: farben.hintergrund, paddingBottom: 92 },
         tabBarStyle: {
           position: 'absolute',
-          left: 14,
-          right: 14,
+          left: rand,
+          right: rand,
           bottom: 14,
-          marginHorizontal: 14,
+          marginHorizontal: rand,
           backgroundColor: farben.flaeche,
           borderTopWidth: 0,
           borderRadius: 30,

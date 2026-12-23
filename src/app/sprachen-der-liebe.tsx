@@ -53,7 +53,7 @@ export default function SprachenDerLiebe() {
           gewaehlt={gewaehlt}
           onWahl={(w) => {
             setAntworten({ ...antworten, [aussage.id]: w });
-            if (!letzte) setTimeout(() => setNr((n) => Math.min(n + 1, gesamt - 1)), 250);
+            if (!letzte) setTimeout(() => setNr((n) => (n === nr ? n + 1 : n)), 250);
           }}
         />
         <View style={styles.knoepfe}>

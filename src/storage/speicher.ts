@@ -84,8 +84,20 @@ export async function allesLoeschen(): Promise<void> {
   await AsyncStorage.multiRemove(alle.filter((k) => k.startsWith(PRAEFIX)));
 }
 
+/** Ein Eintrag der Sicherung muss lesbar sein, sonst überschreibt eine beschädigte Datei gute Einträge. */
+function istUmschlag(wert: unknown): boolean {
+  if (typeof wert !== 'string') return false;
+  try {
+    const u = JSON.parse(wert) as Umschlag<unknown> | null;
+    return typeof u === 'object' && u !== null && 'daten' in u;
+  } catch {
+    return false;
+  }
+}
+
 /** Prüft, ob ein eingelesenes Objekt eine Sicherung dieser App ist. */
 export function istSicherung(x: unknown): x is Sicherung {
   const s = x as Sicherung;
-  return !!s && s.app === 'fuereinander-da' && typeof s.eintraege === 'object' && s.eintraege !== null;
+  if (!s || s.app !== 'fuereinander-da' || typeof s.eintraege !== 'object' || s.eintraege === null || Array.isArray(s.eintraege)) return false;
+  return Object.values(s.eintraege).every(istUmschlag);
 }

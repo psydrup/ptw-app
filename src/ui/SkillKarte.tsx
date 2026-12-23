@@ -20,7 +20,7 @@ export function SkillKarte({ skill, bewertung, onBewerten, mitBereichen }: Props
   const [offen, setOffen] = useState(false);
   return (
     <View style={styles.karte}>
-      <Pressable accessibilityRole="button" accessibilityState={{ expanded: offen }} onPress={() => setOffen(!offen)}>
+      <Pressable accessibilityRole="button" aria-expanded={offen} onPress={() => setOffen(!offen)}>
         <View style={styles.kopf}>
           <Text art="textFett" style={styles.name}>
             {skill.name}

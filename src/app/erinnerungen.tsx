@@ -27,6 +27,7 @@ export default function ErinnerungenSeite() {
   if (!geladen) return <Screen>{null}</Screen>;
 
   const [aktuell, ...frueher] = daten.liste;
+  const oeffnen = (m: Mitnahme) => (setLoeschenGefragt(false), setBearbeitet(m));
   const e = daten.erinnerung;
 
   const speichernUndPlanen = async (neu: MitnahmenDaten) => {
@@ -86,13 +87,13 @@ export default function ErinnerungenSeite() {
         {aktuell ? (
           <>
             <Text farbe={farben.akzent}>{aktuell.text}</Text>
-            <Button art="neben" titel={inhalt.bearbeiten} onPress={() => setBearbeitet(aktuell)} />
+            <Button art="neben" titel={inhalt.bearbeiten} onPress={() => oeffnen(aktuell)} />
           </>
         ) : (
           <Text leise>{inhalt.keineMitnahme}</Text>
         )}
       </Card>
-      <Button titel={inhalt.neu} onPress={() => setBearbeitet(neueMitnahme())} />
+      <Button titel={inhalt.neu} onPress={() => oeffnen(neueMitnahme())} />
 
       <Card>
         <Text art="textFett">{inhalt.erinnerungTitel}</Text>
@@ -152,7 +153,7 @@ export default function ErinnerungenSeite() {
         <Text leise>{inhalt.protokollLeer}</Text>
       ) : (
         frueher.map((m) => (
-          <Pressable key={m.id} accessibilityRole="button" onPress={() => setBearbeitet(m)}>
+          <Pressable key={m.id} accessibilityRole="button" onPress={() => oeffnen(m)}>
             <Card gedaempft>
               <Text>{m.text}</Text>
               {m.veraendert ? (

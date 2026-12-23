@@ -20,5 +20,5 @@ export const sicherung: SicherungInhalt = {
   loeschenKnopf: 'Alle Einträge löschen',
   loeschenBestaetigen: 'Wirklich alles löschen? Noch einmal tippen',
   geloescht: 'Alle Einträge wurden gelöscht.',
-  dateiname: 'fuereinander-da-sicherung',
+  dateiname: 'ptw-app-sicherung',
 };

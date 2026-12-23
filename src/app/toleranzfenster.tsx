@@ -38,7 +38,7 @@ export default function ToleranzfensterSeite() {
           <Pressable
             key={z}
             accessibilityRole="button"
-            accessibilityState={{ expanded: offen === z }}
+            aria-expanded={offen === z}
             onPress={() => setOffen(offen === z ? null : z)}
             style={[
               styles.zone,

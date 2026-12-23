@@ -303,6 +303,7 @@ export type BereichsListeInhalt = {
   speichern: string;
   abbrechen: string;
   loeschen: string;
+  loeschenBestaetigen: string;
   leer: string;
   hinweis?: string;
 };
@@ -729,6 +730,7 @@ export type KoerperkarteInhalt = {
   speichern: string;
   abbrechen: string;
   loeschen: string;
+  loeschenBestaetigen: string;
   eintraegeTitel: string;
   leer: string;
 };
