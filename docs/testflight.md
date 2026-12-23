@@ -26,7 +26,7 @@ Zur Medizinprodukt-Frage gibt es eine eigene Einschätzung („PTW-App-Medizinpr
 - **Lade Patientinnen und Patienten nur über den öffentlichen Link ein, nicht per E-Mail.** Bei einer E-Mail-Einladung gibst du Name oder Adresse an Apple weiter. Das berührt deine Schweigepflicht. Den Link gibst du in der Sitzung weiter.
 - **Apple kann die Anmeldung als Einzelperson beanstanden.** Die Regel 5.1.1 (ix) sagt, dass Apps für Gesundheitsleistungen von einer Organisation kommen sollen. Als Einzelpraxis geht das nicht ohne eigene Rechtsform. Unser Argument steht in Teil 2 bei den Prüfhinweisen. Sicher ist das Ergebnis nicht.
 - **Ein Test-Build läuft nach 90 Tagen ab.** Vorher muss ein neuer kommen, sonst öffnet sich die App nicht mehr.
-- **Die Sicherung als Datei geht bisher nur im Browser.** Bis sie auch auf dem iPhone geht, sind die Einträge bei einem Handywechsel weg.
+- **Vor einem Handywechsel eine Sicherung speichern** (Infos > Meine Daten). Ohne die Datei und ihr Passwort sind die Einträge auf dem neuen Handy weg.
 - **Die Achtsamkeitsglocke** klingt von selbst nur in der Handy-App. Teste sie auf dem iPhone zuerst, auch mit gesperrtem Bildschirm.
 - **Die Atemmeditation** steht unter einer Lizenz nur für nicht kommerzielle Nutzung. Ersetze sie am besten durch deine eigene Aufnahme.
 

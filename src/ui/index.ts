@@ -11,6 +11,7 @@ export { KopfKnoepfe } from './KopfKnoepfe';
 export { hatModule, ModulListe } from './ModulListe';
 export { Atemkreis } from './Atemkreis';
 export { Ebenen, Kreislauf } from './Schaubilder';
+export { PasswortFeld } from './PasswortFeld';
 export { PinFeld } from './PinFeld';
 export { PinSperre } from './PinSperre';
 export { InfoFensterRahmen, useInfoFenster } from './InfoFenster';

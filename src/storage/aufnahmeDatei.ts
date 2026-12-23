@@ -7,6 +7,7 @@
  */
 import { Directory, File, Paths } from 'expo-file-system';
 
+import { base64ZuBytes, bytesZuBase64 } from './base64';
 import { bytesEntschluesseln, bytesVerschluesseln } from './tresor';
 
 const ordner = () => new Directory(Paths.document, 'aufnahmen');
@@ -15,21 +16,37 @@ const abspielDatei = (name: string) => new File(abspielOrdner(), name.replace(/\
 
 /** Verschlüsselt die Aufnahme dauerhaft ablegen und das unverschlüsselte Original löschen. */
 export async function aufnahmeDauerhaftSichern(tempUri: string, id: string): Promise<string> {
-  if (!ordner().exists) ordner().create({ intermediates: true });
-  const name = `${id}-${Date.now()}.enc`;
   const original = new File(tempUri);
-  const ziel = new File(ordner(), name);
-  ziel.create();
-  ziel.write(await bytesVerschluesseln(await original.bytes()));
+  const name = await verschluesseltAblegen(await original.bytes(), id);
   original.delete();
   return name;
+}
+
+async function verschluesseltAblegen(daten: Uint8Array, id: string): Promise<string> {
+  if (!ordner().exists) ordner().create({ intermediates: true });
+  const name = `${id}-${Date.now()}.enc`;
+  const ziel = new File(ordner(), name);
+  ziel.create();
+  ziel.write(await bytesVerschluesseln(daten));
+  return name;
+}
+
+const entschluesselteBytes = async (name: string) => bytesEntschluesseln(await new File(ordner(), name).bytes());
+
+/** Für die Sicherung: dieselbe Daten-URL, die auch der Browser speichert. So passt die Datei überall. */
+export async function aufnahmeFuerSicherung(name: string): Promise<string> {
+  return `data:audio/mp4;base64,${bytesZuBase64(await entschluesselteBytes(name))}`;
+}
+
+export async function aufnahmeAusSicherung(datenUrl: string, id: string): Promise<string> {
+  return verschluesseltAblegen(base64ZuBytes(datenUrl.slice(datenUrl.indexOf(',') + 1)), id);
 }
 
 /** Adresse, die der Player abspielen kann. */
 export async function aufnahmeAbspielbar(name: string): Promise<string> {
   const kopie = abspielDatei(name);
   if (!kopie.exists) {
-    const daten = await bytesEntschluesseln(await new File(ordner(), name).bytes());
+    const daten = await entschluesselteBytes(name);
     if (!abspielOrdner().exists) abspielOrdner().create({ intermediates: true });
     kopie.create({ overwrite: true });
     kopie.write(daten);
