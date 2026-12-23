@@ -5,5 +5,6 @@ export * from './profil';
 export * from './datei';
 export * from './pin';
 export * from './aufnahmen';
+export { aufnahmeAbspielbar } from './aufnahmeDatei';
 export * from './biometrie';
 export * from './verlauf';
