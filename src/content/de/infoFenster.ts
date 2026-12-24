@@ -39,7 +39,7 @@ export const infoFenster: InfoFensterInhalt = {
       vorher: { text: 'Kernverletzungen und Gegengifte eintragen', pfad: '/gebrauchsanweisung' },
     },
     '/toleranzfenster': {
-      text: 'Das Toleranzfenster ist ein Bild dafür, wie angespannt oder ruhig Menschen sein können. Hier kannst du die vier Bereiche nachlesen. Darunter stehen die Skills und Ressourcen, die du dir selbst zusammengestellt hast.',
+      text: 'Das Toleranzfenster ist ein Bild dafür, wie angespannt oder ruhig Menschen sein können. Hier kannst du die vier Bereiche nachlesen und mit dem Regler für dich schauen, wo du gerade bist. Der Wert wird nicht gespeichert. Darunter stehen die Skills und Ressourcen, die du dir selbst zusammengestellt hast.',
     },
     '/skills': {
       text: 'Hier findest du alle Skills. Probiere sie aus und markiere, was dir guttut. So findest du es in deiner Liste wieder.',

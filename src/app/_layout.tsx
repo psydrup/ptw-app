@@ -1,4 +1,5 @@
 import { Montserrat_400Regular, Montserrat_600SemiBold, Montserrat_700Bold, useFonts } from '@expo-google-fonts/montserrat';
+import { setAudioModeAsync } from 'expo-audio';
 import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
@@ -56,6 +57,8 @@ export default function Layout() {
       setGesperrt(da);
       SplashScreen.hideAsync();
     });
+    // Ohne das bleibt auf dem iPhone im Lautlos-Modus jeder Ton in der App stumm.
+    setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
     glockeAuffrischen().catch(() => undefined);
     const abo = AppState.addEventListener('change', (zustand) => {
       if (zustand !== 'active') {
@@ -107,7 +110,7 @@ function Inhalt() {
         contentStyle: { backgroundColor: farben.hintergrund },
         headerRight: () => <KopfKnoepfe />,
       }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: texte.zurueckZumMenue }} />
       <Stack.Screen name="meditation" options={{ title: meditationen.titel }} />
       <Stack.Screen name="gegengift" options={{ title: gegengiftKarte.titel }} />
       <Stack.Screen name="ueber" options={{ title: texte.ueberDieApp }} />

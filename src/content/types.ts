@@ -145,6 +145,8 @@ export type AppTexte = {
   willkommenText: string;
   autoGespeichert: string;
   ueberDieApp: string;
+  /** Steht auf dem iPhone neben dem Pfeil, wenn es zu einem der vier Hauptbereiche zurückgeht. */
+  zurueckZumMenue: string;
 };
 
 /* ---------- Selbsteinschätzung Anker / Insel / Welle ---------- */
@@ -467,6 +469,11 @@ export type ToleranzfensterInhalt = {
   fensterTitel: string;
   aufnahmenTitel: string;
   einleitung: string;
+  reglerFrage: string;
+  /** Beschriftung der Skala an beiden Enden. */
+  skala: { links: string; rechts: string };
+  /** Ganze Zahlen auf der Skala, die zu jedem Bereich gehören, lückenlos von `ab.von` bis `hoch.bis`. */
+  grenzen: Record<ToleranzBereich, { von: number; bis: number }>;
   zonen: Record<ToleranzBereich, string>;
   links: { text: string; pfad: string }[];
   bereiche: Record<

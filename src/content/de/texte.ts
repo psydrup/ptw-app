@@ -74,4 +74,5 @@ export const texte: AppTexte = {
     'Diese App ist dein digitales Arbeitsheft zur Selbstreflexion, zur Verfügung gestellt von der Praxis Psychotherapie Waldmann. Hier findest du Übungen und Arbeitsblätter. Alles, was du einträgst, bleibt auf diesem Gerät.',
   autoGespeichert: 'Alles wird automatisch auf diesem Gerät gespeichert.',
   ueberDieApp: 'Über die App',
+  zurueckZumMenue: 'Menü',
 };

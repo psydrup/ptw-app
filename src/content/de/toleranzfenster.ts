@@ -1,17 +1,25 @@
 import type { ToleranzfensterInhalt } from '../types';
 
-/** Toleranzfenster mit vier Bereichen zum Nachlesen, ohne Auswahl oder Vorschläge durch die App. ENTWURF zur Durchsicht durch Uwe. */
+/** Toleranzfenster mit vier Bereichen zum Nachlesen, dazu eine Skala nur zum Anschauen: ohne Vorschläge durch die App, ohne Speicherung. ENTWURF zur Durchsicht durch Uwe. */
 export const toleranzfenster: ToleranzfensterInhalt = {
   titel: 'Selbstregulation',
   fensterTitel: 'Mein Toleranzfenster',
   aufnahmenTitel: 'Deine Gegengiftsätze zum Anhören',
   einleitung:
-    'Im Toleranzfenster kann man fühlen und gleichzeitig klar denken. Darüber wird die Anspannung sehr hoch, darunter wird es leer und taub. Tippe auf einen Bereich, um mehr darüber zu lesen.',
+    'Im Toleranzfenster kann man fühlen und gleichzeitig klar denken. Darüber wird die Anspannung sehr hoch, darunter wird es leer und taub. Stell den Regler so ein, wie es sich für dich gerade anfühlt: 10 ist höchste Anspannung, 0 ist ruhig, unter 0 wird es leer und taub. Der Wert wird nicht gespeichert. Tippe auf einen Bereich, um mehr darüber zu lesen.',
+  reglerFrage: 'Ich bin gerade bei',
+  skala: { links: '-5 abgeschaltet', rechts: '10 maximal' },
+  grenzen: {
+    hoch: { von: 7, bis: 10 },
+    mittel: { von: 3, bis: 6 },
+    niedrig: { von: -2, bis: 2 },
+    ab: { von: -5, bis: -3 },
+  },
   zonen: {
-    hoch: 'Hochspannung: Herzrasen, Druck, Kampf oder Flucht',
-    mittel: 'Mittlere Spannung: unruhig, angespannt, noch erreichbar',
-    niedrig: 'Niedrige Spannung: ruhig, wach, bei dir',
-    ab: 'Abgeschaltet: leer, taub, erstarrt, weit weg',
+    hoch: 'Hochspannung (7 bis 10): Herzrasen, Druck, Kampf oder Flucht',
+    mittel: 'Mittlere Spannung (3 bis 6): unruhig, angespannt, noch erreichbar',
+    niedrig: 'Niedrige Spannung (-2 bis 2): ruhig, wach, bei dir',
+    ab: 'Abgeschaltet (-5 bis -3): leer, taub, erstarrt, weit weg',
   },
   bereiche: {
     hoch: {

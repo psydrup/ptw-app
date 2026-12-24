@@ -3,25 +3,28 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { skills, toleranzfenster as inhalt, type ToleranzBereich } from '@/content';
-import { abstand, farben, radius, zonenFarben } from '@/design';
+import { abstand, farben, grosseZahl, radius, zonenFarben } from '@/design';
 import { listenSchluessel, type ListenEintrag } from '@/logik/liste';
 import { staerkste, type BereichsDaten } from '@/logik/bereichsliste';
 import { bewerten, favoriten, type SkillBewertungen } from '@/logik/skills';
+import { punktLage, ZONEN } from '@/logik/toleranzfenster';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
-import { AufnahmenListe, Card, Chips, Screen, SkillKarte, Text } from '@/ui';
+import { AufnahmenListe, Card, Chips, Regler, Screen, SkillKarte, Text } from '@/ui';
 
 const ZONE = 56;
-const ZONEN: ToleranzBereich[] = ['hoch', 'mittel', 'niedrig', 'ab'];
+const PUNKT = 24;
 
-/** Toleranzfenster zum Nachlesen, darunter eigene Favoriten und Ressourcen. Die App wählt nichts aus. */
+/** Toleranzfenster mit Skala zum Anschauen (nicht gespeichert), darunter eigene Favoriten und Ressourcen. Die App wählt nichts aus. */
 export default function ToleranzfensterSeite() {
   const { wert: anteile } = useGespeichert<ListenEintrag[]>(listenSchluessel('anteile'), []);
   const { wert: bewertungen, setzen } = useGespeichert<SkillBewertungen>(SCHLUESSEL.skillBewertungen, {});
   const { wert: ressourcen } = useGespeichert<BereichsDaten>(SCHLUESSEL.ressourcen, {});
   const [offen, setOffen] = useState<ToleranzBereich | null>(null);
+  const [wert, setWert] = useState(0);
   const [aktiver, setAktiver] = useState<string | null>(null);
   const [gefuehle, setGefuehle] = useState<string[]>([]);
 
+  const punkt = punktLage(wert, inhalt.grenzen);
   const meine = favoriten(skills.liste, bewertungen);
   const namen = anteile.map((e) => e.werte.name).filter(Boolean);
   const karte = (s: (typeof skills.liste)[number]) => (
@@ -48,9 +51,33 @@ export default function ToleranzfensterSeite() {
             ]}>
             <Text art="klein">{inhalt.zonen[z]}</Text>
             {offen === z ? <Text>{inhalt.bereiche[z].text}</Text> : null}
+            {punkt.zone === z ? (
+              <View style={[styles.punkt, { top: abstand.xs + punkt.anteil * (ZONE - PUNKT - 2 * abstand.xs) }]}>
+                <Text art="etikett" farbe={farben.akzentText}>
+                  {wert}
+                </Text>
+              </View>
+            ) : null}
           </Pressable>
         ))}
       </View>
+
+      <Card>
+        <View style={styles.wertZeile}>
+          <Text leise>{inhalt.reglerFrage}</Text>
+          <Text style={grosseZahl} farbe={farben.akzent}>
+            {wert}
+          </Text>
+        </View>
+        <Regler
+          min={inhalt.grenzen.ab.von}
+          max={inhalt.grenzen.hoch.bis}
+          wert={wert}
+          onAendern={setWert}
+          beschriftung={inhalt.reglerFrage}
+          skala={inhalt.skala}
+        />
+      </Card>
 
       {inhalt.links.map((l) => (
         <Card key={l.pfad} href={l.pfad as Href} gedaempft>
@@ -119,8 +146,20 @@ const styles = StyleSheet.create({
     paddingVertical: abstand.s,
     gap: abstand.xs,
     justifyContent: 'center',
-    paddingHorizontal: abstand.m,
+    paddingLeft: abstand.m,
+    paddingRight: 64,
   },
+  punkt: {
+    position: 'absolute',
+    right: abstand.m,
+    minWidth: 32,
+    height: PUNKT,
+    borderRadius: radius.rund,
+    backgroundColor: zonenFarben.punkt,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  wertZeile: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   fensterOben: { borderTopWidth: 2, borderColor: zonenFarben.rand },
   fensterUnten: { borderBottomWidth: 2, borderColor: zonenFarben.rand },
 });

@@ -1,6 +1,6 @@
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { meditationen as inhalt, type Meditation, type UebungsBereich } from '@/content';
@@ -61,7 +61,21 @@ export default function MeditationSeite() {
 function Player({ meditation }: { meditation: Meditation }) {
   const player = useAudioPlayer(meditation.datei!);
   const status = useAudioPlayerStatus(player);
+  const zuEnde = status.duration > 0 && status.currentTime >= status.duration - 0.3;
   const prozent = status.duration ? Math.round((status.currentTime / status.duration) * 100) : 0;
+
+  // „Abspielen“ in der Liste öffnet den Player und startet ihn auch.
+  useEffect(() => {
+    player.play();
+    verlaufMerken('uebung');
+  }, [player]);
+
+  async function umschalten() {
+    if (status.playing) return player.pause();
+    if (zuEnde) await player.seekTo(0);
+    player.play();
+    verlaufMerken('uebung');
+  }
 
   return (
     <Card>
@@ -71,7 +85,7 @@ function Player({ meditation }: { meditation: Meditation }) {
         <Button art="neben" titel={inhalt.zurueck15} onPress={() => player.seekTo(Math.max(0, status.currentTime - 15))} />
         <Button
           titel={status.playing ? inhalt.pause : inhalt.abspielen}
-          onPress={() => (status.playing ? player.pause() : (player.play(), verlaufMerken('uebung')))}
+          onPress={umschalten}
         />
       </View>
     </Card>
