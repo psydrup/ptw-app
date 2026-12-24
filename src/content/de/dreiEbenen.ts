@@ -15,7 +15,7 @@ export const dreiEbenen: DreiEbenenInhalt = {
   ebene1: {
     titel: 'Ebene 1: Was denke ich, was tue ich?',
     hinweis: 'Welche Gedanken sind da? Was tust du gerade oder möchtest du am liebsten tun?',
-    beispiel: 'Zum Beispiel: „Immer bin ich die Dumme.“ Ich ziehe mich zurück.',
+    beispiel: 'Zum Beispiel: „Immer mache ich alles falsch.“ Ich ziehe mich zurück.',
   },
   ebene2Titel: 'Ebene 2: Was fühle ich darunter?',
   ebene2Hinweis: 'Tippe an, was passt. Mehreres ist möglich.',

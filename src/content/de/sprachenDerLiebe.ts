@@ -1,13 +1,13 @@
 import type { SprachenTestInhalt } from '../types';
 
-/** Selbsttest Sprachen der Liebe: je Sprache 4 Aussagen. ENTWURF zur Durchsicht durch Uwe. */
+/** Selbsteinschätzung Sprachen der Liebe: je Sprache 4 Aussagen. ENTWURF zur Durchsicht durch Uwe. */
 export const sprachenDerLiebe: SprachenTestInhalt = {
   titel: 'Sprachen der Liebe',
   einleitung: [
     'Menschen zeigen und spüren Zuneigung auf unterschiedliche Weise. Manche fühlen sich durch Worte gemeint, andere durch gemeinsame Zeit, Berührung, kleine Geschenke oder tatkräftige Hilfe.',
-    'In diesem Selbsttest findest du heraus, was dir besonders guttut. Danach wählst du die ein bis drei Sprachen aus, die dir am wichtigsten sind. Es gibt kein richtig oder falsch.',
+    'In dieser Selbsteinschätzung findest du heraus, was dir besonders guttut. Danach wählst du die ein bis drei Sprachen aus, die dir am wichtigsten sind. Es gibt kein richtig oder falsch.',
   ],
-  starten: 'Test beginnen',
+  starten: 'Beginnen',
   frageVon: 'Aussage {nr} von {gesamt}',
   zurueck: 'Zurück',
   weiter: 'Weiter',
@@ -52,13 +52,11 @@ export const sprachenDerLiebe: SprachenTestInhalt = {
   ergebnisHinweis: 'Das Ergebnis ist eine Anregung, keine Einordnung. Du entscheidest selbst, was für dich stimmt.',
   auswahlTitel: 'Welche sind dir am wichtigsten?',
   auswahlHinweis: 'Wähle ein bis drei Sprachen aus. Du kannst auch eigene ergänzen.',
-  weitereTitel: 'Weitere Sprachen der Liebe',
   weitere: ['Verständnis und Mitgefühl', 'Unterstützung bei Zielen', 'Gemeinsam wachsen', 'Humor und Leichtigkeit'],
   eigeneTitel: 'Eigene Sprache ergänzen',
   eigeneBeispiel: 'Zum Beispiel: Zuhören, ohne Ratschläge zu geben',
   hinzufuegen: 'Hinzufügen',
-  nochmal: 'Test wiederholen',
+  nochmal: 'Wiederholen',
   meineTitel: 'Meine Sprachen der Liebe',
-  leer: 'Mach den Selbsttest unter „Entdecken“, dann erscheinen hier deine wichtigsten Sprachen der Liebe.',
-  zumTest: 'Zum Selbsttest',
+  leer: 'Mach die Selbsteinschätzung unter „Entdecken“, dann erscheinen hier deine wichtigsten Sprachen der Liebe.',
 };

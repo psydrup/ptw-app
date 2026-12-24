@@ -8,14 +8,13 @@ import type { SkillListeInhalt } from '../types';
 export const skills: SkillListeInhalt = {
   titel: 'Meine Skills',
   einleitung:
-    'Skills sind Fertigkeiten, die dir helfen, mit starken oder fehlenden Gefühlen umzugehen. Probiere sie aus und markiere, was dir guttut. So findest du es in deiner Liste wieder.',
+    'Skills sind kleine Übungen für den Alltag. Probiere aus, was zu dir passt, und markiere, was dir guttut. So findest du es in deiner Liste wieder.',
   arten: {
     nb: { titel: 'Notbremse', text: 'Starke Reize, Bewegung und Orientierung.' },
     sr: { titel: 'Selbstregulation', text: 'Sich auf das Gefühl einlassen und ihm antworten.' },
     v: { titel: 'Vorbeugen', text: 'Was dich im Alltag stabil hält.' },
     kr: { titel: 'Mit anderen', text: 'Koregulation: Halt bei anderen Menschen finden.' },
   },
-  bereichNamen: { hoch: 'Hochspannung', mittel: 'Mittlere Spannung', niedrig: 'Niedrige Spannung', ab: 'Abgeschaltet' },
   hatGeholfen: 'Hat mir geholfen',
   hatNichtGeholfen: 'Hat nicht geholfen',
   zuruecksetzen: 'Bewertung zurücksetzen',
@@ -23,9 +22,9 @@ export const skills: SkillListeInhalt = {
   nichtHilfreichMarke: 'nicht hilfreich',
   alleSkills: 'Alle Skills ansehen',
   liste: [
-    { id: 'eis-gesicht', art: 'nb', name: 'Kaltes Wasser oder Eis ins Gesicht', bereiche: ['hoch'], anleitung: 'Halte das Gesicht 15 bis 30 Sekunden in kaltes Wasser oder lege einen Kühlakku auf Augen und Wangen.' },
-    { id: 'eiswuerfel', art: 'nb', name: 'Eiswürfel in der Hand halten', bereiche: ['hoch', 'ab'], anleitung: 'Halte einen Eiswürfel in der Hand, bis er schmilzt, und richte deine Aufmerksamkeit ganz auf die Kälte.' },
-    { id: 'bewegen', art: 'nb', name: 'Kurz intensiv bewegen', bereiche: ['hoch', 'ab'], anleitung: 'Eine bis zwei Minuten Treppen steigen, Kniebeugen oder Hampelmann.' },
+    { id: 'eis-gesicht', art: 'nb', name: 'Kaltes Wasser oder Eis ins Gesicht', bereiche: ['hoch'], anleitung: 'Halte das Gesicht 15 bis 30 Sekunden in kaltes Wasser oder lege einen Kühlakku, in ein Tuch gewickelt, auf Augen und Wangen. Nicht bei Kälteallergie. Frag vorher ärztlich nach, wenn du eine Herz- oder andere körperliche Erkrankung oder eine Essstörung hast oder Betablocker nimmst.' },
+    { id: 'eiswuerfel', art: 'nb', name: 'Eiswürfel in der Hand halten', bereiche: ['hoch', 'ab'], anleitung: 'Bewege einen Eiswürfel kurz in der Hand hin und her und richte deine Aufmerksamkeit ganz auf die Kälte. Leg ihn weg, sobald es wehtut oder taub wird.' },
+    { id: 'bewegen', art: 'nb', name: 'Kurz intensiv bewegen', bereiche: ['hoch', 'ab'], anleitung: 'Eine bis zwei Minuten Treppen steigen, Kniebeugen oder Hampelmann. Frag vorher ärztlich nach, wenn du eine Herz- oder andere körperliche Erkrankung oder eine Essstörung hast oder Betablocker nimmst.' },
     { id: 'igelball', art: 'nb', name: 'Igelball kneten', bereiche: ['hoch', 'ab'], anleitung: 'Knete einen Igelball oder rolle ihn kräftig über Arme und Beine. Spür die Spitzen.' },
     { id: 'scharf-sauer', art: 'nb', name: 'Scharfes oder Saures essen', bereiche: ['hoch', 'ab'], anleitung: 'Beiß auf eine Chili, ein saures Bonbon oder eine Zitronenscheibe. Achte ganz auf den Geschmack.' },
     { id: 'riechen', art: 'nb', name: 'Riechfläschchen', bereiche: ['hoch', 'ab'], anleitung: 'Riech an etwas Starkem, zum Beispiel Pfefferminzöl oder Riechsalz.' },
@@ -69,6 +68,6 @@ export const skills: SkillListeInhalt = {
     { id: 'anrufen', art: 'kr', name: 'Jemanden anrufen', bereiche: ['hoch', 'mittel', 'ab'], anleitung: 'Ruf einen Menschen an, der dir guttut, oder schreib ihm. Du musst nicht allein damit sein.' },
     { id: 'satzbauer', art: 'kr', name: 'Gefühl, Bedürfnis und Bitte aussprechen', bereiche: ['mittel', 'niedrig'], anleitung: 'Sag einem Menschen, was du fühlst, was du brauchst und worum du ihn bittest.' },
     { id: 'wuensche', art: 'kr', name: 'Wünsche klar äußern', bereiche: ['niedrig'], anleitung: 'Beschreibe die Situation, sag, was du fühlst und was du dir wünschst, und bleib freundlich und bestimmt.' },
-    { id: 'beziehung-pflegen', art: 'kr', name: 'Beziehung pflegen', bereiche: ['niedrig'], anleitung: 'Sei freundlich, zeig Interesse und erkenne an, was der andere erlebt.' },
+    { id: 'beziehung-pflegen', art: 'kr', name: 'Beziehung pflegen', bereiche: ['niedrig'], anleitung: 'Sei freundlich, zeig Interesse und erkenne an, was die andere Person erlebt.' },
   ],
 };

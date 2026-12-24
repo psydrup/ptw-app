@@ -22,7 +22,6 @@ Begleit-App für Patientinnen und Patienten der Psychotherapie Waldmann, aufgeba
 | `src/logik/` | Logik | Auswertungen und Datenformen ohne Oberfläche (z. B. Selbsteinschätzung, Listen) |
 
 - **Neuer Bereich:** Eintrag in `src/content/de/module.ts` (Status `bald` zeigt eine Karte mit „kommt bald“).
-- **Zweite Zielgruppe „Auf der Suche“:** vorbereitet in `src/content/de/zielgruppen.ts` (`aktiv: false`).
 - **Echte Grafik einsetzen:** Datei unter `assets/grafiken/` ablegen und in `src/content/grafiken.ts` eintragen.
 - **Neues Design:** nur `src/design/tokens.ts` (und Bilder) ändern.
 
@@ -73,5 +72,4 @@ Listen können Abschnitte haben (`abschnitt` am Feld), neueste Einträge zuerst 
 ## Prüfen vor dem Hochladen
 
 `npx tsc --noEmit`, `npx expo lint`, `npm run build:web`. Die App ist eine PWA: Nach einem Push
-lädt Netlify neu, Nutzerinnen und Nutzer bekommen die neue Version beim nächsten Öffnen mit Netz.
-Bekannt: In der Claude-Cloud-Umgebung sind expo.dev und die Netlify-Seite gesperrt; der Export klappt trotzdem.
+veröffentlicht Cloudflare neu, Nutzerinnen und Nutzer bekommen die neue Version beim nächsten Öffnen mit Netz.

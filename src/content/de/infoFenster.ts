@@ -32,11 +32,8 @@ export const infoFenster: InfoFensterInhalt = {
 
     /* ---------- Regulation ---------- */
     '/meditation': {
+      titel: 'Übungen und Meditationen',
       text: 'Die Übungen zum Anhören helfen dir, wahrzunehmen, was in dir los ist, dich zu beruhigen und Halt in Verbindung zu finden.',
-    },
-    '/gegengift': {
-      text: 'Hier siehst du die Gegengifte zu deinen Kernverletzungen auf einen Blick. Tippe eine Karte an, um sie groß zu zeigen.',
-      vorher: { text: 'Kernverletzungen und Gegengifte eintragen', pfad: '/gebrauchsanweisung' },
     },
     '/toleranzfenster': {
       text: 'Das Toleranzfenster ist ein Bild dafür, wie angespannt oder ruhig Menschen sein können. Hier kannst du die vier Bereiche nachlesen. Darunter stehen die Skills und Ressourcen, die du dir selbst zusammengestellt hast.',
@@ -45,6 +42,7 @@ export const infoFenster: InfoFensterInhalt = {
       text: 'Hier findest du alle Skills. Probiere sie aus und markiere, was dir guttut. So findest du es in deiner Liste wieder.',
     },
     '/satzbaukasten': {
+      titel: 'Satzbauer',
       text: 'Wenn es schwierig wird, kommen oft Vorwürfe heraus, hinter denen Beschützer stehen. Der Satzbauer hilft dir, stattdessen über das zu sprechen, was darunter liegt: was passiert ist, was du eigentlich fühlst, was du brauchst und worum du bittest.',
     },
   },

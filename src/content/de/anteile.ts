@@ -21,11 +21,11 @@ export const anteile: ListenInhalt = {
       titel: 'Welche Art von Anteil ist es?',
       hinweis: 'Wenn du unsicher bist, lass es offen.',
       auswahl: [
-        { id: 'exile', name: 'Exile', beschreibung: 'Verletzt, trägt alte Gefühle wie Scham, Angst oder Einsamkeit' },
-        { id: 'manager', name: 'Manager', beschreibung: 'Beugt vor: plant, kontrolliert, treibt an, passt auf' },
+        { id: 'exile', name: 'Verletzter Anteil (Exile)', beschreibung: 'Verletzt, trägt alte Gefühle wie Scham, Angst oder Einsamkeit' },
+        { id: 'manager', name: 'Vorbeugender Beschützer (Manager)', beschreibung: 'Beugt vor: plant, kontrolliert, treibt an, passt auf' },
         {
           id: 'firefighter',
-          name: 'Firefighter',
+          name: 'Löschender Beschützer (Firefighter)',
           beschreibung: 'Löscht den Schmerz, wenn er da ist: lenkt ab, betäubt, zieht sich zurück',
         },
       ],
@@ -81,5 +81,5 @@ export const anteile: ListenInhalt = {
   neu: 'Anteil hinzufügen',
   eintragTitel: 'Anteil',
   hinweis:
-    'Verständnis für einen Anteil ist keine Rechtfertigung für Gewalt. Wenn es dir nicht gut geht, findest du unter „Hilfe“ Anlaufstellen.',
+    'Verständnis für einen Anteil ist keine Rechtfertigung für Gewalt. Wenn es dir nicht gut geht, findest du Anlaufstellen unter „Infos“ und dann „Hilfe in Krisen“.',
 };

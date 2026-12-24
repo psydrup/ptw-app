@@ -3,7 +3,6 @@ import type { EinfuehrungInhalt } from '../types';
 /** Kurze Einführung beim ersten Öffnen; später unter „Infos“ wieder aufrufbar. */
 export const einfuehrung: EinfuehrungInhalt = {
   titel: 'So funktioniert die App',
-  bereicheTitel: 'Drei Bereiche',
   bereicheText: 'Unten findest du drei Bereiche: „Entdecken“ hilft dir, dich selbst besser kennenzulernen. „Regulation“ ist für Momente da, in denen es dir zu viel oder zu wenig wird. „Therapie“ hilft dir, deine Sitzungen vorzubereiten und deine Ziele im Blick zu behalten. Unter „Infos“ findest du Hilfe, PIN-Sperre, deine Daten und das Impressum.',
   schritte: [
     {
@@ -27,7 +26,7 @@ export const einfuehrung: EinfuehrungInhalt = {
       punkte: [
         'Unter „Infos“ und dann „PIN-Sperre“ schützt du die App vor neugierigen Blicken.',
         'Unter „Infos“ und dann „Meine Daten“ machst du eine Sicherung, zum Beispiel vor einem Handywechsel.',
-        'Oben rechts findest du immer „Hilfe“ mit Anlaufstellen in der Not.',
+        'Das Koffer-Symbol oben rechts öffnet deinen Notfallkoffer mit wichtigen Nummern. Alle Anlaufstellen stehen unter „Infos“ und dann „Hilfe in Krisen“.',
       ],
     },
   ],
@@ -35,5 +34,4 @@ export const einfuehrung: EinfuehrungInhalt = {
   zurueck: 'Zurück',
   ueberspringen: 'Überspringen',
   los: 'Los geht’s',
-  linkText: 'Einführung',
 };

@@ -1,10 +1,10 @@
 import type { ErinnerungenInhalt } from '../types';
 
-/** Sanfte Erinnerungen und Mitnahme-Protokoll. ENTWURF zur Durchsicht durch Uwe. */
+/** Sanfte Erinnerungen und frühere Mitnahmen. ENTWURF zur Durchsicht durch Uwe. */
 export const erinnerungen: ErinnerungenInhalt = {
   titel: 'Sanfte Erinnerungen',
   einleitung:
-    'Halte nach jeder Sitzung fest, was du mitnehmen möchtest. Die neueste Mitnahme kann dich sanft erinnern. Alle früheren bleiben als dein persönliches Protokoll erhalten.',
+    'Halte nach jeder Sitzung fest, was du mitnehmen möchtest. Die neueste Mitnahme kann dich sanft erinnern. Deine früheren Mitnahmen findest du weiter unten.',
   aktuellTitel: 'Meine aktuelle Mitnahme',
   keineMitnahme: 'Noch keine Mitnahme. Trag nach deiner nächsten Sitzung ein, was du mitnehmen möchtest.',
   neu: 'Mitnahme aus der heutigen Sitzung',
@@ -48,7 +48,7 @@ export const erinnerungen: ErinnerungenInhalt = {
   nurInApp: 'Benachrichtigungen funktionieren nur in der Handy-App, nicht im Browser. Die Einstellung wird schon gespeichert.',
   keineErlaubnis: 'Benachrichtigungen sind nicht erlaubt. Du kannst sie in den Einstellungen deines Handys einschalten.',
   benachrichtigungTitel: 'Deine Mitnahme',
-  protokollTitel: 'Mein Protokoll',
+  protokollTitel: 'Frühere Mitnahmen',
   protokollLeer: 'Hier erscheinen deine früheren Mitnahmen, die neueste zuerst.',
   veraendertLabel: 'Verändert:',
   speichern: 'Speichern',

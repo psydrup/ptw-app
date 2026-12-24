@@ -2,7 +2,7 @@ import type { KoregulationInhalt } from '../types';
 
 /** Koregulation: Menschen aus den Ressourcen, Satzbauer, Übungen. ENTWURF zur Durchsicht durch Uwe. */
 export const koregulation: KoregulationInhalt = {
-  titel: 'Koregulation',
+  titel: 'Meine Menschen',
   einleitung:
     'Wir Menschen beruhigen uns nicht nur allein, sondern auch miteinander: durch eine vertraute Stimme, eine Umarmung, ein offenes Ohr. Hier findest du die Menschen, die dir guttun.',
   menschenTitel: 'Menschen, die dir guttun',

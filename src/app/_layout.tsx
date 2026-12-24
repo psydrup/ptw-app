@@ -6,7 +6,6 @@ import { AppState, View } from 'react-native';
 
 import {
   gebrauchsanweisung,
-  gegengiftKarte,
   meditationen,
   ressourcen,
   trigger,
@@ -109,14 +108,13 @@ function Inhalt() {
       }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="meditation" options={{ title: meditationen.titel }} />
-      <Stack.Screen name="gegengift" options={{ title: gegengiftKarte.titel }} />
       <Stack.Screen name="ueber" options={{ title: texte.ueberDieApp }} />
       <Stack.Screen name="hilfe" options={{ title: texte.hilfeTitel, headerRight: () => null }} />
       <Stack.Screen name="willkommen" options={{ title: texte.willkommenTitel }} />
-      <Stack.Screen name="selbsteinschaetzung/index" options={{ title: selbsteinschaetzung.titel }} />
-      <Stack.Screen name="selbsteinschaetzung/fragen" options={{ title: selbsteinschaetzung.titel }} />
+      <Stack.Screen name="selbsteinschaetzung/index" options={{ title: selbsteinschaetzung.kopfTitel }} />
+      <Stack.Screen name="selbsteinschaetzung/fragen" options={{ title: selbsteinschaetzung.kopfTitel }} />
       <Stack.Screen name="selbsteinschaetzung/ergebnis" options={{ title: selbsteinschaetzung.ergebnisTitel }} />
-      <Stack.Screen name="gebrauchsanweisung/index" options={{ title: gebrauchsanweisung.titel }} />
+      <Stack.Screen name="gebrauchsanweisung/index" options={{ title: gebrauchsanweisung.kernthemenTitel }} />
       <Stack.Screen name="gebrauchsanweisung/thema" options={{ title: gebrauchsanweisung.eintragTitel }} />
       <Stack.Screen name="liste/[liste]/index" options={{ title: '' }} />
       <Stack.Screen name="liste/[liste]/eintrag" options={{ title: '' }} />

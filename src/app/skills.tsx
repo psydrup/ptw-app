@@ -24,7 +24,6 @@ export default function SkillsSeite() {
               <SkillKarte
                 key={s.id}
                 skill={s}
-                mitBereichen
                 bewertung={bewertungen[s.id]}
                 onBewerten={(w) => setzen(bewerten(bewertungen, s.id, w))}
               />
