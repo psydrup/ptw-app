@@ -1,9 +1,9 @@
-import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { gebrauchsanweisung, satzbaukasten as inhalt, type GrundbeduerfnisId } from '@/content';
 import { abstand, farben, radius } from '@/design';
+import { satzbauVorlageNehmen } from '@/logik/satzbauVorlage';
 import { Button, Card, Chips, Screen, Text, TextFeld } from '@/ui';
 
 const umschalten = (liste: string[], x: string) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
@@ -14,17 +14,12 @@ const ohneSatzzeichen = (text: string) => text.trim().replace(/[\s.,;:!?]+$/, ''
 /** Satzbaukasten: vom Vorwurf zum Satz über das eigene Gefühl, Bedürfnis und eine Bitte. Nichts wird gespeichert. */
 export default function SatzbaukastenSeite() {
   // Vorbelegung aus dem 3-Ebenen-Modell
-  const p = useLocalSearchParams<{
-    gefuehle?: string;
-    eigenesGefuehl?: string;
-    beduerfnis?: GrundbeduerfnisId;
-    eigenesBeduerfnis?: string;
-  }>();
+  const [vorlage] = useState(satzbauVorlageNehmen);
   const [situation, setSituation] = useState('');
-  const [gefuehle, setGefuehle] = useState<string[]>(p.gefuehle ? p.gefuehle.split(',') : []);
-  const [eigenesGefuehl, setEigenesGefuehl] = useState(p.eigenesGefuehl ?? '');
-  const [beduerfnis, setBeduerfnis] = useState<GrundbeduerfnisId | null>(p.beduerfnis ?? null);
-  const [eigenesBeduerfnis, setEigenesBeduerfnis] = useState(p.eigenesBeduerfnis ?? '');
+  const [gefuehle, setGefuehle] = useState<string[]>(vorlage.gefuehle);
+  const [eigenesGefuehl, setEigenesGefuehl] = useState(vorlage.eigenesGefuehl);
+  const [beduerfnis, setBeduerfnis] = useState<GrundbeduerfnisId | null>(vorlage.beduerfnis);
+  const [eigenesBeduerfnis, setEigenesBeduerfnis] = useState(vorlage.eigenesBeduerfnis);
   const [bitte, setBitte] = useState('');
   const [gross, setGross] = useState(false);
 

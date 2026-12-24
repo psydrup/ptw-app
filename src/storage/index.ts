@@ -9,3 +9,4 @@ export * from './aufnahmen';
 export { aufnahmeAbspielbar } from './aufnahmeDatei';
 export * from './biometrie';
 export * from './verlauf';
+export { schluesselDa } from './tresor';

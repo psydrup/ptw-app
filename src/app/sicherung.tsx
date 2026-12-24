@@ -3,9 +3,10 @@ import { useState } from 'react';
 
 import { sicherung as inhalt } from '@/content';
 import { farben } from '@/design';
+import { erinnerungenAuffrischen } from '@/logik/erinnerungenAuffrischen';
 import { glockeAuffrischen } from '@/logik/glockeAuffrischen';
+import { allesZuruecksetzen } from '@/logik/zuruecksetzen';
 import {
-  allesLoeschen,
   biometrieEntsperren,
   biometrieVerfuegbar,
   FalschesPasswort,
@@ -82,6 +83,7 @@ export default function SicherungSeite() {
     try {
       const anzahl = await sicherungEinspielen(s, dateiPasswort);
       glockeAuffrischen().catch(() => undefined);
+      erinnerungenAuffrischen().catch(() => undefined);
       setGewaehlt(null);
       setDateiPasswort('');
       setMeldung({ ort: 'einspielen', text: inhalt.einspielenErfolg.replace('{anzahl}', String(anzahl)) });
@@ -94,7 +96,7 @@ export default function SicherungSeite() {
 
   async function loeschen() {
     if (!loeschenGefragt) return setLoeschenGefragt(true);
-    await allesLoeschen();
+    await allesZuruecksetzen();
     glockeAuffrischen().catch(() => undefined);
     setLoeschenGefragt(false);
     router.replace('/willkommen');

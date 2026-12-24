@@ -48,6 +48,11 @@ export const erinnerungen: ErinnerungenInhalt = {
   nurInApp: 'Benachrichtigungen funktionieren nur in der Handy-App, nicht im Browser. Die Einstellung wird schon gespeichert.',
   keineErlaubnis: 'Benachrichtigungen sind nicht erlaubt. Du kannst sie in den Einstellungen deines Handys einschalten.',
   benachrichtigungTitel: 'Deine Mitnahme',
+  benachrichtigungText: 'Schau in der App auf deine aktuelle Mitnahme.',
+  wortlaut: {
+    name: 'Meinen Text in der Mitteilung zeigen',
+    beschreibung: 'Dann können ihn auch andere lesen, die deinen Sperrbildschirm sehen.',
+  },
   protokollTitel: 'Mein Protokoll',
   protokollLeer: 'Hier erscheinen deine früheren Mitnahmen, die neueste zuerst.',
   veraendertLabel: 'Verändert:',

@@ -11,9 +11,12 @@ export async function erinnerungPlanen(
   _e: ErinnerungsEinstellung,
   _titel: string,
   _text: string | undefined,
+  _anlass: 'geaendert' | 'auffrischen' = 'geaendert',
 ): Promise<boolean> {
   return true;
 }
+
+export async function alleMitteilungenEntfernen(): Promise<void> {}
 
 export async function glockePlanen(_e: GlockenEinstellung, _anlass: 'geaendert' | 'auffrischen'): Promise<boolean | null> {
   return true;

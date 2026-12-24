@@ -1,3 +1,5 @@
+import { erinnerungen } from '@/content';
+
 /** Mitnahmen aus den Sitzungen: je Sitzung eine, die neueste ist die aktuelle (mit Erinnerung). */
 export type MitnahmeTakt = 'keine' | 'taeglich' | 'woechentlich';
 
@@ -16,7 +18,12 @@ export type ErinnerungsEinstellung = {
   wochentag: number;
 };
 
-export type MitnahmenDaten = { liste: Mitnahme[]; erinnerung: ErinnerungsEinstellung };
+export type MitnahmenDaten = {
+  liste: Mitnahme[];
+  erinnerung: ErinnerungsEinstellung;
+  /** Mitteilung zeigt den eigenen Text statt eines neutralen Satzes. Nur auf ausdrücklichen Wunsch. */
+  wortlautZeigen?: boolean;
+};
 
 export const MITNAHMEN_LEER: MitnahmenDaten = {
   liste: [],
@@ -34,3 +41,9 @@ export function mitnahmeSpeichern(liste: Mitnahme[], m: Mitnahme): Mitnahme[] {
 }
 
 export const aktuelleMitnahme = (d: MitnahmenDaten): Mitnahme | undefined => d.liste[0];
+
+/** Text der Mitteilung. Ohne Mitnahme gibt es nichts zu erinnern. */
+export function mitteilungsText(d: MitnahmenDaten): string | undefined {
+  const text = aktuelleMitnahme(d)?.text;
+  return text && !d.wortlautZeigen ? erinnerungen.benachrichtigungText : text;
+}
