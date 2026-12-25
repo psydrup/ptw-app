@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { meditationen as inhalt, type Meditation, type UebungsBereich } from '@/content';
 import { abstand } from '@/design';
+import { linkOeffnen } from '@/logik/linkOeffnen';
 import { mmss } from '@/logik/useCountdown';
 import { verlaufMerken } from '@/storage';
 import { Balken, Button, Card, Screen, Text } from '@/ui';
@@ -39,6 +40,13 @@ export default function MeditationSeite() {
                 </Text>
                 {m.datei ? (
                   aktiv?.id !== m.id && <Button art="neben" titel={inhalt.abspielen} onPress={() => setAktiv(m)} />
+                ) : m.link ? (
+                  <>
+                    <Button art="neben" titel={inhalt.imBrowser} onPress={() => (linkOeffnen(m.link!), verlaufMerken('uebung'))} />
+                    <Text art="klein" leise>
+                      {inhalt.imBrowserHinweis}
+                    </Text>
+                  </>
                 ) : (
                   <Text art="klein" leise>
                     {inhalt.folgt}

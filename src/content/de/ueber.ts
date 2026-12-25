@@ -15,6 +15,11 @@ export const ueber: UeberInhalt = {
       text: '„3 Minute Breathing Exercise with bells“ von Peter Morgan, Free Mindfulness Project (freemindfulness.org), Lizenz CC BY-NC-SA',
       link: 'https://www.freemindfulness.org',
     },
+    {
+      titel: 'Meditationen von UCLA Mindful (verlinkt)',
+      text: 'Diana Winston und andere, © The Regents of the University of California, Lizenz CC BY-NC-ND 4.0 (creativecommons.org/licenses/by-nc-nd/4.0). Die UCLA ist an dieser App nicht beteiligt.',
+      link: 'https://www.uclahealth.org/uclamindful/guided-meditations',
+    },
   ],
   version: 'Version 0.2',
 };

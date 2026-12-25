@@ -50,6 +50,12 @@ export const texte: AppTexte = {
       ],
     },
     {
+      titel: 'Verlinkte Meditationen',
+      absaetze: [
+        'Einige Meditationen liegen nicht in der App, sondern auf Servern, die UCLA Mindful (University of California, Los Angeles) dafür nutzt. Erst wenn du auf „Im Browser anhören“ tippst, öffnet sich die Tondatei im Browser. Dabei erhält der Anbieter wie bei jeder Internetseite technische Daten wie deine IP-Adresse, möglicherweise auch in den USA. Deine Einträge werden dabei nicht übertragen.',
+      ],
+    },
+    {
       titel: 'Sicherung und Löschen',
       absaetze: [
         'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du eine Sicherung als Datei speichern. Diese Datei ist mit einem Passwort verschlüsselt, das nur du kennst. Dort kannst du auch alle Einträge löschen.',

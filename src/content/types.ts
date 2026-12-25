@@ -386,6 +386,8 @@ export type Meditation = {
   dauer: string;
   /** Mitgelieferte Audiodatei, z. B. require('../../../assets/audio/ankommen.mp3'). null = folgt. */
   datei: number | null;
+  /** Tondatei bei einem fremden Anbieter. Wird nicht mitgeliefert, sondern im Browser geöffnet. */
+  link?: string;
   /** Quellenangabe mit Lizenz bei fremden Aufnahmen. */
   quelle?: string;
 };
@@ -397,6 +399,8 @@ export type MeditationenInhalt = {
   abspielen: string;
   pause: string;
   zurueck15: string;
+  imBrowser: string;
+  imBrowserHinweis: string;
   quelleLabel: string;
   bereiche: Record<UebungsBereich, { titel: string; seitenTitel: string; text: string; leer: string }>;
   liste: Meditation[];
