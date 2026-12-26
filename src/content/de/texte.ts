@@ -67,7 +67,7 @@ export const texte: AppTexte = {
         'Du kannst dich bei einer Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, www.lda.bayern.de.',
       ],
     },
-    { titel: 'Stand', absaetze: ['Dezember 2026. Entwurf, vor der Weitergabe bitte prüfen.'] },
+    { titel: 'Stand', absaetze: ['Dezember 2026.'] },
   ],
   hilfeTitel: 'Hilfe in Krisen',
   hilfeEinleitung:

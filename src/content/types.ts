@@ -114,8 +114,6 @@ export type Anbieter = {
   email: string;
   /** Weitere Pflichtangaben als Abschnitte (Kammer, KV, Berufsrecht …). */
   abschnitte: { titel: string; text: string }[];
-  /** Hinweis, solange die Angaben noch nicht final geprüft sind. */
-  entwurfHinweis?: string;
 };
 
 export type AppTexte = {
