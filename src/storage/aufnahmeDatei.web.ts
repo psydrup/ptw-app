@@ -20,3 +20,11 @@ export function aufnahmeDateiLoeschen(_uri: string) {
 export function alleAufnahmeDateienLoeschen() {
   // Im Browser verschwinden die Aufnahmen mit den Einträgen.
 }
+
+export function unverschluesseltLoeschen(_uri: string) {
+  // Im Browser entstehen keine Kopien.
+}
+
+export function unverschluesselteResteLoeschen() {
+  // Im Browser entstehen keine Kopien.
+}

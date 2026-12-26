@@ -28,6 +28,12 @@ export const sicherung: SicherungInhalt = {
   speichernFehler: 'Die Sicherung hat leider nicht geklappt. Bitte versuch es noch einmal.',
   biometrieGrund: 'Sicherung deiner Einträge erstellen',
   biometrieFehler: 'Ohne Bestätigung wurde keine Sicherung erstellt.',
+  browserLoescht:
+    'Manche Browser, zum Beispiel Safari, löschen Einträge von selbst, wenn du die App länger nicht öffnest. Lege die App deshalb auf den Home-Bildschirm und speichere ab und zu eine Sicherung.',
+  pinGrund: 'Gib zuerst deine PIN ein.',
+  aufnahmenFehlen:
+    'Die Sicherung ist gespeichert. Mindestens eine Sprachaufnahme ließ sich aber nicht lesen und fehlt in der Datei. Prüfe deine Aufnahmen und sprich sie bei Bedarf neu auf.',
+  einspielenAufnahmenFehlen: 'Mindestens eine Sprachaufnahme war nicht in der Datei oder ließ sich nicht lesen.',
   loeschenTitel: 'Alles löschen',
   loeschenText: 'Entfernt alle deine Einträge von diesem Gerät. Das lässt sich nicht rückgängig machen.',
   loeschenKnopf: 'Alle Einträge löschen',

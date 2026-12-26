@@ -9,13 +9,19 @@ export type Aufnahmen = Record<string, Aufnahme>;
 
 export async function aufnahmeSpeichern(id: string, tempUri: string): Promise<Aufnahmen> {
   const alle = (await lesen<Aufnahmen>(SCHLUESSEL.aufnahmen)) ?? {};
-  if (alle[id]) aufnahmeDateiLoeschen(alle[id].uri);
   const uri = await aufnahmeDauerhaftSichern(tempUri, id);
   const neu = {
     ...alle,
     [id]: { id, uri, erstellt: new Date().toISOString() },
   };
-  await schreiben(SCHLUESSEL.aufnahmen, neu);
+  try {
+    await schreiben(SCHLUESSEL.aufnahmen, neu);
+  } catch (e) {
+    aufnahmeDateiLoeschen(uri);
+    throw e;
+  }
+  // Die alte Aufnahme erst löschen, wenn die neue sicher gespeichert ist.
+  if (alle[id]) aufnahmeDateiLoeschen(alle[id].uri);
   return neu;
 }
 

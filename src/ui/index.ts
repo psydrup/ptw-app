@@ -15,6 +15,7 @@ export { PasswortFeld } from './PasswortFeld';
 export { PinFeld } from './PinFeld';
 export { PinAbfrage } from './PinAbfrage';
 export { PinSperre } from './PinSperre';
+export { SpeicherHinweis } from './SpeicherHinweis';
 export { SchluesselFehlt } from './SchluesselFehlt';
 export { InfoFensterRahmen, useInfoFenster } from './InfoFenster';
 export { SkillKarte } from './SkillKarte';

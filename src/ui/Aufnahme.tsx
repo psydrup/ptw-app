@@ -13,7 +13,7 @@ import { StyleSheet, View } from 'react-native';
 import { aufnahme as inhalt } from '@/content';
 import { abstand, farben } from '@/design';
 import { leereGebrauchsanweisung, type Gebrauchsanweisung } from '@/logik/gebrauchsanweisung';
-import { aufnahmeAbspielbar, aufnahmeLoeschen, aufnahmeSpeichern, SCHLUESSEL, useGespeichert, type Aufnahmen } from '@/storage';
+import { aufnahmeAbspielbar, aufnahmeLoeschen, aufnahmeSpeichern, SCHLUESSEL, unverschluesseltLoeschen, useGespeichert, type Aufnahmen } from '@/storage';
 
 import { Button } from './Button';
 import { Card } from './Card';
@@ -27,6 +27,16 @@ export function GegengiftAufnahme({ id }: { id: string }) {
   const [meldung, setMeldung] = useState<string | null>(null);
   const [loeschenGefragt, setLoeschenGefragt] = useState(false);
   const vorhanden = aufnahmen[id];
+  /** Unverschlüsselte Datei der laufenden Aufnahme, bis sie übernommen oder verworfen ist. */
+  const roh = useRef<string | null>(null);
+
+  function verwerfen() {
+    if (roh.current) unverschluesseltLoeschen(roh.current);
+    roh.current = null;
+  }
+
+  // Wer die Seite während einer Aufnahme verlässt, bricht sie ab.
+  useEffect(() => verwerfen, []);
 
   async function starten() {
     setMeldung(null);
@@ -35,6 +45,7 @@ export function GegengiftAufnahme({ id }: { id: string }) {
     try {
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
+      roh.current = recorder.uri;
       recorder.record();
     } catch {
       setMeldung(inhalt.fehler);
@@ -46,8 +57,11 @@ export function GegengiftAufnahme({ id }: { id: string }) {
       await recorder.stop();
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
       if (!recorder.uri) throw new Error('keine Datei');
+      // Ab hier gehört die Datei dem Speichern: Wer jetzt die Seite verlässt, verliert die Aufnahme nicht.
+      roh.current = null;
       setzen(await aufnahmeSpeichern(id, recorder.uri));
     } catch {
+      if (recorder.uri) unverschluesseltLoeschen(recorder.uri);
       setMeldung(inhalt.fehler);
     }
   }
@@ -90,9 +104,11 @@ export function SchleifenPlayer({ uri, titel }: { uri: string; titel?: string })
 
   useEffect(() => {
     let aktuell = true;
+    let kopie: string | null = null;
     aufnahmeAbspielbar(uri).then(
       (abspielbar) => {
-        if (!aktuell) return;
+        if (!aktuell) return unverschluesseltLoeschen(abspielbar);
+        kopie = abspielbar;
         setQuelle({ uri, abspielbar });
         setFehler(false);
       },
@@ -100,6 +116,7 @@ export function SchleifenPlayer({ uri, titel }: { uri: string; titel?: string })
     );
     return () => {
       aktuell = false;
+      if (kopie) unverschluesseltLoeschen(kopie);
     };
   }, [uri]);
 

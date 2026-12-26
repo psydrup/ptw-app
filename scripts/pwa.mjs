@@ -64,7 +64,7 @@ const kopf = `
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PTW App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));</script>
+<script src="/pwa.js" defer></script>
 `;
 const indexPfad = join(DIST, 'index.html');
 let html = readFileSync(indexPfad, 'utf8');

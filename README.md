@@ -68,6 +68,9 @@ Listen können Abschnitte haben (`abschnitt` am Feld), neueste Einträge zuerst 
 - **Sicherung:** `src/storage/sicherung.ts` (Datei mit Passwort, scrypt + XChaCha20, samt Sprachaufnahmen). Alte Dateien ohne Passwort lassen sich weiter einspielen.
 - **PIN-Sperre:** `src/storage/pin.ts` (nur Hash mit Salz, Schlüssel `fdpin` außerhalb der Sicherung), Sperre in `src/app/_layout.tsx` (Hilfe bleibt erreichbar, Neu-Sperre nach 3 Min. Abwesenheit). Nach 5 falschen Eingaben wächst die Wartezeit. Sichtschutz, keine Verschlüsselung.
 - **Mitteilungen:** Eigener Text steht nur auf Wunsch darin (`src/logik/mitnahmen.ts`). „Alles löschen“ entfernt auch sie (`src/logik/zuruecksetzen.ts`).
+- **Sprachaufnahmen:** Unverschlüsselte Kopien liegen nur im Zwischenspeicher, solange aufgenommen oder angehört wird. Reste löscht `unverschluesselteResteLoeschen()` beim Start.
+- **Speichern gescheitert:** `src/storage/speicherFehler.ts` meldet es, `src/ui/SpeicherHinweis.tsx` zeigt den Hinweis über jeder Seite.
+- **Schutzregeln im Web:** `public/_headers`. Skripte nur als eigene Datei, nie eingebettet; neue fremde Adressen wären gesperrt.
 - **Adressen:** Eigener Text darf nie als Parameter in die Adresse einer Seite, sonst geht er im Browser an den Server (siehe `src/logik/satzbauVorlage.ts`).
 - **App-Symbol:** aus dem Praxis-Logo erzeugt (Dateien unter `assets/images/` und `public/`).
 
