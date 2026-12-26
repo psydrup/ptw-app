@@ -8,7 +8,7 @@ export const infos: InfosInhalt = {
     {
       titel: 'Hilfe',
       eintraege: [
-        { id: 'hilfe', titel: 'Hilfe in Krisen', kurz: 'Notruf und Telefone, rund um die Uhr', pfad: '/hilfe' },
+        { id: 'hilfe', titel: 'Hilfe in Krisen', kurz: 'Notruf und Krisentelefone', pfad: '/hilfe' },
       ],
     },
     {

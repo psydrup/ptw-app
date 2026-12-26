@@ -2,7 +2,7 @@ import type { ToleranzfensterInhalt } from '../types';
 
 /** Toleranzfenster mit vier Bereichen zum Nachlesen, dazu eine Skala nur zum Anschauen: ohne Vorschläge durch die App, ohne Speicherung. ENTWURF zur Durchsicht durch Uwe. */
 export const toleranzfenster: ToleranzfensterInhalt = {
-  titel: 'Selbstregulation',
+  titel: 'Toleranzfenster und Skills',
   fensterTitel: 'Mein Toleranzfenster',
   aufnahmenTitel: 'Deine Gegengiftsätze zum Anhören',
   einleitung:
@@ -24,7 +24,7 @@ export const toleranzfenster: ToleranzfensterInhalt = {
   bereiche: {
     hoch: {
       titel: 'Hochspannung',
-      text: 'Der Körper ist im Alarm, klares Denken fällt schwer. Manche Menschen mögen in solchen Momenten kräftige Reize oder Bewegung.',
+      text: 'Der Körper ist im Alarm, klares Denken fällt schwer.',
     },
     mittel: {
       titel: 'Mittlere Spannung',
@@ -36,7 +36,7 @@ export const toleranzfenster: ToleranzfensterInhalt = {
     },
     ab: {
       titel: 'Abgeschaltet',
-      text: 'Alles fühlt sich leer, taub oder weit weg an. Manche Menschen mögen dann Bewegung oder etwas, das die Sinne weckt.',
+      text: 'Alles fühlt sich leer, taub oder weit weg an.',
     },
   },
   links: [
@@ -52,5 +52,5 @@ export const toleranzfenster: ToleranzfensterInhalt = {
   gefuehlHinweis: 'Nicht der Gedanke, sondern das Gefühl darunter.',
   eigentlicheGefuehle: ['traurig', 'einsam', 'ängstlich', 'hilflos', 'wertlos', 'schamvoll', 'schuldig', 'wütend', 'angeekelt'],
   hinweis:
-    'Die Beschreibungen sind allgemeine Informationen. Was du nutzt, entscheidest du selbst. Wenn es dir sehr schlecht geht, findest du oben rechts unter „Hilfe“ Anlaufstellen.',
+    'Die Beschreibungen sind allgemeine Informationen. Was du nutzt, entscheidest du selbst. Wenn es dir sehr schlecht geht, findest du Anlaufstellen unter „Infos“ und dann „Hilfe in Krisen“.',
 };

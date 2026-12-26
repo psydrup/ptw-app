@@ -25,7 +25,7 @@ function Kasten({ person, text, ton }: { person: string; text: string; ton: { fl
 
 const P = ({ name }: { name: Pfeil }) => <Ionicons name={name} size={16} color={farben.platzhalter} />;
 
-/** Kreislauf A/B: Trigger → Kernthema → Reaktion, die Reaktion wird zum Trigger des anderen. */
+/** Kreislauf A/B: Trigger → Kernverletzung → Reaktion, die Reaktion wird zum Trigger des anderen. */
 export function Kreislauf({ inhalt }: { inhalt: SchaubilderInhalt['kreislauf'] }) {
   const schritte = [inhalt.trigger, inhalt.kernthema, inhalt.reaktion];
   return (
@@ -94,10 +94,12 @@ export function Ebenen({ inhalt }: { inhalt: SchaubilderInhalt['ebenen'] }) {
 
 const styles = StyleSheet.create({
   reihe: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  zelle: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 2 },
+  // Breite nach Textlänge, damit „Kernverletzung“ auch auf schmalen Handys in den Kasten passt.
+  zelle: { flexGrow: 1, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 2 },
   zwischen: { paddingHorizontal: abstand.l },
   kasten: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
     alignItems: 'center',
     paddingVertical: abstand.s,
     paddingHorizontal: abstand.xs,

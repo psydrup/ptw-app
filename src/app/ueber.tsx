@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { Linking } from 'react-native';
 
 import { ueber as inhalt } from '@/content';
@@ -29,7 +30,7 @@ export default function Ueber() {
         </Card>
       )}
       <Text art="klein" leise>
-        {inhalt.version}
+        {inhalt.version.replace('{version}', Constants.expoConfig?.version ?? '')}
       </Text>
     </Screen>
   );

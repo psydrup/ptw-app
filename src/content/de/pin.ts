@@ -35,5 +35,5 @@ export const pin: PinInhalt = {
   vergessenText:
     'Ohne PIN lassen sich die Einträge nicht öffnen. Du kannst alle Einträge auf diesem Gerät löschen und neu beginnen. Hast du eine Sicherungsdatei, kannst du sie danach unter „Meine Daten“ wieder einspielen.',
   vergessenBestaetigen: 'Alles löschen und neu beginnen',
-  hilfe: 'Hilfe in der Not',
+  hilfe: 'Hilfe in Krisen',
 };

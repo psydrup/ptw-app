@@ -14,7 +14,7 @@ export const woche: WocheInhalt = {
   oeffnen: 'Öffnen',
   arten: {
     'liste:anteile': { titel: 'Innere Anteile', grafik: 'modul-beschuetzer', pfad: '/liste/anteile' },
-    selbsteinschaetzungen: { titel: 'Bindungsstil erfasst', grafik: 'modul-selbsteinschaetzung', pfad: '/selbsteinschaetzung' },
+    selbsteinschaetzungen: { titel: 'Bindungsstil angeschaut', grafik: 'modul-selbsteinschaetzung', pfad: '/selbsteinschaetzung' },
     'ressourcen-bereiche': { titel: 'Ressourcen', grafik: 'modul-ressourcen', pfad: '/ressourcen' },
     trigger: { titel: 'Trigger', grafik: 'modul-trigger', pfad: '/trigger' },
     gebrauchsanweisung: { titel: 'Kernverletzungen und Gegengifte', grafik: 'modul-gebrauchsanweisung', pfad: '/gebrauchsanweisung' },
@@ -24,7 +24,7 @@ export const woche: WocheInhalt = {
     koerperkarte: { titel: 'Körperlandkarte', grafik: 'modul-koerper', pfad: '/koerperkarte' },
     aufnahmen: { titel: 'Gegengiftsatz aufgenommen', grafik: 'modul-uebungen', pfad: '/aufnahmen' },
     dankbarkeit: { titel: 'Dankbarkeitstagebuch', grafik: 'modul-dankbarkeit', pfad: '/dankbarkeit' },
-    'liste:kreislauf': { titel: 'Kreislauf verstanden', grafik: 'modul-analyse', pfad: '/liste/kreislauf' },
+    'liste:kreislauf': { titel: 'Kreislauf angeschaut', grafik: 'modul-analyse', pfad: '/liste/kreislauf' },
     ziele: { titel: 'An Zielen gearbeitet', grafik: 'modul-flagge', pfad: '/ziele' },
     uebung: { titel: 'Übung angehört', grafik: 'modul-audios', pfad: '/meditation' },
   },

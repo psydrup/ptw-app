@@ -12,7 +12,6 @@ export { schluesselFehlt } from './schluesselFehlt';
 export { sicherung } from './sicherung';
 export { modi } from './modi';
 export { ueber } from './ueber';
-export { gegengiftKarte } from './gegengiftKarte';
 export { meditationen } from './meditationen';
 export { pin } from './pin';
 export { toleranzfenster } from './toleranzfenster';

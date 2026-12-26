@@ -1,4 +1,4 @@
-/** Eigene Sprachaufnahmen der Gegengiftsätze, je Kernthema eine. Bleiben auf dem Gerät. */
+/** Eigene Sprachaufnahmen der Gegengiftsätze, je Kernverletzung eine. Bleiben auf dem Gerät. */
 import { aufnahmeDateiLoeschen, aufnahmeDauerhaftSichern } from './aufnahmeDatei';
 import { SCHLUESSEL } from './schluessel';
 import { lesen, schreiben } from './speicher';
