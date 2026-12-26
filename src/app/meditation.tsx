@@ -1,4 +1,5 @@
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -10,9 +11,11 @@ import { mmss } from '@/logik/useCountdown';
 import { verlaufMerken } from '@/storage';
 import { Balken, Button, Card, Screen, Text } from '@/ui';
 
+const WACH = 'uebung';
+
 const BEREICHE: UebungsBereich[] = ['wahrnehmen', 'selbstregulation', 'koregulation'];
 
-/** Übungen und Meditationen, gegliedert nach Wahrnehmen, Selbstregulation und Koregulation, mit einfachem Player. */
+/** Übungen und Meditationen, gegliedert nach Wahrnehmen, Selbstregulation und Koregulation. Der Player öffnet sich in der angetippten Karte. */
 export default function MeditationSeite() {
   const [aktiv, setAktiv] = useState<Meditation | null>(null);
   const { bereich } = useLocalSearchParams<{ bereich?: UebungsBereich }>();
@@ -20,7 +23,6 @@ export default function MeditationSeite() {
   return (
     <Screen>
       {nur ? <Stack.Screen options={{ title: inhalt.bereiche[nur].seitenTitel }} /> : <Text>{inhalt.einleitung}</Text>}
-      {aktiv?.datei ? <Player key={aktiv.id} meditation={aktiv} /> : null}
       {(nur ? [nur] : BEREICHE).map((b) => {
         const liste = inhalt.liste.filter((m) => m.bereich === b);
         return (
@@ -39,7 +41,11 @@ export default function MeditationSeite() {
                   {m.dauer} · {m.beschreibung}
                 </Text>
                 {m.datei ? (
-                  aktiv?.id !== m.id && <Button art="neben" titel={inhalt.abspielen} onPress={() => setAktiv(m)} />
+                  aktiv?.id === m.id ? (
+                    <Player meditation={m} />
+                  ) : (
+                    <Button art="neben" titel={inhalt.abspielen} onPress={() => setAktiv(m)} />
+                  )
                 ) : m.link ? (
                   <>
                     <Button art="neben" titel={inhalt.imBrowser} onPress={() => (linkOeffnen(m.link!), verlaufMerken('uebung'))} />
@@ -78,6 +84,15 @@ function Player({ meditation }: { meditation: Meditation }) {
     verlaufMerken('uebung');
   }, [player]);
 
+  // Beim Sperren des Bildschirms würde der Ton anhalten. Deshalb bleibt er an, solange die Übung läuft.
+  useEffect(() => {
+    if (!status.playing) return;
+    activateKeepAwakeAsync(WACH).catch(() => undefined);
+    return () => {
+      deactivateKeepAwake(WACH).catch(() => undefined);
+    };
+  }, [status.playing]);
+
   async function umschalten() {
     if (status.playing) return player.pause();
     if (zuEnde) await player.seekTo(0);
@@ -86,8 +101,7 @@ function Player({ meditation }: { meditation: Meditation }) {
   }
 
   return (
-    <Card>
-      <Text art="untertitel">{meditation.titel}</Text>
+    <View style={styles.player}>
       <Balken beschriftung={`${mmss(Math.floor(status.currentTime))} / ${mmss(Math.floor(status.duration || 0))}`} prozent={prozent} />
       <View style={styles.reihe}>
         <Button art="neben" titel={inhalt.zurueck15} onPress={() => player.seekTo(Math.max(0, status.currentTime - 15))} />
@@ -96,7 +110,7 @@ function Player({ meditation }: { meditation: Meditation }) {
           onPress={umschalten}
         />
       </View>
-    </Card>
+    </View>
   );
 }
 
@@ -106,5 +120,6 @@ const styles = StyleSheet.create({
     gap: abstand.m,
     justifyContent: 'space-between',
   },
+  player: { gap: abstand.s },
   bereich: { gap: abstand.s },
 });

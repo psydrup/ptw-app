@@ -53,7 +53,7 @@ export default function KoregulationSeite() {
       <Card href="/satzbaukasten" gedaempft>
         <Text farbe={farben.akzent}>{inhalt.satzbauer} ›</Text>
       </Card>
-      <Card href="/meditation" gedaempft>
+      <Card href="/meditation?bereich=koregulation" gedaempft>
         <Text farbe={farben.akzent}>{inhalt.uebungen} ›</Text>
       </Card>
     </Screen>
