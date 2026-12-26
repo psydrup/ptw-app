@@ -11,10 +11,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { alleAufnahmeDateienLoeschen } from './aufnahmeDatei';
 import { geteilteDateienLoeschen } from './datei';
+import { PRAEFIX } from './schluessel';
 import { entschluesseln, verschluesseln } from './tresor';
 import { verlaufMerken } from './verlauf';
 
-const PRAEFIX = 'fd:';
 export const SPEICHER_VERSION = 1;
 
 type Umschlag<T> = { v: number; daten: T; geaendert: string };

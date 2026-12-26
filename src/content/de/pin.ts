@@ -27,9 +27,13 @@ export const pin: PinInhalt = {
   eingabe: 'PIN',
   entsperren: 'Öffnen',
   falsch: 'Die PIN stimmt nicht.',
+  warten: 'Das waren mehrere falsche Eingaben. Du kannst es in {zeit} Minuten wieder versuchen.',
+  bestaetigen: 'Gib zuerst deine jetzige PIN ein.',
+  bestaetigenKnopf: 'Weiter',
+  abbrechen: 'Abbrechen',
   vergessen: 'PIN vergessen?',
   vergessenText:
     'Ohne PIN lassen sich die Einträge nicht öffnen. Du kannst alle Einträge auf diesem Gerät löschen und neu beginnen. Hast du eine Sicherungsdatei, kannst du sie danach unter „Meine Daten“ wieder einspielen.',
   vergessenBestaetigen: 'Alles löschen und neu beginnen',
-  hilfe: 'Hilfe in der Not',
+  hilfe: 'Hilfe in Krisen',
 };

@@ -4,9 +4,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { trigger, ziele as inhalt } from '@/content';
 import { abstand, farben } from '@/design';
 import { sortiert, type BereichsDaten } from '@/logik/bereichsliste';
-import { aktuelle, erreichte, MAX_ZIELE, neuesZiel, zielSpeichern, type ErinnerungsTakt, type Ziel } from '@/logik/ziele';
+import { aktuelle, erreichte, MAX_ZIELE, neuesZiel, zielSpeichern, type Ziel } from '@/logik/ziele';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
-import { Balken, Button, Card, Chips, Regler, Screen, Text, TextFeld } from '@/ui';
+import { Balken, Button, Card, Regler, Screen, Text, TextFeld } from '@/ui';
 
 /** Ein bis drei Therapieziele mit Zielerreichung, Verlauf und Zeitraum; darüber die Trigger als Orientierung. */
 export default function ZieleSeite() {
@@ -44,17 +44,6 @@ export default function ZieleSeite() {
         </Card>
         <Card>
           <TextFeld {...f.zieldatum} mehrzeilig={false} wert={z.zieldatum} onAendern={(zieldatum) => setBearbeitet({ ...z, zieldatum })} />
-          <Text art="textFett">{f.erinnerung}</Text>
-          <Chips
-            optionen={inhalt.takte}
-            gewaehlt={[z.erinnerung]}
-            onUmschalten={(erinnerung: ErinnerungsTakt) => setBearbeitet({ ...z, erinnerung })}
-          />
-          {z.erinnerung !== 'keine' ? (
-            <Text art="klein" leise>
-              {inhalt.erinnerungFolgt}
-            </Text>
-          ) : null}
         </Card>
         <View style={styles.knoepfe}>
           <Button art="neben" titel={inhalt.abbrechen} onPress={() => setBearbeitet(null)} />

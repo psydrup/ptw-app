@@ -8,11 +8,10 @@ export const texte: AppTexte = {
   datenHinweis: 'Alles, was du hier einträgst, bleibt auf diesem Gerät. Es gibt kein Konto, keinen Server und kein Tracking.',
   keinErsatzHinweis: 'Die App ist ein Arbeitsheft zur Selbstreflexion. Sie ersetzt keine Beratung, Therapie oder ärztliche Hilfe.',
   hilfeKnopf: 'Hilfe in Krisen',
-  hilfeKnopfKurz: 'Hilfe',
   notfallkofferKnopf: 'Mein Notfallkoffer',
   aufnahmenTitel: 'Meine Gegengiftsätze',
   aufnahmenEinleitung:
-    'Hier hörst du deine eigenen Aufnahmen. Neue Sätze nimmst du unter Entdecken bei deinen Kernthemen und Gegengiften auf.',
+    'Hier hörst du deine eigenen Aufnahmen. Neue Sätze nimmst du unter Entdecken bei deinen Kernverletzungen und Gegengiften auf.',
   baldVerfuegbar: 'kommt bald',
   modulBaldText: 'Dieser Bereich ist vorbereitet und wird in einem der nächsten Schritte gefüllt.',
   zurStartseite: 'Zur Startseite',
@@ -50,6 +49,12 @@ export const texte: AppTexte = {
       ],
     },
     {
+      titel: 'Verlinkte Meditationen',
+      absaetze: [
+        'Einige Meditationen liegen nicht in der App, sondern auf Servern, die UCLA Mindful (University of California, Los Angeles) dafür nutzt. Erst wenn du auf „Im Browser anhören“ tippst, öffnet sich die Tondatei im Browser. Dabei erhält der Anbieter wie bei jeder Internetseite technische Daten wie deine IP-Adresse, möglicherweise auch in den USA. Deine Einträge werden dabei nicht übertragen.',
+      ],
+    },
+    {
       titel: 'Sicherung und Löschen',
       absaetze: [
         'Wenn du den Browserspeicher löschst oder die App deinstallierst, sind deine Einträge weg. Unter „Meine Daten“ kannst du eine Sicherung als Datei speichern. Diese Datei ist mit einem Passwort verschlüsselt, das nur du kennst. Dort kannst du auch alle Einträge löschen.',
@@ -62,11 +67,11 @@ export const texte: AppTexte = {
         'Du kannst dich bei einer Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, www.lda.bayern.de.',
       ],
     },
-    { titel: 'Stand', absaetze: ['Dezember 2026. Entwurf, vor der Weitergabe bitte prüfen.'] },
+    { titel: 'Stand', absaetze: ['Dezember 2026.'] },
   ],
   hilfeTitel: 'Hilfe in Krisen',
   hilfeEinleitung:
-    'Du musst schwierige Zeiten nicht allein tragen. Diese Stellen sind rund um die Uhr erreichbar, kostenfrei und auf Wunsch anonym.',
+    'Du musst schwierige Zeiten nicht allein tragen. Diese Stellen sind kostenfrei und auf Wunsch anonym. Wann sie erreichbar sind, steht jeweils dabei.',
   hilfeNotfall: 'In akuter Gefahr: Notruf 112 (Rettung) oder 110 (Polizei).',
   hilfeBeratung: 'Wenn es dir zwischen den Sitzungen schlechter geht, sprich es in der nächsten Sitzung an oder melde dich in der Praxis.',
   willkommenTitel: 'Willkommen',
@@ -74,4 +79,5 @@ export const texte: AppTexte = {
     'Diese App ist dein digitales Arbeitsheft zur Selbstreflexion, zur Verfügung gestellt von der Praxis Psychotherapie Waldmann. Hier findest du Übungen und Arbeitsblätter. Alles, was du einträgst, bleibt auf diesem Gerät.',
   autoGespeichert: 'Alles wird automatisch auf diesem Gerät gespeichert.',
   ueberDieApp: 'Über die App',
+  zurueckZumMenue: 'Menü',
 };

@@ -13,7 +13,8 @@ import type { SelbsteinschaetzungInhalt } from '../types';
  * Eine geänderte Aussage sollte eine neue `id` bekommen.
  */
 export const selbsteinschaetzung: SelbsteinschaetzungInhalt = {
-  titel: 'Anker, Insel, Welle',
+  titel: 'Mein Bindungsstil: Anker, Insel, Welle',
+  kopfTitel: 'Mein Bindungsstil',
   einleitung: [
     'Es gibt drei Bilder dafür, wie wir Nähe erleben und wie wir uns schützen, wenn es schwierig wird: den Anker, die Insel und die Welle.',
     'Die folgenden 18 Aussagen helfen dir, dich selbst einzuschätzen. Denk dabei an nahe Beziehungen, an deine Partnerschaft oder, wenn du gerade keine hast, an frühere Beziehungen und Menschen, die dir nahestehen. Es gibt kein Richtig und kein Falsch. Antworte so, wie es meistens ist, nicht so, wie du gern wärst.',
@@ -35,7 +36,7 @@ export const selbsteinschaetzung: SelbsteinschaetzungInhalt = {
     { id: 'a1', stil: 'anker', text: 'Ich kann Nähe genießen, ohne mich eingeengt zu fühlen.' },
     { id: 'i1', stil: 'insel', text: 'Wenn es schwierig wird, ziehe ich mich lieber zurück, um mich erst einmal allein zu sortieren.' },
     { id: 'a2', stil: 'anker', text: 'Nach einem Streit finde ich meist recht schnell wieder in die Verbindung zurück.' },
-    { id: 'w2', stil: 'welle', text: 'Ich spüre sehr genau, wenn sich die Stimmung des anderen verändert, und beziehe das schnell auf mich.' },
+    { id: 'w7', stil: 'welle', text: 'Ich spüre sehr genau, wenn sich die Stimmung der anderen Person verändert, und beziehe das schnell auf mich.' },
     { id: 'i2', stil: 'insel', text: 'Viel Nähe fühlt sich für mich schnell eng an.' },
     { id: 'a3', stil: 'anker', text: 'Es fällt mir leicht, um Unterstützung zu bitten, wenn ich sie brauche.' },
     { id: 'i3', stil: 'insel', text: 'Mit meinen Sorgen komme ich am liebsten allein zurecht.' },
@@ -43,8 +44,8 @@ export const selbsteinschaetzung: SelbsteinschaetzungInhalt = {
     { id: 'i4', stil: 'insel', text: 'Wenn mich jemand fragt, wie es mir geht, weiß ich oft nicht genau, was ich antworten soll.' },
     { id: 'a4', stil: 'anker', text: 'Ich kann sagen, was mich verletzt hat, ohne daraus einen Vorwurf zu machen.' },
     { id: 'w4', stil: 'welle', text: 'Solange zwischen uns etwas ungeklärt ist, fällt es mir schwer, mich zu beruhigen.' },
-    { id: 'i5', stil: 'insel', text: 'Wenn der andere sehr aufgewühlt ist, möchte ich am liebsten auf Abstand gehen.' },
-    { id: 'w5', stil: 'welle', text: 'Manchmal habe ich Angst, dem anderen nicht wichtig genug zu sein.' },
+    { id: 'i7', stil: 'insel', text: 'Wenn die andere Person sehr aufgewühlt ist, möchte ich am liebsten auf Abstand gehen.' },
+    { id: 'w8', stil: 'welle', text: 'Manchmal habe ich Angst, der anderen Person nicht wichtig genug zu sein.' },
     { id: 'a5', stil: 'anker', text: 'Wenn jemand eine Weile Zeit für sich braucht, kann ich das gelassen nehmen.' },
     { id: 'w6', stil: 'welle', text: 'Im Streit werde ich eher laut oder verzweifelt als still.' },
     { id: 'a6', stil: 'anker', text: 'Ich gehe davon aus, dass eine Beziehung auch einen Streit aushält.' },
@@ -56,7 +57,7 @@ export const selbsteinschaetzung: SelbsteinschaetzungInhalt = {
       name: 'Anker',
       grafik: 'stil-anker',
       beschreibung:
-        'Der Anker steht für eine sichere Bindung. Anker gehen davon aus, dass Nähe etwas Gutes ist und dass eine Beziehung auch einen Streit aushält. Wenn sie aus dem Gleichgewicht geraten, finden sie meist recht schnell wieder hinein, allein oder mit Hilfe des anderen.',
+        'Der Anker steht für eine sichere Bindung. Anker gehen davon aus, dass Nähe etwas Gutes ist und dass eine Beziehung auch einen Streit aushält. Wenn sie aus dem Gleichgewicht geraten, finden sie meist recht schnell wieder hinein, allein oder mit Hilfe der anderen Person.',
     },
     {
       id: 'insel',

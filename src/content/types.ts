@@ -7,7 +7,7 @@
  */
 
 /** Kennung einer Zielgruppe. Neue Zielgruppen werden hier ergänzt. */
-export type ZielgruppeId = 'paare' | 'suche' | 'patienten';
+export type ZielgruppeId = 'patienten';
 
 export type Zielgruppe = {
   id: ZielgruppeId;
@@ -114,8 +114,6 @@ export type Anbieter = {
   email: string;
   /** Weitere Pflichtangaben als Abschnitte (Kammer, KV, Berufsrecht …). */
   abschnitte: { titel: string; text: string }[];
-  /** Hinweis, solange die Angaben noch nicht final geprüft sind. */
-  entwurfHinweis?: string;
 };
 
 export type AppTexte = {
@@ -125,7 +123,6 @@ export type AppTexte = {
   datenHinweis: string;
   keinErsatzHinweis: string;
   hilfeKnopf: string;
-  hilfeKnopfKurz: string;
   notfallkofferKnopf: string;
   aufnahmenTitel: string;
   aufnahmenEinleitung: string;
@@ -145,6 +142,8 @@ export type AppTexte = {
   willkommenText: string;
   autoGespeichert: string;
   ueberDieApp: string;
+  /** Steht auf dem iPhone neben dem Pfeil, wenn es zu einem der vier Hauptbereiche zurückgeht. */
+  zurueckZumMenue: string;
 };
 
 /* ---------- Selbsteinschätzung Anker / Insel / Welle ---------- */
@@ -163,6 +162,8 @@ export type Aussage = { id: string; text: string; stil: StilId };
 
 export type SelbsteinschaetzungInhalt = {
   titel: string;
+  /** Kurz genug für die Kopfzeile neben den Knöpfen. */
+  kopfTitel: string;
   einleitung: string[];
   /** Hinweis, dass es keine Diagnose und kein Etikett ist. */
   hinweis: string;
@@ -217,10 +218,6 @@ export type GebrauchsanweisungInhalt = {
   gefuehlVorschlaege: string[];
   grundbeduerfnisse: { id: GrundbeduerfnisId; name: string; beschreibung: string }[];
   kurz: { ausloeser: string; gefuehle: string; gegengift: string };
-  sprachenTitel: string;
-  sprachenEinleitung: string;
-  sprachen: { id: SpracheDerLiebeId; name: string; beschreibung: string }[];
-  sprachenNotiz: Feldtext;
   teilenHinweis: string;
   speichern: string;
   abbrechen: string;
@@ -338,7 +335,6 @@ export type SicherungInhalt = {
   loeschenText: string;
   loeschenKnopf: string;
   loeschenBestaetigen: string;
-  geloescht: string;
   dateiname: string;
 };
 
@@ -352,20 +348,6 @@ export type UeberInhalt = {
   /** Quellenangaben für fremde Inhalte (z. B. Audios), mit Lizenz. */
   quellen: { titel: string; text: string; link?: string }[];
   version: string;
-};
-
-/* ---------- Gegengift-Karte ---------- */
-
-export type GegengiftKarteInhalt = {
-  titel: string;
-  einleitung: string;
-  leer: string;
-  zurGebrauchsanweisung: string;
-  themaLabel: string;
-  hilftLabel: string;
-  wieLabel: string;
-  zurueck: string;
-  antippen: string;
 };
 
 /* ---------- Pause und Atem (Notfall) ---------- */
@@ -386,6 +368,8 @@ export type Meditation = {
   dauer: string;
   /** Mitgelieferte Audiodatei, z. B. require('../../../assets/audio/ankommen.mp3'). null = folgt. */
   datei: number | null;
+  /** Tondatei bei einem fremden Anbieter. Wird nicht mitgeliefert, sondern im Browser geöffnet. */
+  link?: string;
   /** Quellenangabe mit Lizenz bei fremden Aufnahmen. */
   quelle?: string;
 };
@@ -397,6 +381,8 @@ export type MeditationenInhalt = {
   abspielen: string;
   pause: string;
   zurueck15: string;
+  imBrowser: string;
+  imBrowserHinweis: string;
   quelleLabel: string;
   bereiche: Record<UebungsBereich, { titel: string; seitenTitel: string; text: string; leer: string }>;
   liste: Meditation[];
@@ -429,10 +415,26 @@ export type PinInhalt = {
   eingabe: string;
   entsperren: string;
   falsch: string;
+  /** {zeit} wird ersetzt. */
+  warten: string;
+  bestaetigen: string;
+  bestaetigenKnopf: string;
+  abbrechen: string;
   vergessen: string;
   vergessenText: string;
   vergessenBestaetigen: string;
   hilfe: string;
+};
+
+/* ---------- Schlüssel fehlt ---------- */
+
+export type SchluesselFehltInhalt = {
+  titel: string;
+  absaetze: string[];
+  nochmal: string;
+  hilfe: string;
+  neu: string;
+  neuBestaetigen: string;
 };
 
 /* ---------- Heute für dich ---------- */
@@ -452,7 +454,6 @@ export type SkillListeInhalt = {
   titel: string;
   einleitung: string;
   arten: Record<SkillArt, { titel: string; text: string }>;
-  bereichNamen: Record<ToleranzBereich, string>;
   hatGeholfen: string;
   hatNichtGeholfen: string;
   zuruecksetzen: string;
@@ -467,6 +468,11 @@ export type ToleranzfensterInhalt = {
   fensterTitel: string;
   aufnahmenTitel: string;
   einleitung: string;
+  reglerFrage: string;
+  /** Beschriftung der Skala an beiden Enden. */
+  skala: { links: string; rechts: string };
+  /** Ganze Zahlen auf der Skala, die zu jedem Bereich gehören, lückenlos von `ab.von` bis `hoch.bis`. */
+  grenzen: Record<ToleranzBereich, { von: number; bis: number }>;
   zonen: Record<ToleranzBereich, string>;
   links: { text: string; pfad: string }[];
   bereiche: Record<
@@ -495,14 +501,12 @@ export type EinfuehrungSchritt = { titel: string; absaetze: string[]; punkte?: s
 
 export type EinfuehrungInhalt = {
   titel: string;
-  bereicheTitel: string;
   bereicheText: string;
   schritte: EinfuehrungSchritt[];
   weiter: string;
   zurueck: string;
   ueberspringen: string;
   los: string;
-  linkText: string;
 };
 
 /* ---------- Pausen-Vereinbarung, Atmen zu zweit, Anerkennung ---------- */
@@ -566,8 +570,10 @@ export type ProfiHilfeInhalt = {
   hinweis: string;
 };
 
-/** Info-Fenster beim ersten Öffnen einer Seite: Erklärung, Buchbezug, nötiger Vorschritt. */
+/** Info-Fenster beim ersten Öffnen einer Seite: Erklärung, nötiger Vorschritt. */
 export type SeitenInfo = {
+  /** Nur nötig, wenn die Seite nicht mit genau diesem Pfad in module.ts steht. */
+  titel?: string;
   /** Kurze Erklärung. Bei Übungen ohne Text wird der Untertitel der Übung genommen. */
   text?: string;
   /** Was vorher hilfreich oder nötig ist, mit Link dorthin. */
@@ -578,7 +584,7 @@ export type InfoFensterInhalt = {
   vorherLabel: string;
   los: string;
   infoKnopf: string;
-  /** Schlüssel = Pfad der Seite, z. B. "/gegengift" oder "/uebungen/u9". */
+  /** Schlüssel = Pfad der Seite, z. B. "/trigger". */
   seiten: Record<string, SeitenInfo>;
 };
 
@@ -666,7 +672,6 @@ export type SprachenTestInhalt = {
   ergebnisHinweis: string;
   auswahlTitel: string;
   auswahlHinweis: string;
-  weitereTitel: string;
   weitere: string[];
   eigeneTitel: string;
   eigeneBeispiel: string;
@@ -674,7 +679,6 @@ export type SprachenTestInhalt = {
   nochmal: string;
   meineTitel: string;
   leer: string;
-  zumTest: string;
 };
 
 /* ---------- Ziele ---------- */
@@ -698,10 +702,7 @@ export type ZieleInhalt = {
     woran: { titel: string; hinweis: string; beispiel: string };
     prozent: string;
     zieldatum: { titel: string; hinweis: string; beispiel: string };
-    erinnerung: string;
   };
-  takte: { id: 'keine' | 'woechentlich' | 'monatlich'; name: string }[];
-  erinnerungFolgt: string;
   alsErreicht: string;
   wiederAufnehmen: string;
   erreichtTitel: string;
@@ -771,6 +772,9 @@ export type ErinnerungenInhalt = {
   nurInApp: string;
   keineErlaubnis: string;
   benachrichtigungTitel: string;
+  /** Neutral, weil er auf dem Sperrbildschirm steht. */
+  benachrichtigungText: string;
+  wortlaut: { name: string; beschreibung: string };
   protokollTitel: string;
   protokollLeer: string;
   veraendertLabel: string;

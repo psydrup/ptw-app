@@ -22,7 +22,6 @@ Begleit-App für Patientinnen und Patienten der Psychotherapie Waldmann, aufgeba
 | `src/logik/` | Logik | Auswertungen und Datenformen ohne Oberfläche (z. B. Selbsteinschätzung, Listen) |
 
 - **Neuer Bereich:** Eintrag in `src/content/de/module.ts` (Status `bald` zeigt eine Karte mit „kommt bald“).
-- **Zweite Zielgruppe „Auf der Suche“:** vorbereitet in `src/content/de/zielgruppen.ts` (`aktiv: false`).
 - **Echte Grafik einsetzen:** Datei unter `assets/grafiken/` ablegen und in `src/content/grafiken.ts` eintragen.
 - **Neues Design:** nur `src/design/tokens.ts` (und Bilder) ändern.
 
@@ -65,13 +64,14 @@ Listen können Abschnitte haben (`abschnitt` am Feld), neueste Einträge zuerst 
 ## Weitere Inhalte
 
 - **Meditationen:** MP3 nach `assets/audio/`, Eintrag nach der Vorlage oben in `src/content/de/meditationen.ts`. Audios werden nicht vorab offline gespeichert (zu groß).
-- **Achtsamkeitsglocke:** Zeiten in `src/logik/achtsamkeitsglocke.ts`, Planung in `src/logik/benachrichtigung.ts` (nur Handy-App). Klang: `assets/klaenge/klangschale.wav`, am Computer selbst erzeugt, ohne fremde Rechte. Eigene Aufnahme: Datei unter demselben Namen ersetzen (WAV, unter 30 Sekunden), danach neue App-Version bauen.
+- **Achtsamkeitsglocke:** Zeiten in `src/logik/achtsamkeitsglocke.ts`, Planung in `src/logik/benachrichtigung.ts` (nur Handy-App). Klang: `assets/klaenge/klangschale.wav`, Aufnahme von Uwe (25.12.2026), entrauscht und auf 9 Sekunden gekürzt. Austauschen: Datei unter demselben Namen ersetzen (WAV, unter 30 Sekunden), danach neue App-Version bauen.
 - **Sicherung:** `src/storage/sicherung.ts` (Datei mit Passwort, scrypt + XChaCha20, samt Sprachaufnahmen). Alte Dateien ohne Passwort lassen sich weiter einspielen.
-- **PIN-Sperre:** `src/storage/pin.ts` (nur Hash mit Salz, Schlüssel `fdpin` außerhalb der Sicherung), Sperre in `src/app/_layout.tsx` (Hilfe bleibt erreichbar, Neu-Sperre nach 3 Min. Abwesenheit). Sichtschutz, keine Verschlüsselung.
+- **PIN-Sperre:** `src/storage/pin.ts` (nur Hash mit Salz, Schlüssel `fdpin` außerhalb der Sicherung), Sperre in `src/app/_layout.tsx` (Hilfe bleibt erreichbar, Neu-Sperre nach 3 Min. Abwesenheit). Nach 5 falschen Eingaben wächst die Wartezeit. Sichtschutz, keine Verschlüsselung.
+- **Mitteilungen:** Eigener Text steht nur auf Wunsch darin (`src/logik/mitnahmen.ts`). „Alles löschen“ entfernt auch sie (`src/logik/zuruecksetzen.ts`).
+- **Adressen:** Eigener Text darf nie als Parameter in die Adresse einer Seite, sonst geht er im Browser an den Server (siehe `src/logik/satzbauVorlage.ts`).
 - **App-Symbol:** aus dem Praxis-Logo erzeugt (Dateien unter `assets/images/` und `public/`).
 
 ## Prüfen vor dem Hochladen
 
 `npx tsc --noEmit`, `npx expo lint`, `npm run build:web`. Die App ist eine PWA: Nach einem Push
-lädt Netlify neu, Nutzerinnen und Nutzer bekommen die neue Version beim nächsten Öffnen mit Netz.
-Bekannt: In der Claude-Cloud-Umgebung sind expo.dev und die Netlify-Seite gesperrt; der Export klappt trotzdem.
+veröffentlicht Cloudflare neu, Nutzerinnen und Nutzer bekommen die neue Version beim nächsten Öffnen mit Netz.

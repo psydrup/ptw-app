@@ -12,11 +12,10 @@ type Props = {
   bewertung?: 'ja' | 'nein';
   onBewerten: (wert: 'ja' | 'nein' | null) => void;
   /** Bereiche des Skills anzeigen (in der Gesamtliste). */
-  mitBereichen?: boolean;
 };
 
 /** Ein Skill zum Aufklappen: Anleitung lesen, ausprobieren, als hilfreich oder nicht markieren. */
-export function SkillKarte({ skill, bewertung, onBewerten, mitBereichen }: Props) {
+export function SkillKarte({ skill, bewertung, onBewerten }: Props) {
   const [offen, setOffen] = useState(false);
   return (
     <View style={styles.karte}>
@@ -31,11 +30,6 @@ export function SkillKarte({ skill, bewertung, onBewerten, mitBereichen }: Props
             </Text>
           ) : null}
         </View>
-        {mitBereichen ? (
-          <Text art="klein" leise>
-            {skill.bereiche.map((b) => inhalt.bereichNamen[b]).join(' · ')}
-          </Text>
-        ) : null}
       </Pressable>
       {offen ? (
         <View style={styles.inhalt}>

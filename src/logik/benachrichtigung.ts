@@ -26,12 +26,13 @@ export const benachrichtigungMoeglich = true;
 
 export type ErinnerungsKennung = 'mitnahme' | 'dankbarkeit';
 
-/** Plant eine Erinnerung neu (die alte mit derselben Kennung wird ersetzt). Gibt false zurück, wenn keine Erlaubnis. */
+/** Plant eine Erinnerung neu (die alte mit derselben Kennung wird ersetzt). Gibt false zurück, wenn keine Erlaubnis. `auffrischen` fragt nicht nach der Erlaubnis. */
 export async function erinnerungPlanen(
   kennung: ErinnerungsKennung,
   e: ErinnerungsEinstellung,
   titel: string,
   text: string | undefined,
+  anlass: 'geaendert' | 'auffrischen' = 'geaendert',
 ): Promise<boolean> {
   await Notifications.cancelScheduledNotificationAsync(kennung).catch(() => {});
   if (e.takt === 'keine' || !text) return true;
@@ -40,7 +41,7 @@ export async function erinnerungPlanen(
     name: erinnerungen.titel,
     importance: AndroidImportance.DEFAULT,
   });
-  const erlaubnis = await Notifications.requestPermissionsAsync();
+  const erlaubnis = await (anlass === 'geaendert' ? Notifications.requestPermissionsAsync() : Notifications.getPermissionsAsync());
   if (!erlaubnis.granted) return false;
   const trigger: Notifications.NotificationTriggerInput =
     e.takt === 'taeglich'
@@ -52,6 +53,14 @@ export async function erinnerungPlanen(
 
 let glockenAuftrag = 0;
 let glockenLauf: Promise<unknown> = Promise.resolve();
+
+/** Entfernt alles Geplante und schon Angezeigte; eine laufende Planung der Glocke wird vorher abgebrochen. */
+export async function alleMitteilungenEntfernen(): Promise<void> {
+  glockenAuftrag++;
+  await glockenLauf;
+  await Notifications.cancelAllScheduledNotificationsAsync();
+  await Notifications.dismissAllNotificationsAsync();
+}
 
 /**
  * Plant alle Signale der Achtsamkeitsglocke neu. Aufträge laufen nacheinander, und nur der

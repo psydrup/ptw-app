@@ -30,5 +30,4 @@ export const anbieter: Anbieter = {
       text: 'Die App ist ein digitales Arbeitsheft zur Selbstreflexion. Sie ist nicht dazu bestimmt, Krankheiten zu erkennen, zu überwachen, zu behandeln, zu lindern oder ihnen vorzubeugen, und ersetzt keine Behandlung. Texte und Übungen sind urheberrechtlich geschützt.',
     },
   ],
-  entwurfHinweis: 'Entwurf: bitte vor der Weitergabe an Patientinnen und Patienten prüfen.',
 };

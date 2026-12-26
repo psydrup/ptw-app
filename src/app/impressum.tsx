@@ -31,11 +31,6 @@ export default function Impressum() {
           <Text>{a.text}</Text>
         </Card>
       ))}
-      {anbieter.entwurfHinweis ? (
-        <Text art="klein" leise>
-          {anbieter.entwurfHinweis}
-        </Text>
-      ) : null}
     </Screen>
   );
 }

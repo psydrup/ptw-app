@@ -27,7 +27,7 @@ function textFuer(info: SeitenInfo) {
 }
 
 /**
- * Zeigt beim ersten Öffnen einer Seite ein kurzes Info-Fenster (Erklärung, Buchbezug, Vorschritt).
+ * Zeigt beim ersten Öffnen einer Seite ein kurzes Info-Fenster (Erklärung, Vorschritt).
  * Welche Seiten schon gezeigt wurden, steht im Speicher. Über useInfoFenster lässt es sich erneut öffnen.
  */
 export function InfoFensterRahmen({ pfad, gesperrt, children }: { pfad: string; gesperrt: boolean; children: ReactNode }) {
@@ -64,7 +64,7 @@ export function InfoFensterRahmen({ pfad, gesperrt, children }: { pfad: string; 
           <Pressable style={StyleSheet.absoluteFill} onPress={schliessen} accessibilityLabel={inhalt.los} />
           <View style={styles.fenster} accessibilityViewIsModal>
             <ScrollView contentContainerStyle={styles.inhalt}>
-              <Text art="untertitel">{titelFuer(pfad)}</Text>
+              <Text art="untertitel">{info.titel ?? titelFuer(pfad)}</Text>
               <Text>{textFuer(info)}</Text>
               {info.vorher ? (
                 <View style={styles.vorher}>
@@ -103,11 +103,5 @@ const styles = StyleSheet.create({
     ...schatten.karte,
   },
   inhalt: { padding: abstand.l, gap: abstand.m },
-  buch: {
-    backgroundColor: farben.flaecheGedaempft,
-    borderRadius: radius.m,
-    padding: abstand.m,
-    gap: 2,
-  },
   vorher: { gap: 2 },
 });

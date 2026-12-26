@@ -9,8 +9,8 @@ export const kreislauf: ListenInhalt = {
   titel: 'Den Kreislauf verstehen',
   grafik: 'modul-analyse',
   einleitung: [
-    'Konflikte mit wichtigen Menschen folgen oft einem Kreislauf: Ein Verhalten des anderen triggert dich, ein Kernthema wird berührt, und deine Reaktion darauf wird wiederum zum Trigger für den anderen.',
-    'Schau dir einen Konflikt erst an, wenn du wieder ruhig bist. Beim anderen trägst du ein, was du vermutest. So erkennst du mit der Zeit, welcher Kreislauf wieder läuft und wo du aussteigen kannst.',
+    'Konflikte mit wichtigen Menschen folgen oft einem Kreislauf: Ein Verhalten der anderen Person triggert dich, eine Kernverletzung wird berührt, und deine Reaktion darauf wird wiederum zum Trigger für die andere Person.',
+    'Schau dir einen Konflikt erst an, wenn du wieder ruhig bist. Bei der anderen Person trägst du ein, was du vermutest. So erkennst du mit der Zeit, welcher Kreislauf wieder läuft und wo du aussteigen kannst.',
   ],
   felder: [
     {
@@ -23,7 +23,7 @@ export const kreislauf: ListenInhalt = {
       id: 'ausloeser',
       abschnitt: 'Bei mir',
       titel: 'Was war der Trigger?',
-      hinweis: 'Was genau hat der andere gesagt oder getan? So konkret wie möglich, ohne Bewertung.',
+      hinweis: 'Was genau hat die andere Person gesagt oder getan? So konkret wie möglich, ohne Bewertung.',
       beispiel: 'Zum Beispiel: Sie hat mitten im Satz das Thema gewechselt.',
     },
     {
@@ -34,8 +34,8 @@ export const kreislauf: ListenInhalt = {
     },
     {
       id: 'thema',
-      titel: 'Welches Kernthema hat es berührt?',
-      hinweis: 'Welche Selbstaussage über dich wurde berührt? Kernthemen hängen meist mit einem unerfüllten Bedürfnis zusammen.',
+      titel: 'Welche Kernverletzung hat es berührt?',
+      hinweis: 'Welche Selbstaussage über dich wurde berührt? Kernverletzungen hängen meist mit einem unerfüllten Bedürfnis zusammen.',
       beispiel: 'Zum Beispiel: Ich bin nicht wichtig.',
     },
     {
@@ -67,26 +67,26 @@ export const kreislauf: ListenInhalt = {
     {
       id: 'antwort',
       titel: 'Was hätte mir geholfen?',
-      hinweis: 'Wie müsste das Bedürfnis beantwortet werden, damit das Gefühl weniger wird? Von mir selbst oder vom anderen.',
+      hinweis: 'Wie müsste das Bedürfnis beantwortet werden, damit das Gefühl weniger wird? Von mir selbst oder von der anderen Person.',
       beispiel: 'Zum Beispiel: Wenn sie nachgefragt hätte, wie es mir geht.',
     },
     {
       id: 'andererAusloeser',
-      abschnitt: 'Beim anderen (meine Vermutung)',
-      titel: 'Was war vielleicht sein oder ihr Trigger?',
-      hinweis: 'Was an meinem Verhalten könnte den anderen getriggert haben?',
+      abschnitt: 'Bei der anderen Person (meine Vermutung)',
+      titel: 'Was war vielleicht ihr Trigger?',
+      hinweis: 'Was an meinem Verhalten könnte die andere Person getriggert haben?',
       beispiel: 'Zum Beispiel: Mein vorwurfsvoller Ton',
     },
     {
       id: 'andererThema',
-      titel: 'Welches Kernthema könnte es beim anderen berührt haben?',
+      titel: 'Welche Kernverletzung könnte es bei der anderen Person berührt haben?',
       hinweis: 'Eine Vermutung reicht.',
       beispiel: 'Zum Beispiel: Ich mache alles falsch.',
     },
     {
       id: 'andererBeduerfnis',
-      titel: 'Was könnte der andere gebraucht haben?',
-      hinweis: 'Welches Bedürfnis steckte vielleicht hinter seiner oder ihrer Reaktion?',
+      titel: 'Was könnte die andere Person gebraucht haben?',
+      hinweis: 'Welches Bedürfnis steckte vielleicht hinter ihrer Reaktion?',
       beispiel: 'Zum Beispiel: Ruhe und Abstand',
     },
     {
@@ -107,11 +107,11 @@ export const kreislauf: ListenInhalt = {
     kreislauf: {
       titel: 'Der Kreislauf',
       erklaerung:
-        'Ein Verhalten des einen ist der Trigger für den anderen. Es berührt ein Kernthema, und die Reaktion darauf wird zum Trigger für den anderen. So dreht sich der Konflikt im Kreis.',
+        'Das Verhalten der einen Person ist der Trigger für die andere. Es berührt eine Kernverletzung, und die Reaktion darauf wird wieder zum Trigger. So dreht sich der Konflikt im Kreis.',
       a: 'Ich',
       b: 'Andere',
       trigger: 'Trigger',
-      kernthema: 'Kernthema',
+      kernthema: 'Kernverletzung',
       reaktion: 'Reaktion',
       etc: 'und so weiter',
     },

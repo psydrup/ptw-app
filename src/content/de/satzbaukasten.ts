@@ -22,7 +22,7 @@ export const satzbaukasten: SatzbaukastenInhalt = {
     situation: 'Als {text}, ',
     gefuehl: 'habe ich mich {gefuehle} gefühlt',
     gefuehlOhneSituation: 'Ich habe mich {gefuehle} gefühlt',
-    weil: ', weil mein Bedürfnis nach {beduerfnis} nicht erfüllt ist',
+    weil: ', weil mein Bedürfnis nach {beduerfnis} nicht erfüllt war',
     beduerfnis: 'war mein Bedürfnis nach {beduerfnis} nicht erfüllt',
     beduerfnisOhneSituation: 'Mein Bedürfnis nach {beduerfnis} ist nicht erfüllt',
     und: ' und ',

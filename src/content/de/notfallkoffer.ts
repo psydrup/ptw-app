@@ -13,12 +13,12 @@ export const notfallkoffer: NotfallkofferInhalt = {
   zumBefuellen: 'Notfallkoffer befüllen',
   alleHilfe: 'Alle Hilfsangebote ansehen',
   fruehwarn: {
-    titel: 'Mein Frühwarnzeichenplan',
+    titel: 'Mein Plan für schwierige Zeiten',
     hinweis:
       'Je früher du merkst, dass es enger wird, desto mehr kannst du selbst tun. Überlege für jede Stufe: Woran merke ich es? Was tue ich dann? Wer kann mir helfen?',
     stufen: {
       gruen: { titel: 'Grün: erste Anzeichen', beschreibung: 'Es fängt an. Noch hast du viel Spielraum.' },
-      gelb: { titel: 'Gelb: es wird mehr', beschreibung: 'Die Anspannung wächst. Jetzt ist es Zeit, aktiv gegenzusteuern.' },
+      gelb: { titel: 'Gelb: es wird mehr', beschreibung: 'Die Anspannung wächst. Jetzt ist es Zeit, gut für dich zu sorgen.' },
       rot: { titel: 'Rot: Krise', beschreibung: 'Es ist zu viel. Hol dir jetzt Hilfe.' },
     },
     felder: {
@@ -89,6 +89,7 @@ export const notfallkoffer: NotfallkofferInhalt = {
       info: 'Sprechzeiten siehe Homepage',
       link: 'https://www.psychotherapie-waldmann.de/',
     },
+    { name: 'Krisendienste Bayern', telefon: '0800 655 3000', info: 'rund um die Uhr, kostenfrei' },
     { name: 'Telefonseelsorge', telefon: '0800 111 0 111', info: 'rund um die Uhr, kostenfrei' },
     { name: 'Telefonseelsorge', telefon: '0800 111 0 222', info: 'rund um die Uhr, kostenfrei' },
     { name: 'Ärztlicher Bereitschaftsdienst', telefon: '116 117' },

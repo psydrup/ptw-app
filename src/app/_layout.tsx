@@ -1,4 +1,5 @@
 import { Montserrat_400Regular, Montserrat_600SemiBold, Montserrat_700Bold, useFonts } from '@expo-google-fonts/montserrat';
+import { setAudioModeAsync } from 'expo-audio';
 import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
@@ -6,7 +7,6 @@ import { AppState, View } from 'react-native';
 
 import {
   gebrauchsanweisung,
-  gegengiftKarte,
   meditationen,
   ressourcen,
   trigger,
@@ -31,14 +31,26 @@ import {
   dankbarkeit,
 } from '@/content';
 import { farben } from '@/design';
+import { blickschutzEinschalten } from '@/logik/blickschutz';
+import { erinnerungenAuffrischen } from '@/logik/erinnerungenAuffrischen';
 import { glockeAuffrischen } from '@/logik/glockeAuffrischen';
-import { pinVorhanden } from '@/storage';
-import { InfoFensterRahmen, KopfKnoepfe, PinSperre } from '@/ui';
+import { pinVorhanden, schluesselDa } from '@/storage';
+import { InfoFensterRahmen, KopfKnoepfe, PinSperre, SchluesselFehlt } from '@/ui';
 
 /** Nach so langer Abwesenheit fragt die App erneut nach der PIN. */
 const SPERRE_NACH_MS = 3 * 60 * 1000;
 
 SplashScreen.preventAutoHideAsync();
+
+/** Erst wenn die Einträge lesbar sind, werden Glocke und Erinnerungen nach ihnen geplant. */
+async function speicherPruefen() {
+  const lesbar = await schluesselDa();
+  if (lesbar) {
+    glockeAuffrischen().catch(() => undefined);
+    erinnerungenAuffrischen().catch(() => undefined);
+  }
+  return { lesbar, pin: await pinVorhanden() };
+}
 
 export default function Layout() {
   const pfad = usePathname();
@@ -49,20 +61,33 @@ export default function Layout() {
   });
   // null = wird noch geprüft, true = gesperrt, false = offen
   const [gesperrt, setGesperrt] = useState<boolean | null>(null);
+  const [lesbar, setLesbar] = useState(true);
+  /** Zählt hoch, damit alle Seiten nach einem neuen Versuch frisch lesen. */
+  const [anlauf, setAnlauf] = useState(0);
   const wegSeit = useRef<number | null>(null);
 
+  async function neuerAnlauf() {
+    const stand = await speicherPruefen();
+    setLesbar(stand.lesbar);
+    setGesperrt(stand.pin);
+    setAnlauf((n) => n + 1);
+  }
+
   useEffect(() => {
-    pinVorhanden().then((da) => {
-      setGesperrt(da);
+    blickschutzEinschalten().catch(() => undefined);
+    speicherPruefen().then((stand) => {
+      setLesbar(stand.lesbar);
+      setGesperrt(stand.pin);
       SplashScreen.hideAsync();
     });
-    glockeAuffrischen().catch(() => undefined);
+    // Ohne das bleibt auf dem iPhone im Lautlos-Modus jeder Ton in der App stumm.
+    setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
     const abo = AppState.addEventListener('change', (zustand) => {
       if (zustand !== 'active') {
         wegSeit.current ??= Date.now();
         return;
       }
-      glockeAuffrischen().catch(() => undefined);
+      schluesselDa().then((da) => (da ? glockeAuffrischen() : undefined)).catch(() => undefined);
       const weg = wegSeit.current;
       wegSeit.current = null;
       if (weg !== null && Date.now() - weg > SPERRE_NACH_MS) pinVorhanden().then((da) => da && setGesperrt(true));
@@ -70,7 +95,7 @@ export default function Layout() {
     return () => abo.remove();
   }, []);
 
-  const verdeckt = !!gesperrt && pfad !== '/hilfe';
+  const verdeckt = (!!gesperrt || !lesbar) && pfad !== '/hilfe';
 
   if (!schriftGeladen) return <View style={{ flex: 1, backgroundColor: farben.hintergrund }} />;
 
@@ -78,7 +103,7 @@ export default function Layout() {
     <View style={{ flex: 1 }}>
       {/* Gesperrt ist der Inhalt auch für Tastatur und Vorlesefunktion nicht erreichbar. */}
       <View style={{ flex: 1, display: verdeckt ? 'none' : 'flex' }}>
-        <InfoFensterRahmen pfad={pfad} gesperrt={verdeckt}>
+        <InfoFensterRahmen key={anlauf} pfad={pfad} gesperrt={verdeckt}>
           <Inhalt />
         </InfoFensterRahmen>
       </View>
@@ -91,7 +116,8 @@ export default function Layout() {
           }}
         />
       ) : null}
-      {verdeckt ? <PinSperre onEntsperrt={() => setGesperrt(false)} /> : null}
+      {verdeckt && !lesbar ? <SchluesselFehlt onNochmal={neuerAnlauf} onNeuBegonnen={neuerAnlauf} /> : null}
+      {verdeckt && lesbar ? <PinSperre onEntsperrt={() => setGesperrt(false)} /> : null}
     </View>
   );
 }
@@ -107,16 +133,15 @@ function Inhalt() {
         contentStyle: { backgroundColor: farben.hintergrund },
         headerRight: () => <KopfKnoepfe />,
       }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: texte.zurueckZumMenue }} />
       <Stack.Screen name="meditation" options={{ title: meditationen.titel }} />
-      <Stack.Screen name="gegengift" options={{ title: gegengiftKarte.titel }} />
       <Stack.Screen name="ueber" options={{ title: texte.ueberDieApp }} />
       <Stack.Screen name="hilfe" options={{ title: texte.hilfeTitel, headerRight: () => null }} />
       <Stack.Screen name="willkommen" options={{ title: texte.willkommenTitel }} />
-      <Stack.Screen name="selbsteinschaetzung/index" options={{ title: selbsteinschaetzung.titel }} />
-      <Stack.Screen name="selbsteinschaetzung/fragen" options={{ title: selbsteinschaetzung.titel }} />
+      <Stack.Screen name="selbsteinschaetzung/index" options={{ title: selbsteinschaetzung.kopfTitel }} />
+      <Stack.Screen name="selbsteinschaetzung/fragen" options={{ title: selbsteinschaetzung.kopfTitel }} />
       <Stack.Screen name="selbsteinschaetzung/ergebnis" options={{ title: selbsteinschaetzung.ergebnisTitel }} />
-      <Stack.Screen name="gebrauchsanweisung/index" options={{ title: gebrauchsanweisung.titel }} />
+      <Stack.Screen name="gebrauchsanweisung/index" options={{ title: gebrauchsanweisung.kernthemenTitel }} />
       <Stack.Screen name="gebrauchsanweisung/thema" options={{ title: gebrauchsanweisung.eintragTitel }} />
       <Stack.Screen name="liste/[liste]/index" options={{ title: '' }} />
       <Stack.Screen name="liste/[liste]/eintrag" options={{ title: '' }} />
