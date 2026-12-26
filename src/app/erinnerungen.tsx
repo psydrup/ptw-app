@@ -7,6 +7,7 @@ import { benachrichtigungMoeglich, erinnerungPlanen } from '@/logik/benachrichti
 import {
   MITNAHMEN_LEER,
   mitnahmeSpeichern,
+  mitteilungsText,
   neueMitnahme,
   type ErinnerungsEinstellung,
   type Mitnahme,
@@ -32,7 +33,7 @@ export default function ErinnerungenSeite() {
 
   const speichernUndPlanen = async (neu: MitnahmenDaten) => {
     await setzen(neu);
-    const ok = await erinnerungPlanen('mitnahme', neu.erinnerung, inhalt.benachrichtigungTitel, neu.liste[0]?.text);
+    const ok = await erinnerungPlanen('mitnahme', neu.erinnerung, inhalt.benachrichtigungTitel, mitteilungsText(neu));
     setKeineErlaubnis(!ok);
   };
   const erinnerungAendern = (teil: Partial<ErinnerungsEinstellung>) => speichernUndPlanen({ ...daten, erinnerung: { ...e, ...teil } });
@@ -135,6 +136,11 @@ export default function ErinnerungenSeite() {
               optionen={inhalt.minuten}
               gewaehlt={[String(e.minute)]}
               onUmschalten={(t) => erinnerungAendern({ minute: Number(t) })}
+            />
+            <Chips
+              optionen={[{ id: 'wortlaut', ...inhalt.wortlaut }]}
+              gewaehlt={daten.wortlautZeigen ? ['wortlaut'] : []}
+              onUmschalten={() => speichernUndPlanen({ ...daten, wortlautZeigen: !daten.wortlautZeigen })}
             />
             {!benachrichtigungMoeglich ? (
               <Text art="klein" leise>

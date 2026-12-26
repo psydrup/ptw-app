@@ -23,6 +23,7 @@ export const einfuehrung: EinfuehrungInhalt = {
       titel: 'Deine Daten bleiben bei dir',
       absaetze: [
         'Alles, was du einträgst, bleibt nur auf deinem Handy. Es gibt kein Konto und keinen Server, und niemand liest mit.',
+        'Auf ein neues Handy ziehen deine Einträge nicht von selbst um. Dafür brauchst du eine Sicherungsdatei.',
       ],
       punkte: [
         'Unter „Infos“ und dann „PIN-Sperre“ schützt du die App vor neugierigen Blicken.',

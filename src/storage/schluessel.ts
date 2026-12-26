@@ -1,3 +1,6 @@
+/** Beginn aller Einträge im Gerätespeicher. */
+export const PRAEFIX = 'fd:';
+
 /** Alle Speicher-Schlüssel an einer Stelle, damit nichts doppelt vergeben wird. */
 export const SCHLUESSEL = {
   profil: 'profil',

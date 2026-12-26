@@ -435,10 +435,26 @@ export type PinInhalt = {
   eingabe: string;
   entsperren: string;
   falsch: string;
+  /** {zeit} wird ersetzt. */
+  warten: string;
+  bestaetigen: string;
+  bestaetigenKnopf: string;
+  abbrechen: string;
   vergessen: string;
   vergessenText: string;
   vergessenBestaetigen: string;
   hilfe: string;
+};
+
+/* ---------- Schlüssel fehlt ---------- */
+
+export type SchluesselFehltInhalt = {
+  titel: string;
+  absaetze: string[];
+  nochmal: string;
+  hilfe: string;
+  neu: string;
+  neuBestaetigen: string;
 };
 
 /* ---------- Heute für dich ---------- */
@@ -782,6 +798,9 @@ export type ErinnerungenInhalt = {
   nurInApp: string;
   keineErlaubnis: string;
   benachrichtigungTitel: string;
+  /** Neutral, weil er auf dem Sperrbildschirm steht. */
+  benachrichtigungText: string;
+  wortlaut: { name: string; beschreibung: string };
   protokollTitel: string;
   protokollLeer: string;
   veraendertLabel: string;

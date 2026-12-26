@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { dreiEbenen as inhalt, gebrauchsanweisung, type GrundbeduerfnisId } from '@/content';
+import { satzbauVorlageMerken } from '@/logik/satzbauVorlage';
 import { Button, Card, Chips, Ebenen, Screen, Text, TextFeld } from '@/ui';
 
 const umschalten = (liste: string[], x: string) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
@@ -16,16 +17,10 @@ export default function DreiEbenenSeite() {
   const [eigenesBeduerfnis, setEigenesBeduerfnis] = useState('');
 
   const neu = () => (setEbene1(''), setGefuehle([]), setEigenesGefuehl(''), setBeduerfnis(null), setEigenesBeduerfnis(''));
-  const weiter = () =>
-    router.push({
-      pathname: '/satzbaukasten',
-      params: {
-        gefuehle: gefuehle.join(','),
-        eigenesGefuehl: eigenesGefuehl.trim(),
-        ...(beduerfnis ? { beduerfnis } : {}),
-        eigenesBeduerfnis: eigenesBeduerfnis.trim(),
-      },
-    });
+  const weiter = () => {
+    satzbauVorlageMerken({ gefuehle, eigenesGefuehl: eigenesGefuehl.trim(), beduerfnis, eigenesBeduerfnis: eigenesBeduerfnis.trim() });
+    router.push('/satzbaukasten');
+  };
 
   return (
     <Screen>

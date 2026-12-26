@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { pin as inhalt } from '@/content';
 import { farben } from '@/design';
 import { biometrieAn, biometrieSetzen, biometrieVerfuegbar, pinEntfernen, pinGueltig, pinSetzen, pinVorhanden } from '@/storage';
-import { Button, Card, Chips, PinFeld, Screen, Text } from '@/ui';
+import { Button, Card, Chips, PinAbfrage, PinFeld, Screen, Text } from '@/ui';
 
 /** PIN-Sperre ein- und ausschalten oder ändern. */
 export default function PinSeite() {
@@ -16,6 +16,8 @@ export default function PinSeite() {
     fehler?: boolean;
   } | null>(null);
   const [eingeben, setEingeben] = useState(false);
+  /** Was nach der Eingabe der jetzigen PIN passieren soll. */
+  const [bestaetigen, setBestaetigen] = useState<'aendern' | 'ausschalten' | null>(null);
   const [bioMoeglich, setBioMoeglich] = useState(false);
   const [bio, setBio] = useState(false);
 
@@ -51,6 +53,17 @@ export default function PinSeite() {
     setMeldung({ text: inhalt.entfernt });
   }
 
+  function bestaetigt() {
+    setBestaetigen(null);
+    if (bestaetigen === 'ausschalten') ausschalten();
+    else setEingeben(true);
+  }
+
+  function anfragen(was: 'aendern' | 'ausschalten') {
+    setMeldung(null);
+    setBestaetigen(was);
+  }
+
   if (aktiv === null) return <Screen>{null}</Screen>;
   return (
     <Screen>
@@ -64,16 +77,22 @@ export default function PinSeite() {
           </Text>
         </Card>
       ) : null}
-      {eingeben ? (
+      {bestaetigen ? (
+        <Card>
+          <Text>{inhalt.bestaetigen}</Text>
+          <PinAbfrage knopf={inhalt.bestaetigenKnopf} autoFocus onRichtig={bestaetigt} />
+          <Button art="neben" titel={inhalt.abbrechen} onPress={() => setBestaetigen(null)} />
+        </Card>
+      ) : eingeben ? (
         <Card>
           <PinFeld titel={inhalt.neuePin} wert={neu} onAendern={(t) => (setNeu(t), setMeldung(null))} autoFocus />
           <PinFeld titel={inhalt.wiederholen} wert={wdh} onAendern={(t) => (setWdh(t), setMeldung(null))} onFertig={speichern} />
           <Button titel={inhalt.speichern} onPress={speichern} />
         </Card>
       ) : (
-        <Button titel={aktiv ? inhalt.aendern : inhalt.festlegen} onPress={() => setEingeben(true)} />
+        <Button titel={aktiv ? inhalt.aendern : inhalt.festlegen} onPress={() => (aktiv ? anfragen('aendern') : setEingeben(true))} />
       )}
-      {aktiv && !eingeben && bioMoeglich ? (
+      {aktiv && !eingeben && !bestaetigen && bioMoeglich ? (
         <Card>
           <Chips
             optionen={[
@@ -88,7 +107,7 @@ export default function PinSeite() {
           />
         </Card>
       ) : null}
-      {aktiv && !eingeben ? <Button art="neben" titel={inhalt.entfernen} onPress={ausschalten} /> : null}
+      {aktiv && !eingeben && !bestaetigen ? <Button art="neben" titel={inhalt.entfernen} onPress={() => anfragen('ausschalten')} /> : null}
     </Screen>
   );
 }
