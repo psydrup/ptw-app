@@ -18,9 +18,10 @@ export function satzbauVorlageMerken(v: SatzbauVorlage) {
   vorlage = v;
 }
 
-/** Gibt die Vorlage einmal heraus; danach beginnt der Satzbauer wieder leer. */
-export function satzbauVorlageNehmen(): SatzbauVorlage {
-  const v = vorlage;
+/** Ohne Nebenwirkung, weil React den ersten Aufbau einer Seite verwerfen und wiederholen kann. */
+export const satzbauVorlageLesen = (): SatzbauVorlage => vorlage;
+
+/** Sobald der Satzbauer sichtbar ist; beim nächsten Öffnen beginnt er wieder leer. */
+export function satzbauVorlageLeeren() {
   vorlage = LEER;
-  return v;
 }
