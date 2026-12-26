@@ -34,8 +34,8 @@ import { farben } from '@/design';
 import { blickschutzEinschalten } from '@/logik/blickschutz';
 import { erinnerungenAuffrischen } from '@/logik/erinnerungenAuffrischen';
 import { glockeAuffrischen } from '@/logik/glockeAuffrischen';
-import { pinVorhanden, schluesselDa } from '@/storage';
-import { InfoFensterRahmen, KopfKnoepfe, PinSperre, SchluesselFehlt } from '@/ui';
+import { pinVorhanden, schluesselDa, unverschluesselteResteLoeschen } from '@/storage';
+import { InfoFensterRahmen, KopfKnoepfe, PinSperre, SchluesselFehlt, SpeicherHinweis } from '@/ui';
 
 /** Nach so langer Abwesenheit fragt die App erneut nach der PIN. */
 const SPERRE_NACH_MS = 3 * 60 * 1000;
@@ -74,6 +74,7 @@ export default function Layout() {
   }
 
   useEffect(() => {
+    unverschluesselteResteLoeschen();
     blickschutzEinschalten().catch(() => undefined);
     speicherPruefen().then((stand) => {
       setLesbar(stand.lesbar);
@@ -116,6 +117,7 @@ export default function Layout() {
           }}
         />
       ) : null}
+      {verdeckt ? null : <SpeicherHinweis />}
       {verdeckt && !lesbar ? <SchluesselFehlt onNochmal={neuerAnlauf} onNeuBegonnen={neuerAnlauf} /> : null}
       {verdeckt && lesbar ? <PinSperre onEntsperrt={() => setGesperrt(false)} /> : null}
     </View>

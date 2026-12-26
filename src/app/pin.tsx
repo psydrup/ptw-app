@@ -1,7 +1,8 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
+import { Platform } from 'react-native';
 
-import { pin as inhalt } from '@/content';
+import { pin as inhalt, texte } from '@/content';
 import { farben } from '@/design';
 import { biometrieAn, biometrieSetzen, biometrieVerfuegbar, pinEntfernen, pinGueltig, pinSetzen, pinVorhanden } from '@/storage';
 import { Button, Card, Chips, PinAbfrage, PinFeld, Screen, Text } from '@/ui';
@@ -70,6 +71,7 @@ export default function PinSeite() {
       {inhalt.einleitung.map((a) => (
         <Text key={a}>{a}</Text>
       ))}
+      {Platform.OS === 'web' ? <Text art="textFett">{texte.browserHinweis}</Text> : null}
       {meldung ? (
         <Card gedaempft>
           <Text art="textFett" farbe={meldung.fehler ? farben.hilfe : farben.akzent}>

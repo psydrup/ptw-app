@@ -2,7 +2,8 @@
  * Aufnahme-Dateien auf dem Handy: liegen verschlüsselt im Dokumente-Ordner der App.
  * So sind sie auch dann nicht lesbar, wenn das Handy sie in eine Cloud-Sicherung mitnimmt.
  * Gespeichert wird nur der Dateiname, weil iOS den Ordnerpfad bei jedem App-Update ändert.
- * Zum Anhören entsteht eine entschlüsselte Kopie im Zwischenspeicher.
+ * Zum Anhören entsteht eine entschlüsselte Kopie im Zwischenspeicher. Sie wird gelöscht, sobald
+ * die Seite zu ist; was etwa nach einem Absturz übrig bleibt, verschwindet beim nächsten Start.
  * Web-Variante: aufnahmeDatei.web.ts.
  */
 import { Directory, File, Paths } from 'expo-file-system';
@@ -12,7 +13,9 @@ import { bytesEntschluesseln, bytesVerschluesseln } from './tresor';
 
 const ordner = () => new Directory(Paths.document, 'aufnahmen');
 const abspielOrdner = () => new Directory(Paths.cache, 'aufnahmen');
-const abspielDatei = (name: string) => new File(abspielOrdner(), name.replace(/\.enc$/, '.m4a'));
+/** Hier legt expo-audio neue Aufnahmen unverschlüsselt ab, bevor die App sie übernimmt (iPhone, Android). */
+const rohOrdner = () => [new Directory(Paths.cache, 'ExpoAudio'), new Directory(Paths.cache, 'Audio')];
+let kopieNr = 0;
 
 /** Verschlüsselt die Aufnahme dauerhaft ablegen und das unverschlüsselte Original löschen. */
 export async function aufnahmeDauerhaftSichern(tempUri: string, id: string): Promise<string> {
@@ -42,26 +45,33 @@ export async function aufnahmeAusSicherung(datenUrl: string, id: string): Promis
   return verschluesseltAblegen(base64ZuBytes(datenUrl.slice(datenUrl.indexOf(',') + 1)), id);
 }
 
-/** Adresse, die der Player abspielen kann. */
+/** Adresse, die der Player abspielen kann. Jeder Player bekommt eine eigene Kopie und löscht sie mit unverschluesseltLoeschen(). */
 export async function aufnahmeAbspielbar(name: string): Promise<string> {
-  const kopie = abspielDatei(name);
-  if (!kopie.exists) {
-    const daten = await entschluesselteBytes(name);
-    if (!abspielOrdner().exists) abspielOrdner().create({ intermediates: true });
-    kopie.create({ overwrite: true });
-    kopie.write(daten);
-  }
+  const daten = await entschluesselteBytes(name);
+  if (!abspielOrdner().exists) abspielOrdner().create({ intermediates: true });
+  const kopie = new File(abspielOrdner(), name.replace(/\.enc$/, `-${++kopieNr}.m4a`));
+  kopie.create({ overwrite: true });
+  kopie.write(daten);
   return kopie.uri;
+}
+
+/** Löscht eine Abspielkopie oder eine nicht übernommene Aufnahme. */
+export function unverschluesseltLoeschen(uri: string) {
+  loeschenFallsDa(new File(uri));
+}
+
+/** Beim Start der App, bevor etwas aufgenommen oder abgespielt wird. */
+export function unverschluesselteResteLoeschen() {
+  [abspielOrdner(), ...rohOrdner()].forEach(loeschenFallsDa);
 }
 
 export function aufnahmeDateiLoeschen(name: string) {
   loeschenFallsDa(new File(ordner(), name));
-  loeschenFallsDa(abspielDatei(name));
 }
 
 export function alleAufnahmeDateienLoeschen() {
   loeschenFallsDa(ordner());
-  loeschenFallsDa(abspielOrdner());
+  unverschluesselteResteLoeschen();
 }
 
 function loeschenFallsDa(ziel: File | Directory) {

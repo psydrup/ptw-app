@@ -5,6 +5,8 @@ export const texte: AppTexte = {
   appName: 'PTW App',
   gruss: { morgen: 'Guten Morgen', tag: 'Guten Tag', abend: 'Guten Abend' },
   mitnahmeKarte: 'Aus der letzten Sitzung',
+  browserHinweis:
+    'Du nutzt die App im Browser. Hier liegen deine Einträge unverschlüsselt, und die PIN verdeckt sie nur. Nutze die App deshalb nicht auf Geräten, die du mit anderen teilst.',
   datenHinweis: 'Alles, was du hier einträgst, bleibt auf diesem Gerät. Es gibt kein Konto, keinen Server und kein Tracking.',
   keinErsatzHinweis: 'Die App ist ein Arbeitsheft zur Selbstreflexion. Sie ersetzt keine Beratung, Therapie oder ärztliche Hilfe.',
   hilfeKnopf: 'Hilfe in Krisen',

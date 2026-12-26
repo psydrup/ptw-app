@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { Platform } from 'react-native';
 
-import { sicherung as inhalt } from '@/content';
+import { sicherung as inhalt, texte } from '@/content';
 import { farben } from '@/design';
 import { erinnerungenAuffrischen } from '@/logik/erinnerungenAuffrischen';
 import { glockeAuffrischen } from '@/logik/glockeAuffrischen';
@@ -11,6 +12,7 @@ import {
   biometrieVerfuegbar,
   FalschesPasswort,
   PASSWORT_MINDESTLAENGE,
+  pinVorhanden,
   sicherungEinspielen,
   sicherungErstellen,
   sicherungLesen,
@@ -18,7 +20,7 @@ import {
   textAlsDateiSpeichern,
   textDateiOeffnen,
 } from '@/storage';
-import { Button, Card, PasswortFeld, Screen, Text } from '@/ui';
+import { Button, Card, PasswortFeld, PinAbfrage, Screen, Text } from '@/ui';
 
 /** Zu welcher Karte eine Meldung gehört. */
 type Ort = 'speichern' | 'einspielen';
@@ -34,6 +36,7 @@ export default function SicherungSeite() {
   const [gewaehlt, setGewaehlt] = useState<Sicherung | null>(null);
   const [dateiPasswort, setDateiPasswort] = useState('');
   const [arbeitet, setArbeitet] = useState(false);
+  const [pinGefragt, setPinGefragt] = useState(false);
 
   const fehler = (ort: Ort, text: string) =>
     setMeldung({ ort, text: text.replace('{anzahl}', String(PASSWORT_MINDESTLAENGE)), fehler: true });
@@ -43,15 +46,23 @@ export default function SicherungSeite() {
     if (passwort.length < PASSWORT_MINDESTLAENGE) return fehler('speichern', inhalt.passwortZuKurz);
     if (passwort !== wiederholt) return fehler('speichern', inhalt.passwortUngleich);
     setMeldung(null);
+    if (await biometrieVerfuegbar()) {
+      if (!(await biometrieEntsperren(inhalt.biometrieGrund, inhalt.abbrechen))) return fehler('speichern', inhalt.biometrieFehler);
+    } else if (await pinVorhanden()) {
+      return setPinGefragt(true);
+    }
+    await erstellen();
+  }
+
+  async function erstellen() {
+    setPinGefragt(false);
     setArbeitet(true);
     try {
-      if ((await biometrieVerfuegbar()) && !(await biometrieEntsperren(inhalt.biometrieGrund, inhalt.abbrechen))) {
-        return fehler('speichern', inhalt.biometrieFehler);
-      }
-      const s = await sicherungErstellen(passwort);
+      const { sicherung: s, fehlend } = await sicherungErstellen(passwort);
       await textAlsDateiSpeichern(`${inhalt.dateiname}-${s.erstellt.slice(0, 10)}.json`, JSON.stringify(s));
       setPasswort('');
       setWiederholt('');
+      if (fehlend.length) fehler('speichern', inhalt.aufnahmenFehlen);
     } catch {
       fehler('speichern', inhalt.speichernFehler);
     } finally {
@@ -81,12 +92,12 @@ export default function SicherungSeite() {
     setMeldung(null);
     setArbeitet(true);
     try {
-      const anzahl = await sicherungEinspielen(s, dateiPasswort);
+      const { anzahl, fehlendeAufnahmen } = await sicherungEinspielen(s, dateiPasswort);
       glockeAuffrischen().catch(() => undefined);
       erinnerungenAuffrischen().catch(() => undefined);
       setGewaehlt(null);
       setDateiPasswort('');
-      setMeldung({ ort: 'einspielen', text: inhalt.einspielenErfolg.replace('{anzahl}', String(anzahl)) });
+      setMeldung({ ort: 'einspielen', text: [inhalt.einspielenErfolg.replace('{anzahl}', String(anzahl)), fehlendeAufnahmen ? inhalt.einspielenAufnahmenFehlen : ''].join(' ').trim() });
     } catch (e) {
       fehler('einspielen', e instanceof FalschesPasswort ? inhalt.passwortFalsch : inhalt.einspielenFehler);
     } finally {
@@ -115,16 +126,30 @@ export default function SicherungSeite() {
       {inhalt.einleitung.map((absatz) => (
         <Text key={absatz}>{absatz}</Text>
       ))}
+      {Platform.OS === 'web' ? (
+        <>
+          <Text>{texte.browserHinweis}</Text>
+          <Text>{inhalt.browserLoescht}</Text>
+        </>
+      ) : null}
       <Card>
         <Text art="untertitel">{inhalt.speichernTitel}</Text>
         <Text leise>{inhalt.speichernText}</Text>
-        <PasswortFeld neu titel={inhalt.passwortNeu} wert={passwort} onAendern={setPasswort} />
-        <PasswortFeld neu titel={inhalt.passwortWiederholen} wert={wiederholt} onAendern={setWiederholt} onFertig={speichern} />
+        <PasswortFeld neu titel={inhalt.passwortNeu} wert={passwort} onAendern={(t) => (setPasswort(t), setPinGefragt(false))} />
+        <PasswortFeld neu titel={inhalt.passwortWiederholen} wert={wiederholt} onAendern={(t) => (setWiederholt(t), setPinGefragt(false))} onFertig={speichern} />
         <Text art="klein" leise>
           {inhalt.passwortHinweis.replace('{anzahl}', String(PASSWORT_MINDESTLAENGE))}
         </Text>
         {meldungBei('speichern')}
-        <Button titel={arbeitet ? inhalt.arbeitet : inhalt.speichernKnopf} onPress={speichern} />
+        {pinGefragt ? (
+          <>
+            <Text>{inhalt.pinGrund}</Text>
+            <PinAbfrage knopf={inhalt.speichernKnopf} autoFocus onRichtig={erstellen} />
+            <Button art="neben" titel={inhalt.abbrechen} onPress={() => setPinGefragt(false)} />
+          </>
+        ) : (
+          <Button titel={arbeitet ? inhalt.arbeitet : inhalt.speichernKnopf} onPress={speichern} />
+        )}
       </Card>
       <Card>
         <Text art="untertitel">{inhalt.einspielenTitel}</Text>

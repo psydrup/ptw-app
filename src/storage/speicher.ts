@@ -12,6 +12,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { alleAufnahmeDateienLoeschen } from './aufnahmeDatei';
 import { geteilteDateienLoeschen } from './datei';
 import { PRAEFIX } from './schluessel';
+import { speicherFehlerSetzen } from './speicherFehler';
 import { entschluesseln, verschluesseln } from './tresor';
 import { verlaufMerken } from './verlauf';
 
@@ -42,7 +43,7 @@ export async function schreibenRoh<T>(schluessel: string, daten: T): Promise<voi
     daten,
     geaendert: new Date().toISOString(),
   };
-  await AsyncStorage.setItem(PRAEFIX + schluessel, await verschluesseln(JSON.stringify(umschlag)));
+  await mitFehlermeldung(schluessel, async () => AsyncStorage.setItem(PRAEFIX + schluessel, await verschluesseln(JSON.stringify(umschlag))));
 }
 
 export async function loeschen(schluessel: string): Promise<void> {
@@ -62,7 +63,18 @@ export async function alleRohSchreiben(eintraege: Record<string, string>): Promi
   const paare = await Promise.all(
     Object.entries(eintraege).map(async ([k, wert]) => [PRAEFIX + k, await verschluesseln(wert)] as [string, string]),
   );
-  await AsyncStorage.multiSet(paare);
+  await mitFehlermeldung('alles', () => AsyncStorage.multiSet(paare));
+}
+
+/** Scheitert das Speichern, erscheint ein Hinweis; der Fehler geht trotzdem weiter, damit Eingaben offen bleiben. */
+async function mitFehlermeldung(bereich: string, speichern: () => Promise<unknown>): Promise<void> {
+  try {
+    await speichern();
+    speicherFehlerSetzen(bereich, false);
+  } catch (e) {
+    speicherFehlerSetzen(bereich, true);
+    throw e;
+  }
 }
 
 /** Löscht alle Einträge dieser App auf dem Gerät. */

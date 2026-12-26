@@ -132,6 +132,8 @@ export type AppTexte = {
   seiteNichtGefunden: string;
   eintragLoeschen: string;
   impressum: string;
+  /** Nur in der Webversion, bei PIN und „Meine Daten“. */
+  browserHinweis: string;
   datenschutz: string;
   datenschutzText: { titel: string; absaetze: string[] }[];
   hilfeTitel: string;
@@ -331,6 +333,11 @@ export type SicherungInhalt = {
   speichernFehler: string;
   biometrieGrund: string;
   biometrieFehler: string;
+  /** Nur in der Webversion. */
+  browserLoescht: string;
+  pinGrund: string;
+  aufnahmenFehlen: string;
+  einspielenAufnahmenFehlen: string;
   loeschenTitel: string;
   loeschenText: string;
   loeschenKnopf: string;
@@ -425,6 +432,10 @@ export type PinInhalt = {
   vergessenBestaetigen: string;
   hilfe: string;
 };
+
+/* ---------- Speichern gescheitert ---------- */
+
+export type SpeicherVollInhalt = { titel: string; text: string; schliessen: string };
 
 /* ---------- Schlüssel fehlt ---------- */
 

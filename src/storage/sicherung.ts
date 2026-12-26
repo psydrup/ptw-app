@@ -32,21 +32,26 @@ export class FalschesPasswort extends Error {}
 const schluesselAus = (passwort: string, salz: Uint8Array) =>
   scryptAsync(utf8ToBytes(passwort.normalize('NFC')), salz, { ...SCRYPT, dkLen: 32 });
 
-export async function sicherungErstellen(passwort: string): Promise<VerschluesselteSicherung> {
+/** `fehlend`: Kennungen der Aufnahmen, die sich nicht lesen ließen und deshalb nicht in der Datei sind. */
+export async function sicherungErstellen(passwort: string): Promise<{ sicherung: VerschluesselteSicherung; fehlend: string[] }> {
   const eintraege = await alleRohLesen();
+  let fehlend: string[] = [];
   if (eintraege[SCHLUESSEL.aufnahmen]) {
-    eintraege[SCHLUESSEL.aufnahmen] = await aufnahmenUmwandeln(eintraege[SCHLUESSEL.aufnahmen], (uri) => aufnahmeFuerSicherung(uri));
+    const umgewandelt = await aufnahmenUmwandeln(eintraege[SCHLUESSEL.aufnahmen], (uri) => aufnahmeFuerSicherung(uri));
+    fehlend = umgewandelt.fehlend;
+    eintraege[SCHLUESSEL.aufnahmen] = JSON.stringify({ ...umgewandelt.umschlag, fehlend });
   }
   const salz = getRandomBytes(16);
   const nonce = getRandomBytes(24);
   const chiffre = xchacha20poly1305(await schluesselAus(passwort, salz), nonce).encrypt(utf8ToBytes(JSON.stringify(eintraege)));
-  return {
+  const sicherung: VerschluesselteSicherung = {
     app: APP,
     v: 2,
     erstellt: new Date().toISOString(),
     salz: bytesZuBase64(salz),
     daten: bytesZuBase64(concatBytes(nonce, chiffre)),
   };
+  return { sicherung, fehlend };
 }
 
 /** Liest den Dateitext. Gibt null zurück, wenn es keine Sicherung dieser App ist. */
@@ -61,19 +66,30 @@ export function sicherungLesen(text: string): Sicherung | null {
   }
 }
 
-/** Spielt die Einträge ein und gibt ihre Anzahl zurück. Prüft Passwort und Inhalt, bevor etwas geändert wird. */
-export async function sicherungEinspielen(s: Sicherung, passwort: string): Promise<number> {
+/**
+ * Spielt die Einträge ein. Prüft Passwort und Inhalt, bevor etwas geändert wird.
+ * Aufnahmen, die in der Datei fehlen oder kaputt sind, bleiben auf dem Gerät erhalten, falls es sie dort gibt.
+ */
+export async function sicherungEinspielen(s: Sicherung, passwort: string): Promise<{ anzahl: number; fehlendeAufnahmen: number }> {
   const eintraege = s.v === 1 ? { ...s.eintraege } : await entschluesselt(s, passwort);
   if (!Object.values(eintraege).every(istUmschlag)) throw new Error('Die Sicherung ist beschädigt.');
+  let fehlendeAufnahmen = 0;
   if (eintraege[SCHLUESSEL.aufnahmen]) {
     const bisher = (await lesen<Aufnahmen>(SCHLUESSEL.aufnahmen)) ?? {};
-    eintraege[SCHLUESSEL.aufnahmen] = await aufnahmenUmwandeln(eintraege[SCHLUESSEL.aufnahmen], aufnahmeAusSicherung);
+    const { umschlag, fehlend } = await aufnahmenUmwandeln(eintraege[SCHLUESSEL.aufnahmen], aufnahmeAusSicherung);
+    const { fehlend: schonVorher = [], ...rest } = umschlag;
+    const daten = { ...umschlag.daten };
+    for (const id of [...schonVorher, ...fehlend]) {
+      if (bisher[id]) daten[id] = bisher[id];
+      else fehlendeAufnahmen++;
+    }
+    eintraege[SCHLUESSEL.aufnahmen] = JSON.stringify({ ...rest, daten });
     await alleRohSchreiben(eintraege);
-    Object.values(bisher).forEach((a) => aufnahmeDateiLoeschen(a.uri));
+    for (const [id, a] of Object.entries(bisher)) if (daten[id] !== a) aufnahmeDateiLoeschen(a.uri);
   } else {
     await alleRohSchreiben(eintraege);
   }
-  return Object.keys(eintraege).length;
+  return { anzahl: Object.keys(eintraege).length, fehlendeAufnahmen };
 }
 
 async function entschluesselt(s: VerschluesselteSicherung, passwort: string): Promise<Eintraege> {
@@ -88,16 +104,23 @@ async function entschluesselt(s: VerschluesselteSicherung, passwort: string): Pr
   return JSON.parse(bytesToUtf8(klartext)) as Eintraege;
 }
 
-/** Wandelt die Tonspur jeder Aufnahme um (Datei ↔ Text). Nicht lesbare Aufnahmen fallen heraus. */
-async function aufnahmenUmwandeln(roh: string, umwandeln: (uri: string, id: string) => Promise<string>): Promise<string> {
-  const umschlag = JSON.parse(roh) as { daten: Aufnahmen };
+type AufnahmenUmschlag = { daten: Aufnahmen; fehlend?: string[] };
+
+/** Wandelt die Tonspur jeder Aufnahme um (Datei ↔ Text). Nicht lesbare Aufnahmen stehen in `fehlend`. */
+async function aufnahmenUmwandeln(
+  roh: string,
+  umwandeln: (uri: string, id: string) => Promise<string>,
+): Promise<{ umschlag: AufnahmenUmschlag; fehlend: string[] }> {
+  const umschlag = JSON.parse(roh) as AufnahmenUmschlag;
+  const fehlend: string[] = [];
   const daten: Aufnahmen = {};
   for (const [id, a] of Object.entries(umschlag.daten)) {
     try {
       daten[id] = { ...a, uri: await umwandeln(a.uri, id) };
     } catch {
       // Eine kaputte Aufnahme soll nicht die ganze Sicherung verhindern.
+      fehlend.push(id);
     }
   }
-  return JSON.stringify({ ...umschlag, daten });
+  return { umschlag: { ...umschlag, daten }, fehlend };
 }
