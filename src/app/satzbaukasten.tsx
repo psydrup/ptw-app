@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { gebrauchsanweisung, satzbaukasten as inhalt, type GrundbeduerfnisId } from '@/content';
 import { abstand, farben, radius } from '@/design';
-import { satzbauVorlageNehmen } from '@/logik/satzbauVorlage';
+import { satzbauVorlageLeeren, satzbauVorlageLesen } from '@/logik/satzbauVorlage';
 import { Button, Card, Chips, Screen, Text, TextFeld } from '@/ui';
 
 const umschalten = (liste: string[], x: string) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
@@ -14,7 +14,8 @@ const ohneSatzzeichen = (text: string) => text.trim().replace(/[\s.,;:!?]+$/, ''
 /** Satzbaukasten: vom Vorwurf zum Satz über das eigene Gefühl, Bedürfnis und eine Bitte. Nichts wird gespeichert. */
 export default function SatzbaukastenSeite() {
   // Vorbelegung aus dem 3-Ebenen-Modell
-  const [vorlage] = useState(satzbauVorlageNehmen);
+  const [vorlage] = useState(satzbauVorlageLesen);
+  useEffect(satzbauVorlageLeeren, []);
   const [situation, setSituation] = useState('');
   const [gefuehle, setGefuehle] = useState<string[]>(vorlage.gefuehle);
   const [eigenesGefuehl, setEigenesGefuehl] = useState(vorlage.eigenesGefuehl);
