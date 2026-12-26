@@ -808,6 +808,8 @@ export type GlockeInhalt = {
   bisRegler: string;
   stummHinweis: string;
   keineErlaubnis: string;
+  tonAus: string;
+  einstellungenOeffnen: string;
   /** Text der Mitteilung; steht auch auf dem Sperrbildschirm, deshalb neutral. */
   signalText: string;
 };

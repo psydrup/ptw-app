@@ -1,4 +1,4 @@
-import type { GlockenEinstellung } from './achtsamkeitsglocke';
+import type { GlockenEinstellung, GlockenHindernis } from './achtsamkeitsglocke';
 import type { ErinnerungsEinstellung } from './mitnahmen';
 
 /** Im Browser gibt es keine geplanten Benachrichtigungen; die Einstellung wird nur gespeichert. */
@@ -17,6 +17,10 @@ export async function erinnerungPlanen(
 }
 
 export async function alleMitteilungenEntfernen(): Promise<void> {}
+
+export async function glockeHindernis(): Promise<GlockenHindernis> {
+  return null;
+}
 
 export async function glockePlanen(_e: GlockenEinstellung, _anlass: 'geaendert' | 'auffrischen'): Promise<boolean | null> {
   return true;

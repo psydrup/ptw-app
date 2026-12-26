@@ -4,7 +4,7 @@ import { AndroidImportance } from 'expo-notifications';
 import { erinnerungen, glocke } from '@/content';
 import { tagSchluessel } from '@/storage';
 
-import { glockenSignale, type GlockenEinstellung } from './achtsamkeitsglocke';
+import { glockenSignale, type GlockenEinstellung, type GlockenHindernis } from './achtsamkeitsglocke';
 import type { ErinnerungsEinstellung } from './mitnahmen';
 
 const GLOCKE_PRAEFIX = 'glocke-';
@@ -49,6 +49,15 @@ export async function erinnerungPlanen(
       : { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday: e.wochentag, hour: e.stunde, minute: e.minute, channelId: ERINNERUNG_KANAL };
   await Notifications.scheduleNotificationAsync({ identifier: kennung, content: { title: titel, body: text }, trigger });
   return true;
+}
+
+/** Was der Glocke in den Einstellungen des Handys im Weg steht. Fragt nicht nach der Erlaubnis. */
+export async function glockeHindernis(): Promise<GlockenHindernis> {
+  const erlaubnis = await Notifications.getPermissionsAsync();
+  if (!erlaubnis.granted) return 'keineErlaubnis';
+  // Auf dem iPhone lässt sich der Ton einzeln abschalten; „granted“ bleibt dabei true.
+  if (erlaubnis.ios?.allowsSound === false) return 'tonAus';
+  return null;
 }
 
 let glockenAuftrag = 0;

@@ -29,7 +29,10 @@ export const glocke: GlockeInhalt = {
   fenster: 'Von {von} bis {bis} Uhr',
   vonRegler: 'Von (Stunde)',
   bisRegler: 'Bis (Stunde)',
-  stummHinweis: 'Ist dein Handy stumm geschaltet, hörst du keinen Klang.',
+  stummHinweis:
+    'Ist dein Handy stumm geschaltet oder ein Fokus wie „Nicht stören“ an, hörst du keinen Klang. Wie laut die Glocke ist, richtet sich nach der Lautstärke für Klingel- und Hinweistöne.',
   keineErlaubnis: 'Benachrichtigungen sind nicht erlaubt. Du kannst sie in den Einstellungen deines Handys einschalten.',
+  tonAus: 'Mitteilungen sind erlaubt, aber ihr Ton ist ausgeschaltet. Du kannst ihn in den Einstellungen deines Handys unter „Mitteilungen“ einschalten.',
+  einstellungenOeffnen: 'Einstellungen öffnen',
   signalText: 'Halte einen Moment inne.',
 };
