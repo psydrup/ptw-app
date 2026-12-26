@@ -1,5 +1,6 @@
 import { useAudioPlayer } from 'expo-audio';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AppState, Linking } from 'react-native';
 
 import { erinnerungen, glocke as inhalt, glockenKlang } from '@/content';
 import { farben } from '@/design';
@@ -9,8 +10,9 @@ import {
   wochentagUmschalten,
   zeitfensterSetzen,
   type GlockenEinstellung,
+  type GlockenHindernis,
 } from '@/logik/achtsamkeitsglocke';
-import { benachrichtigungMoeglich, glockePlanen } from '@/logik/benachrichtigung';
+import { benachrichtigungMoeglich, glockeHindernis, glockePlanen } from '@/logik/benachrichtigung';
 import { SCHLUESSEL, useGespeichert } from '@/storage';
 
 import { Button } from './Button';
@@ -22,14 +24,25 @@ import { Text } from './Text';
 /** Einstellungen der Achtsamkeitsglocke. Jede Änderung wird sofort gespeichert und geplant. */
 export function GlockenKarte() {
   const { wert: e, setzen, geladen } = useGespeichert<GlockenEinstellung>(SCHLUESSEL.glocke, GLOCKE_LEER);
-  const [keineErlaubnis, setKeineErlaubnis] = useState(false);
+  const [hindernis, setHindernis] = useState<GlockenHindernis>(null);
   const klang = useAudioPlayer(glockenKlang);
+
+  // Auch nach der Rückkehr aus den Einstellungen des Handys neu nachsehen.
+  useEffect(() => {
+    const nachsehen = () => {
+      glockeHindernis().then(setHindernis).catch(() => undefined);
+    };
+    nachsehen();
+    const abo = AppState.addEventListener('change', (zustand) => zustand === 'active' && nachsehen());
+    return () => abo.remove();
+  }, []);
+
   if (!geladen) return null;
 
   const aendern = async (neu: GlockenEinstellung) => {
     await setzen(neu);
     const ok = await glockePlanen(neu, 'geaendert');
-    if (ok !== null) setKeineErlaubnis(!ok);
+    if (ok !== null) setHindernis(await glockeHindernis());
   };
 
   return (
@@ -114,7 +127,12 @@ export function GlockenKarte() {
               {inhalt.stummHinweis}
             </Text>
           ) : null}
-          {keineErlaubnis ? <Text art="klein">{inhalt.keineErlaubnis}</Text> : null}
+          {hindernis ? (
+            <>
+              <Text>{inhalt[hindernis]}</Text>
+              <Button art="neben" titel={inhalt.einstellungenOeffnen} onPress={() => Linking.openSettings()} />
+            </>
+          ) : null}
         </>
       ) : null}
     </Card>

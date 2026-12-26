@@ -7,6 +7,9 @@
  */
 export type GlockenArt = 'zufaellig' | 'gleichmaessig';
 
+/** Einstellung des Handys, wegen der die Glocke nicht erscheint oder nicht klingt. */
+export type GlockenHindernis = 'keineErlaubnis' | 'tonAus' | null;
+
 export type GlockenEinstellung = {
   aktiv: boolean;
   /** Signale pro Tag, 1 bis GLOCKE_MAX. */
