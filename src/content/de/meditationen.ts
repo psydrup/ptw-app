@@ -159,16 +159,6 @@ export const meditationen: MeditationenInhalt = {
       quelle: GESPROCHEN,
     },
     {
-      id: 'atem-3min',
-      bereich: 'selbstregulation',
-      titel: 'Drei Minuten Atem',
-      beschreibung: 'Eine kurze Atemmeditation mit Klangschale (englisch gesprochen).',
-      dauer: '4 Min.',
-      datei: require('../../../assets/audio/freemindfulness-3-minute-breathing.mp3'),
-      quelle:
-        '„3 Minute Breathing Exercise with bells“ von Peter Morgan, Free Mindfulness Project (freemindfulness.org), Lizenz CC BY-NC-SA',
-    },
-    {
       id: 'ucla-bodyscan-kurz',
       bereich: 'wahrnehmen',
       titel: 'Kurzer Bodyscan',

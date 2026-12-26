@@ -28,7 +28,6 @@ Zur Medizinprodukt-Frage gibt es eine eigene Einschätzung („PTW-App-Medizinpr
 - **Ein Test-Build läuft nach 90 Tagen ab.** Vorher muss ein neuer kommen, sonst öffnet sich die App nicht mehr.
 - **Vor einem Handywechsel eine Sicherung speichern** (Infos > Meine Daten). Ohne die Datei und ihr Passwort sind die Einträge auf dem neuen Handy weg.
 - **Die Achtsamkeitsglocke** klingt von selbst nur in der Handy-App. Teste sie auf dem iPhone zuerst, auch mit gesperrtem Bildschirm.
-- **Die Atemmeditation** steht unter einer Lizenz nur für nicht kommerzielle Nutzung. Ersetze sie am besten durch deine eigene Aufnahme.
 
 ## 2. Texte für App Store Connect (Entwürfe)
 
